@@ -780,3 +780,10 @@ The reranker uses:
 The reranker is loaded lazily and reused within the application process.
 
 **Security:** RBAC filtering is enforced by vector and keyword retrieval before candidate chunks reach the reranker or LLM.
+
+## Day 14: Source citation
+Metadata returned by retrieval: document name, page number, source type, source ID and URL.
+RRF and cross-encoder reranking.
+Citation labels included in generated answers.
+Structured citations response alongside the backward-compatible sources field.
+Grounding and prompt-injection protections.

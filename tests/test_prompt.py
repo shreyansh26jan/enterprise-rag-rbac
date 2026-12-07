@@ -13,7 +13,7 @@ def test_rag_prompt_contains_grounding_rules():
 
 
 def test_rag_prompt_mentions_sources():
-    assert "source document names" in RAG_SYSTEM_PROMPT
+    assert "citation label" in RAG_SYSTEM_PROMPT
 
 def test_prompt_treats_retrieved_documents_as_untrusted_data():
     from app.generation.generator import build_rag_prompt

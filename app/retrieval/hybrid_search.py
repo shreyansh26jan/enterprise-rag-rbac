@@ -59,6 +59,10 @@ def hybrid_search(
             "vector_score": 1 / (1 + result["distance"]),
             "keyword_score": 0.0,
             "score": 1 / (RRF_K + rank),
+            "page_number": result.get("page_number"),
+            "source": result.get("source"),
+            "source_id": result.get("source_id"),
+            "source_url": result.get("source_url"),
         }
 
     # Add keyword results.
@@ -76,8 +80,21 @@ def hybrid_search(
                 "vector_score": 0.0,
                 "keyword_score": 1 / rank,
                 "score": keyword_rrf_score,
+                "page_number": result.get("page_number"),
+                "source": result.get("source"),
+                "source_id": result.get("source_id"),
+                "source_url": result.get("source_url"),
             }
         else:
+            # Keep metadata from either search result.
+            for key in (
+                "page_number",
+                "source",
+                "source_id",
+                "source_url",
+            ):
+                if combined[chunk_id].get(key) is None:
+                    combined[chunk_id][key] = result.get(key)
             combined[chunk_id]["keyword_score"] = 1 / rank
             combined[chunk_id]["score"] += keyword_rrf_score
 

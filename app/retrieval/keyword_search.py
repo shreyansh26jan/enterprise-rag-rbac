@@ -1,4 +1,3 @@
-
 import re
 
 from sqlalchemy import case, or_
@@ -43,19 +42,16 @@ def keyword_search(
 
     role_ids = [role.id for role in user.roles]
 
-    # Extract unique query terms.
     terms = list(dict.fromkeys(re.findall(r"\w+", query.lower())))
 
     if not terms:
         return []
 
-    # Match chunks containing at least one query term.
     conditions = [
         DocumentChunk.content.ilike(f"%{term}%")
         for term in terms
     ]
 
-    # Score each chunk by the number of query terms matched.
     relevance_score = sum(
         case(
             (condition, 1),
@@ -68,6 +64,9 @@ def keyword_search(
         db.query(
             DocumentChunk,
             Document.name.label("document_name"),
+            Document.source.label("source"),
+            Document.source_id.label("source_id"),
+            Document.source_url.label("source_url"),
         )
         .join(
             Document,
@@ -90,6 +89,16 @@ def keyword_search(
             "document_name": document_name,
             "chunk_id": chunk.id,
             "content": chunk.content,
+            "page_number": chunk.page_number,
+            "source": source,
+            "source_id": source_id,
+            "source_url": source_url,
         }
-        for chunk, document_name in results
+        for (
+            chunk,
+            document_name,
+            source,
+            source_id,
+            source_url,
+        ) in results
     ]

@@ -1,4 +1,3 @@
-
 from sqlalchemy.orm import Session
 
 from app.ingestion.embedding_service import generate_embedding
@@ -42,6 +41,9 @@ def similarity_search(
         db.query(
             DocumentChunk,
             Document.name.label("document_name"),
+            Document.source.label("source"),
+            Document.source_id.label("source_id"),
+            Document.source_url.label("source_url"),
             distance.label("distance"),
         )
         .join(Document, DocumentChunk.document_id == Document.id)
@@ -59,7 +61,18 @@ def similarity_search(
             "document_name": document_name,
             "chunk_id": chunk.id,
             "content": chunk.content,
+            "page_number": chunk.page_number,
+            "source": source,
+            "source_id": source_id,
+            "source_url": source_url,
             "distance": float(distance_value),
         }
-        for chunk, document_name, distance_value in results
+        for (
+            chunk,
+            document_name,
+            source,
+            source_id,
+            source_url,
+            distance_value,
+        ) in results
     ]
