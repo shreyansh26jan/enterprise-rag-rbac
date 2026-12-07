@@ -1,3 +1,7 @@
+
+import re
+
+from sqlalchemy import case, or_
 from sqlalchemy.orm import Session
 
 from app.models.rbac import Document, DocumentChunk, Role, User
@@ -12,8 +16,11 @@ def keyword_search(
     """
     Search document chunks using keyword matching.
 
-    Only chunks belonging to documents authorized for the
-    given user are returned.
+    Results are ranked by the number of query terms
+    matched in each chunk.
+
+    Only chunks belonging to documents authorized
+    for the given user are returned.
     """
 
     if not query or not query.strip():
@@ -36,7 +43,26 @@ def keyword_search(
 
     role_ids = [role.id for role in user.roles]
 
-    search_pattern = f"%{query.strip()}%"
+    # Extract unique query terms.
+    terms = list(dict.fromkeys(re.findall(r"\w+", query.lower())))
+
+    if not terms:
+        return []
+
+    # Match chunks containing at least one query term.
+    conditions = [
+        DocumentChunk.content.ilike(f"%{term}%")
+        for term in terms
+    ]
+
+    # Score each chunk by the number of query terms matched.
+    relevance_score = sum(
+        case(
+            (condition, 1),
+            else_=0,
+        )
+        for condition in conditions
+    )
 
     results = (
         db.query(
@@ -48,8 +74,12 @@ def keyword_search(
             DocumentChunk.document_id == Document.id,
         )
         .filter(
-            DocumentChunk.content.ilike(search_pattern),
+            or_(*conditions),
             Document.roles.any(Role.id.in_(role_ids)),
+        )
+        .order_by(
+            relevance_score.desc(),
+            DocumentChunk.id.asc(),
         )
         .limit(top_k)
         .all()

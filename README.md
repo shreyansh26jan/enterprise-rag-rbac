@@ -705,7 +705,7 @@ When an existing Confluence page is re-ingested:
 
 This separates **content synchronization** from **access-control management**.
 
-## Security and Authorization
+## Day 12: Security and Authorization
 
 The RAG pipeline applies authorization before retrieval results are passed to the generation layer.
 
@@ -736,7 +736,7 @@ Permissions include:
 - `document:delete`
 - `document:manage_access`
 
-## Test Coverage
+### Test Coverage
 
 The project currently has **165 automated tests passing**.
 
@@ -749,3 +749,34 @@ Document-access tests cover:
 - Unauthorized users cannot modify document access.
 - Repeated role assignment is idempotent.
 
+## Day 13: Retrieval and Reranking
+
+### Install PyTorch (CPU)
+
+The reranker uses Sentence Transformers and runs on CPU by default.
+
+Install the CPU version of PyTorch:
+
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+
+
+The RAG pipeline uses the following retrieval stages:
+
+1. **Vector Search:** Retrieves semantically similar document chunks using pgvector.
+2. **Keyword Search:** Retrieves chunks matching individual query terms.
+3. **Hybrid Search:** Combines both result sets using Reciprocal Rank Fusion (RRF).
+4. **Cross-Encoder Reranking:** Reorders retrieved candidates according to query-document relevance.
+5. **Context Selection:** Sends only the top-ranked chunks to the LLM.
+
+The reranker uses:
+
+- Model: `cross-encoder/ms-marco-MiniLM-L-6-v2`
+- Library: Sentence Transformers
+- Execution: CPU
+- Candidate retrieval: 3 × requested `top_k`
+- Final context: requested `top_k` chunks
+
+The reranker is loaded lazily and reused within the application process.
+
+**Security:** RBAC filtering is enforced by vector and keyword retrieval before candidate chunks reach the reranker or LLM.

@@ -1,7 +1,13 @@
+
 from sqlalchemy.orm import Session
 
 from app.retrieval.keyword_search import keyword_search
 from app.retrieval.vector_search import similarity_search
+
+
+# RRF constant. A larger value reduces the influence of
+# small differences in the ranks of individual results.
+RRF_K = 60
 
 
 def hybrid_search(
@@ -11,11 +17,12 @@ def hybrid_search(
     top_k: int = 3,
 ) -> list[dict]:
     """
-    Combine vector and keyword search results.
+    Combine vector and keyword search results using
+    Reciprocal Rank Fusion.
 
-    Both underlying searches enforce RBAC independently,
-    so unauthorized documents are never introduced into
-    the hybrid result set.
+    Both underlying searches independently enforce RBAC.
+    Only authorized chunks are included in the hybrid
+    result set.
     """
 
     if not query or not query.strip():
@@ -41,44 +48,38 @@ def hybrid_search(
     combined = {}
 
     # Add vector results.
-    for rank, result in enumerate(vector_results):
+    for rank, result in enumerate(vector_results, start=1):
         chunk_id = result["chunk_id"]
-
-        # Convert cosine distance into a similarity score.
-        vector_score = 1 / (1 + result["distance"])
 
         combined[chunk_id] = {
             "document_name": result["document_name"],
             "chunk_id": chunk_id,
             "content": result["content"],
-            "vector_score": vector_score,
+            "distance": result["distance"],
+            "vector_score": 1 / (1 + result["distance"]),
             "keyword_score": 0.0,
+            "score": 1 / (RRF_K + rank),
         }
 
     # Add keyword results.
-    for rank, result in enumerate(keyword_results):
+    for rank, result in enumerate(keyword_results, start=1):
         chunk_id = result["chunk_id"]
 
-        # Higher score for higher-ranked keyword results.
-        keyword_score = 1 / (rank + 1)
+        keyword_rrf_score = 1 / (RRF_K + rank)
 
         if chunk_id not in combined:
             combined[chunk_id] = {
                 "document_name": result["document_name"],
                 "chunk_id": chunk_id,
                 "content": result["content"],
+                "distance": None,
                 "vector_score": 0.0,
-                "keyword_score": keyword_score,
+                "keyword_score": 1 / rank,
+                "score": keyword_rrf_score,
             }
         else:
-            combined[chunk_id]["keyword_score"] = keyword_score
-
-    # Weighted hybrid score.
-    for result in combined.values():
-        result["score"] = (
-            0.7 * result["vector_score"]
-            + 0.3 * result["keyword_score"]
-        )
+            combined[chunk_id]["keyword_score"] = 1 / rank
+            combined[chunk_id]["score"] += keyword_rrf_score
 
     results = sorted(
         combined.values(),
