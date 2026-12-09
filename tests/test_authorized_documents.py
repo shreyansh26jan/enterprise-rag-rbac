@@ -17,9 +17,9 @@ def test_hr_manager_gets_authorized_documents():
 
         names = get_document_names(documents)
 
-        assert "HR Policy" in names
-        assert "Company Handbook" in names
-        assert "Engineering Architecture" not in names
+        assert "HR Operations and Employee Procedures" in names
+        assert "Company-Wide Employee Policies" in names
+        assert "Engineering Architecture and Technical Standards" not in names
 
     finally:
         db.close()
@@ -36,9 +36,9 @@ def test_engineer_gets_authorized_documents():
 
         names = get_document_names(documents)
 
-        assert "Engineering Architecture" in names
-        assert "Company Handbook" in names
-        assert "HR Policy" not in names
+        assert "Engineering Architecture and Technical Standards" in names
+        assert "Company-Wide Employee Policies" in names
+        assert "HR Operations and Employee Procedures" not in names
 
     finally:
         db.close()
@@ -55,9 +55,9 @@ def test_employee_gets_only_public_document():
 
         names = get_document_names(documents)
 
-        assert "Company Handbook" in names
-        assert "HR Policy" not in names
-        assert "Engineering Architecture" not in names
+        assert "Company-Wide Employee Policies" in names
+        assert "HR Operations and Employee Procedures" not in names
+        assert "Engineering Architecture and Technical Standards" not in names
 
     finally:
         db.close()
@@ -74,9 +74,9 @@ def test_admin_gets_all_documents():
 
         names = get_document_names(documents)
 
-        assert "HR Policy" in names
-        assert "Engineering Architecture" in names
-        assert "Company Handbook" in names
+        assert "HR Operations and Employee Procedures" in names
+        assert "Engineering Architecture and Technical Standards" in names
+        assert "Company-Wide Employee Policies" in names
 
     finally:
         db.close()

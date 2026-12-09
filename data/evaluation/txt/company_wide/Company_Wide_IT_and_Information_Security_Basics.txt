@@ -1,0 +1,26 @@
+Company-Wide IT and Information Security Basics
+Fictional internal policy — version 1.0
+Owner: IT Security
+Effective date: 1 January 2026
+Audience: All employees
+
+1. Account security
+Use only your assigned company account. Do not share passwords, authentication codes, or access tokens. Use the company-approved password manager and multi-factor authentication where required.
+
+2. Phishing and suspicious activity
+Do not open unexpected attachments or enter credentials through links in suspicious messages. Report suspected phishing through the approved security-reporting channel. If credentials may have been exposed, contact IT Security immediately and follow its instructions to reset or revoke them.
+
+3. Device handling
+Lock your screen when leaving a device unattended. Install operating-system and security updates within the timeframe set by IT. Lost or stolen company devices must be reported to IT Support as soon as possible.
+
+4. Data sharing
+Store company information only in approved systems. Share documents using access-controlled links rather than public links or personal email. Check recipients and permissions before sending sensitive information.
+
+5. Remote work
+Use the company-approved secure connection when accessing internal systems from an untrusted network. Avoid discussing confidential information where others can overhear it.
+
+6. Software and access
+Do not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.
+
+7. Security incidents
+Report suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant messages or logs unless instructed by IT Security.

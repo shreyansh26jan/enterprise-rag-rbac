@@ -1,0 +1,25 @@
+Finance Budget and Purchase Approval
+Fictional internal policy — version 1.0
+Owner: Financial Planning and Analysis
+Effective date: 1 January 2026
+
+1. Budget ownership
+Each department head is accountable for the department’s approved operating budget. Finance maintains the official budget record and publishes a monthly variance report.
+
+2. Forecast cadence
+Department budget owners submit a rolling forecast by the fifth business day of each month. Finance consolidates forecasts and circulates the review pack by the tenth business day.
+
+3. Purchase approval thresholds
+A purchase below INR 25,000 requires manager approval and confirmation that budget is available. A purchase from INR 25,000 through INR 199,999 requires department-head approval and Finance review. A purchase of INR 200,000 or more requires department-head approval, Finance review, and CFO approval.
+
+4. Splitting prohibition
+A purchase must not be split into smaller orders to avoid an approval threshold. Related purchases for the same business purpose must be evaluated together.
+
+5. Budget transfers
+Transfers between cost centres require approval from both affected department heads and Finance. Transfers between departments also require CFO approval when the amount is INR 500,000 or more.
+
+6. Variance thresholds
+A forecast that is more than 8% above or below the approved monthly plan must include a written explanation and corrective action. A projected annual overspend must be escalated to Finance within two business days of identification.
+
+7. Records
+Approval evidence, purchase orders, and budget-transfer records must be retained for seven years.

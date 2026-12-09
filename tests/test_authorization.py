@@ -12,7 +12,7 @@ def test_hr_manager_can_access_hr_policy():
         assert user_can_access_document(
             db,
             "anjali",
-            "HR Policy",
+            "HR Operations and Employee Procedures"
         ) is True
 
     finally:
@@ -26,7 +26,7 @@ def test_engineer_cannot_access_hr_policy():
         assert user_can_access_document(
             db,
             "shreyansh",
-            "HR Policy",
+            "HR Operations and Employee Procedures",
         ) is False
 
     finally:
@@ -40,7 +40,7 @@ def test_engineer_can_access_engineering_document():
         assert user_can_access_document(
             db,
             "shreyansh",
-            "Engineering Architecture",
+            "Engineering Architecture and Technical Standards",
         ) is True
 
     finally:
@@ -54,7 +54,7 @@ def test_employee_can_access_public_document():
         assert user_can_access_document(
             db,
             "raj",
-            "Company Handbook",
+            "Company-Wide Employee Policies",
         ) is True
 
     finally:

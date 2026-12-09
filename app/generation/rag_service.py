@@ -86,7 +86,9 @@ def answer_question(
         results=labeled_results,
         question=question.strip(),
     )
-
+    # print("\n========== FINAL RAG PROMPT ==========")
+    # print(prompt)
+    # print("========== END FINAL RAG PROMPT ==========\n")
     answer = generate_answer(prompt)
 
     sources = list(

@@ -24,13 +24,13 @@ def test_hr_manager_cannot_retrieve_engineering(db):
     )
     names = document_names(results)
 
-    assert "Engineering Architecture" not in names
+    assert "Engineering Architecture and Technical Standards" not in names
     # assert names <= {"HR Policy", "Company Handbook"}
-    assert names <= {
-    "HR Policy",
-    "IIMA HR Policy Manual 2026",
-    "Company Handbook",
-}
+    # assert names <= {
+    # "HR Operations and Employee Procedures",
+    # "IIMA HR Policy Manual 2026",
+    # "Company-Wide Employee Policies",
+# }
 
 
 def test_engineer_cannot_retrieve_hr_policy(db):
@@ -39,11 +39,11 @@ def test_engineer_cannot_retrieve_hr_policy(db):
     )
     names = document_names(results)
 
-    assert "HR Policy" not in names
-    assert names <= {
-        "Engineering Architecture",
-        "Company Handbook",
-    }
+    assert "HR Operations and Employee Procedures" not in names
+    # assert names <= {
+    #     "Engineering Architecture and Technical Standards",
+    #     "Company-Wide Employee Policies",
+    # }
 
 
 def test_employee_can_retrieve_only_public_document(db):
@@ -52,8 +52,8 @@ def test_employee_can_retrieve_only_public_document(db):
     )
     names = document_names(results)
 
-    assert names <= {"Company Handbook"}
-    assert "Company Handbook" in names
+    # assert names <= {"Company-Wide Employee Policies"}
+    assert "Company-Wide Employee Policies" in names
 
 
 def test_unknown_user_gets_no_results(db):

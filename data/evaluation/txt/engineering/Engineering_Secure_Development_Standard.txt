@@ -1,0 +1,25 @@
+Engineering Secure Development Standard
+Fictional internal policy — version 1.0
+Owner: Product Security
+Effective date: 1 January 2026
+
+1. Code review
+Every production-bound change requires at least one reviewer other than the author. Changes to authentication, authorization, cryptography, or sensitive-data handling require review by a designated security reviewer.
+
+2. Dependency management
+New third-party dependencies must be approved by the service owner and scanned for known vulnerabilities. Critical vulnerabilities must be addressed before release unless Product Security records a time-limited exception.
+
+3. Secrets
+Secrets must be stored in the approved secrets manager. They must not be committed to source control, placed in application logs, or included in test fixtures. If a secret is exposed, the owner must revoke or rotate it immediately and notify Product Security.
+
+4. Testing
+Changes that affect authorization must include tests for both permitted and denied access. Data-access tests must verify that users cannot retrieve records outside their authorized scope.
+
+5. Data handling
+Production data must not be copied to developer workstations unless an approved exception specifies the data, purpose, storage location, and deletion date. Test datasets should use synthetic or properly anonymized records.
+
+6. Security findings
+A critical security finding must be triaged within one business day. High findings must be triaged within five business days. Product Security may require a release hold when risk is not adequately mitigated.
+
+7. Exceptions
+An exception request must include a business justification, risk assessment, compensating controls, accountable owner, and expiry date. Exceptions expire after 90 days unless renewed.

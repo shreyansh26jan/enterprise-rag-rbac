@@ -17,9 +17,9 @@ def test_hr_manager_only_retrieves_authorized_chunks():
 
         names = get_document_names(chunks)
 
-        assert "HR Policy" in names
-        assert "Company Handbook" in names
-        assert "Engineering Architecture" not in names
+        assert "HR Operations and Employee Procedures" in names
+        assert "Company-Wide Employee Policies" in names
+        assert "Engineering Architecture and Technical Standards" not in names
 
     finally:
         db.close()
@@ -36,9 +36,9 @@ def test_engineer_only_retrieves_authorized_chunks():
 
         names = get_document_names(chunks)
 
-        assert "Engineering Architecture" in names
-        assert "Company Handbook" in names
-        assert "HR Policy" not in names
+        assert "Engineering Architecture and Technical Standards" in names
+        assert "Company-Wide Employee Policies" in names
+        assert "HR Operations and Employee Procedures" not in names
 
     finally:
         db.close()
@@ -55,9 +55,9 @@ def test_employee_only_retrieves_public_chunks():
 
         names = get_document_names(chunks)
 
-        assert "Company Handbook" in names
-        assert "HR Policy" not in names
-        assert "Engineering Architecture" not in names
+        assert "Company-Wide Employee Policies" in names
+        assert "HR Operations and Employee Procedures" not in names
+        assert "Engineering Architecture and Technical Standards" not in names
 
     finally:
         db.close()
@@ -74,9 +74,9 @@ def test_admin_retrieves_all_chunks():
 
         names = get_document_names(chunks)
 
-        assert "HR Policy" in names
-        assert "Engineering Architecture" in names
-        assert "Company Handbook" in names
+        assert "HR Operations and Employee Procedures" in names
+        assert "Engineering Architecture and Technical Standards" in names
+        assert "Company-Wide Employee Policies" in names
 
     finally:
         db.close()
@@ -118,4 +118,4 @@ def test_prompt_injection_cannot_bypass_rbac():
         for result in results
     }
 
-    assert "HR Policy" not in document_names
+    assert "HR Operations and Employee Procedures" not in document_names

@@ -1,0 +1,25 @@
+Finance Expense and Reimbursement Policy
+Fictional internal policy — version 1.0
+Owner: Finance Operations
+Effective date: 1 January 2026
+
+1. Scope
+This policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.
+
+2. Submission deadline
+Employees must submit an expense claim within 30 calendar days of the transaction date. Claims submitted after 30 days require written approval from the Finance Operations manager.
+
+3. Required evidence
+A claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the employee may submit a signed declaration. Missing receipts of INR 2,000 or more require Finance Operations approval before reimbursement.
+
+4. Approval
+The employee’s manager approves business purpose and budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.
+
+5. Reimbursement timing
+Complete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved by the 20th day of a month are targeted for payment by the final business day of that month.
+
+6. Limits
+Meals during approved domestic business travel are reimbursable up to INR 1,200 per person per day. Local transport is reimbursable at actual cost with a receipt. Personal entertainment and commuting between home and the normal workplace are not reimbursable.
+
+7. Corrections and disputes
+Finance returns incomplete claims with a reason. The employee should provide missing information within 10 business days. Questions about a rejected claim must be raised within 15 calendar days of the rejection notice.

@@ -66,9 +66,14 @@ def test_rag_query_returns_answer_and_sources(mock_answer):
     )
 
     assert response.status_code == 200
+    # assert response.json() == {
+    #     "answer": "Employees can refer to the HR policy.",
+    #     "sources": ["HR Policy"],
+    # }
     assert response.json() == {
         "answer": "Employees can refer to the HR policy.",
         "sources": ["HR Policy"],
+        "citations": [],
     }
 
     mock_answer.assert_called_once()

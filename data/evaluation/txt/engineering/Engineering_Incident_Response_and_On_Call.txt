@@ -1,0 +1,25 @@
+Engineering Incident Response and On-Call
+Fictional internal policy — version 1.0
+Owner: Reliability Engineering
+Effective date: 1 January 2026
+
+1. Severity levels
+SEV-1 means a company-wide critical service is unavailable, or there is confirmed material data loss or active exploitation. SEV-2 means a major customer-facing capability is substantially degraded with no reasonable workaround. SEV-3 means a limited impact with a documented workaround.
+
+2. Acknowledgement targets
+The on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.
+
+3. Incident command
+For SEV-1 incidents, the first available on-call engineer starts mitigation and appoints an incident commander as soon as practical. The incident commander coordinates responders, maintains the incident timeline, and sends status updates every 30 minutes until the incident is downgraded or resolved.
+
+4. Escalation
+If the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another 10 minutes, the engineering manager is contacted. For suspected security incidents, the security on-call is notified immediately.
+
+5. Post-incident review
+A SEV-1 review is scheduled within 5 business days after resolution. A SEV-2 review is required when the incident lasted more than 60 minutes or caused confirmed data integrity issues. Reviews focus on system and process improvements, not individual blame.
+
+6. Action items
+Each review action item must have an owner and due date. The incident commander checks progress weekly until all high-priority actions are closed.
+
+7. Communications
+Only the designated communications lead posts external status updates. Internal updates must avoid sharing credentials, access tokens, or unredacted personal data.

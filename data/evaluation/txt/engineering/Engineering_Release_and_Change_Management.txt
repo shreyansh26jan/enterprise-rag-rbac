@@ -1,0 +1,25 @@
+Engineering Release and Change Management
+Fictional internal policy — version 1.0
+Owner: Engineering Operations
+Effective date: 1 January 2026
+
+1. Purpose
+This policy defines the minimum controls for releasing software changes to production.
+
+2. Change classification
+Standard changes are low-risk, repeatable changes covered by an approved runbook. Normal changes require review and a scheduled release window. Emergency changes address an active outage, security incident, or material data-integrity risk.
+
+3. Approval requirements
+A normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approval, but a retrospective review must be completed within two business days.
+
+4. Release windows
+Routine production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.
+
+5. Rollback and monitoring
+Every release must have a documented rollback or mitigation plan, a named release owner, and a monitoring period of at least 30 minutes. The release owner records the deployment version, start time, outcome, and any incident link in the release log.
+
+6. Freeze periods
+A release freeze begins at 17:00 local time on the last business day before a company-wide public launch and ends after the launch owner confirms stability. Security fixes and emergency reliability fixes may be exempted with incident commander approval.
+
+7. Records
+Change approvals and release logs are retained for 12 months. Missing approval evidence must be reported to Engineering Operations within one business day.

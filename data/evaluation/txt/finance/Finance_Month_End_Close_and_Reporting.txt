@@ -1,0 +1,25 @@
+Finance Month-End Close and Reporting
+Fictional internal policy — version 1.0
+Owner: Corporate Accounting
+Effective date: 1 January 2026
+
+1. Close calendar
+The month-end close begins on the first business day after month-end. Departments must submit accruals and supporting documents by the third business day. Corporate Accounting targets completion of the close by the seventh business day.
+
+2. Journal entries
+Manual journal entries require preparer and approver separation. Entries above INR 1,000,000 require approval from the controller or delegated finance director. No employee may prepare and approve the same entry.
+
+3. Reconciliations
+Balance-sheet account reconciliations are due by the fifth business day. Reconciling items older than 60 days must include an owner, explanation, and expected resolution date.
+
+4. Corrections
+A material error discovered after close must be reported to Corporate Accounting within one business day. The controller determines whether a restatement, adjustment, or disclosure is required.
+
+5. Reporting
+The monthly management reporting pack is distributed to department heads by the tenth business day. Reports containing employee-level compensation or bank details are restricted to authorized Finance personnel and approved recipients.
+
+6. Audit trail
+Close checklists, journal support, and reconciliation evidence are retained for seven years. Changes to a finalized close package must be logged with the editor, timestamp, reason, and approving controller.
+
+7. Confidentiality
+Financial forecasts, cash positions, and unannounced results are confidential. They must not be shared outside approved channels or included in public-facing documents.

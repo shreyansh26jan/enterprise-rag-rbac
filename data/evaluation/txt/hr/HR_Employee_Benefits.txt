@@ -1,0 +1,46 @@
+DOCUMENT TITLE: Employee Benefits Policy
+DOCUMENT ID: HR-BEN-001
+DEPARTMENT: Human Resources
+OWNER: Human Resources Department
+VERSION: 1.0
+EFFECTIVE DATE: 1 April 2026
+REVIEW DATE: 31 March 2027
+CLASSIFICATION: Confidential - Human Resources
+APPLICABILITY: Full-time employees of the fictional company
+
+1. PURPOSE
+This policy describes the standard benefits available to eligible full-time employees. It is a fictional internal policy created for the Enterprise RAG with RBAC evaluation project.
+
+2. ELIGIBILITY
+Employees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary agency workers are not covered by this policy.
+
+3. HEALTH AND WELLNESS ALLOWANCE
+Eligible employees may claim reimbursement of up to INR 18,000 per financial year for approved health and wellness expenses. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.
+Claims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team reviews eligibility; Finance processes approved reimbursements.
+Unused allowance expires at the end of the financial year and cannot be carried forward.
+
+4. LEARNING AND DEVELOPMENT
+Employees may request up to INR 30,000 per financial year for role-relevant courses, technical certifications, or approved professional workshops. The employee's reporting manager must approve the request before enrolment. HR must confirm that the course is relevant to the employee's development plan.
+Reimbursement requires proof of payment and evidence of completion. If an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.
+
+5. INTERNET AND REMOTE-WORK SUPPORT
+Employees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Claims must include a bill or receipt and be submitted monthly. The allowance is not paid automatically and cannot exceed the actual expense.
+
+6. PARENTAL SUPPORT
+Eligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes payment.
+
+7. BENEFIT CLAIM PROCESS
+Step 1: Employee submits the claim and supporting documents through the expense portal.
+Step 2: Reporting manager approves the claim where manager approval is required.
+Step 3: HR checks policy eligibility and supporting evidence.
+Step 4: Finance processes an approved claim in the next scheduled reimbursement cycle.
+Incomplete claims are returned to the employee with the missing information identified. The employee has 15 calendar days to provide the missing information.
+
+8. EXCLUSIONS
+The company does not reimburse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.
+
+9. QUESTIONS AND ESCALATION
+Questions about eligibility should be directed to the HR Benefits team. Questions about payment status after HR approval should be directed to Finance.
+
+10. POLICY CONTROL
+The Human Resources Department owns this policy. Exceptions require written approval from the Head of Human Resources and must be recorded with the employee's claim.

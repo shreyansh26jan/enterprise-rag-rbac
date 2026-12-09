@@ -56,3 +56,9 @@ test_rag_demo.py
 test_jwt_authentication.py
 test_page_number_add_in_db.py
 test_api_all_path.py
+test_paternity_prompt.py
+test_full_rag_prompt.py
+temp.py
+debug_rag_prompt.txt
+temp_txtfile_generator.py
+temp_pdf_generator.py

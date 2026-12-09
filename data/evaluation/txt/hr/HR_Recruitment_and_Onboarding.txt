@@ -1,0 +1,52 @@
+DOCUMENT TITLE: Recruitment and Employee Onboarding Procedure
+DOCUMENT ID: HR-REC-003
+DEPARTMENT: Human Resources
+OWNER: Human Resources Department
+VERSION: 1.0
+EFFECTIVE DATE: 1 April 2026
+REVIEW DATE: 31 March 2027
+CLASSIFICATION: Confidential - Human Resources
+APPLICABILITY: Hiring managers, interviewers, recruiters, and new full-time employees
+
+1. PURPOSE
+This procedure describes the standard recruitment and onboarding workflow. It is fictional internal test content for the Enterprise RAG with RBAC evaluation project.
+
+2. HEADCOUNT APPROVAL
+A hiring manager must obtain an approved headcount request before a role is advertised. The request must identify the department, job title, reporting manager, employment type, proposed work location, business justification, and approved compensation range.
+The Department Head reviews the business need. Finance confirms budget availability. HR may publish the vacancy only after both approvals are recorded.
+
+3. JOB POSTING
+The recruiter prepares the job description using the approved role template. The job description must include required skills, preferred skills, experience range, responsibilities, reporting line, and interview stages.
+A vacancy should remain open for at least 10 calendar days unless the Head of HR approves an exception.
+
+4. APPLICATION SCREENING
+HR checks applications against the minimum qualifications in the approved job description. Applications that do not meet mandatory requirements may be marked as not eligible. Recruiters must record a reason code for rejection at the screening stage.
+Candidate records must be stored only in approved company systems and must not be shared through personal email accounts.
+
+5. INTERVIEW PROCESS
+The standard process includes an HR screening discussion, a technical or role-specific interview, and a final discussion with the hiring manager. A role may require an additional assessment if the job description specifies it.
+Interview feedback should be submitted in the recruitment system within two working days of the interview. Each interviewer must record evidence-based feedback against the evaluation criteria.
+The hiring manager recommends the candidate. HR checks process completion and compensation alignment before an offer is issued.
+
+6. OFFER APPROVAL
+The proposed offer must remain within the approved compensation range. Any proposal outside that range requires written approval from the Department Head and Finance before HR prepares the offer.
+Only HR is authorized to issue the formal offer letter. A verbal indication from an interviewer is not an employment offer.
+
+7. PRE-JOINING CHECKLIST
+After the candidate accepts the offer, HR collects the signed offer acceptance, identity and address documentation required by company procedure, emergency contact details, and any role-specific declarations.
+Background verification must be initiated before the joining date. If verification is incomplete on the joining date, HR records the status and decides whether access to sensitive systems must be delayed.
+
+8. FIRST-DAY ONBOARDING
+On the first working day, HR conducts the company orientation and explains the code of conduct, attendance process, leave process, and benefits. The hiring manager explains team responsibilities and the initial work plan.
+IT creates the company account after receiving an approved access request. Access must follow the employee's role and least-privilege requirements.
+
+9. PROBATION
+New full-time employees have a standard probation period of six months. The manager should conduct a progress review after three months and a final probation review before the six-month period ends.
+The manager submits a recommendation to HR. HR records confirmation, extension, or other outcome according to the employee's appointment terms. Any probation extension must be communicated in writing.
+
+10. RECORD RETENTION AND CONFIDENTIALITY
+Recruitment records are confidential. Access is limited to authorized HR personnel and the hiring participants who need the information for the recruitment decision. Candidate information must not be used for unrelated purposes.
+HR maintains the official recruitment record in the approved system.
+
+11. RESPONSIBILITIES
+Hiring managers own role requirements and interview decisions. Finance validates budget and compensation exceptions. HR owns recruitment process controls, offer issuance, onboarding coordination, and employee records.

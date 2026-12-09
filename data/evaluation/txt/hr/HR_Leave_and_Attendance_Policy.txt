@@ -1,0 +1,49 @@
+DOCUMENT TITLE: Leave and Attendance Policy
+DOCUMENT ID: HR-LVE-002
+DEPARTMENT: Human Resources
+OWNER: Human Resources Department
+VERSION: 1.0
+EFFECTIVE DATE: 1 April 2026
+REVIEW DATE: 31 March 2027
+CLASSIFICATION: Confidential - Human Resources
+APPLICABILITY: Full-time employees of the fictional company
+
+1. PURPOSE
+This policy defines leave categories, accrual rules, request timelines, and attendance expectations. It is fictional test content for the Enterprise RAG with RBAC evaluation project.
+
+2. ANNUAL LEAVE
+Eligible full-time employees receive 18 working days of annual leave per calendar year. Leave accrues at 1.5 days per completed month of service. Employees joining during a calendar year receive a prorated balance.
+A planned annual-leave request of three or more consecutive working days should be submitted at least 10 calendar days before the first day of leave. A request for one or two days should normally be submitted at least three calendar days in advance.
+Annual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.
+
+3. SICK LEAVE
+Employees receive 10 working days of sick leave per calendar year. For an absence of more than two consecutive working days, the employee must provide a medical certificate to HR within five calendar days of returning to work.
+An employee who is unable to notify the manager before the workday begins should notify the manager as soon as reasonably possible and update the leave portal.
+
+4. CASUAL LEAVE
+Employees receive 6 working days of casual leave per calendar year. Casual leave may be used for personal matters and should generally not exceed two consecutive working days. Longer absences should be requested under annual leave unless HR approves an exception.
+Unused casual leave expires at the end of the calendar year and is not encashable.
+
+5. PARENTAL LEAVE
+Eligible employees may take 15 calendar days of paternity leave within six months of the child's birth or adoption placement. The request should be submitted to HR at least 15 calendar days before the expected start date where practicable. Supporting documentation may be requested.
+For this fictional policy, eligible employees may take 26 weeks of maternity leave, subject to applicable eligibility verification by HR. Employees should contact HR before the planned leave period to receive an individual leave schedule.
+
+6. PUBLIC HOLIDAYS
+The company publishes an annual holiday calendar. A holiday falling on a weekend does not automatically create a substitute working day. Any substitute holiday must be announced by HR.
+
+7. ATTENDANCE AND WORKING HOURS
+The standard work schedule is Monday to Friday, 9:30 a.m. to 6:00 p.m., with a 60-minute meal break. Employees must record attendance using the approved attendance system.
+Employees working in approved flexible arrangements must follow the schedule documented by their manager. Repeated missing attendance records should be reported to HR within two working days.
+
+8. LEAVE CARRY-FORWARD
+A maximum of 5 unused annual-leave days may be carried forward into the next calendar year. Carried-forward annual leave must be used by 31 March; any remaining carried-forward balance expires after that date.
+Sick leave and casual leave cannot be carried forward.
+
+9. EMERGENCY LEAVE
+In an emergency, an employee may notify the reporting manager by phone or approved messaging channel and complete the leave portal request within two working days after returning to work. The manager must record the decision in the portal.
+
+10. RESPONSIBILITIES
+Employees are responsible for submitting accurate requests and ensuring handover of urgent work. Managers are responsible for timely decisions and workload planning. HR maintains leave records and resolves policy interpretation questions.
+
+11. POLICY EXCEPTIONS
+Exceptions require written approval from the Head of Human Resources. Managers cannot independently change leave balances or policy entitlements.

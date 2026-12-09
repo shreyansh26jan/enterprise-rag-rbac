@@ -787,3 +787,80 @@ RRF and cross-encoder reranking.
 Citation labels included in generated answers.
 Structured citations response alongside the backward-compatible sources field.
 Grounding and prompt-injection protections.
+
+## Day 15: Dataset Expansion and Multi-Source Ingestion
+
+Expanded the Enterprise RAG system with a structured internal knowledge dataset across three data sources: **TXT files, PDF documents, and Confluence pages**.
+
+### 1. Knowledge Base Coverage
+
+The dataset is organized into four business domains:
+
+| Domain | Content | Authorized Roles |
+|---|---|---|
+| HR | Recruitment, onboarding, employee procedures, and HR operations | `admin`, `hr_manager` |
+| Engineering | Architecture, technical standards, secure development, and incident response | `admin`, `engineer` |
+| Finance | Financial controls, purchase approvals, expense procedures, and budget management | `admin` |
+| Company-wide | Employee information, workplace policies, communication, and IT security | `admin`, `hr_manager`, `engineer`, `employee` |
+
+The dataset includes three TXT files per domain, dedicated PDF documents for all four domains, and four purpose-built Confluence pages.
+
+### 2. Multi-Source Document Ingestion
+
+Implemented and validated ingestion from:
+
+- **TXT:** Internal knowledge documents processed into chunks and stored in PostgreSQL.
+- **PDF:** Domain-specific PDF documents processed using the existing PDF ingestion pipeline.
+- **Confluence:** Integrated Confluence Cloud pages through the Confluence API, extracting page content and metadata before storing them in the knowledge base.
+
+Confluence pages are tracked using stable page IDs (`source_id`) and source URLs (`source_url`), allowing existing documents to be identified during subsequent ingestion runs.
+
+### 3. Embedding Generation and Storage
+
+- Generated embeddings using the local Ollama embedding model `mxbai-embed-large`.
+- Stored 1024-dimensional embeddings using PostgreSQL with the `pgvector` extension.
+- Verified document chunks and embedding availability in the database.
+- Preserved existing document-role assignments when Confluence pages are re-ingested.
+- Newly ingested Confluence documents do not receive automatic role assignments; access must be explicitly configured.
+
+### 4. Role-Based Document Access
+
+Configured document-level access according to business roles.
+
+| Role | Accessible Knowledge |
+|---|---|
+| Admin | HR, Engineering, Finance, and Company-wide |
+| HR Manager | HR and Company-wide |
+| Engineer | Engineering and Company-wide |
+| Employee | Company-wide |
+
+Document access is managed through the existing role-assignment workflow rather than hardcoded source-specific permissions.
+
+The retrieval pipeline applies document authorization so that content belonging to unauthorized documents is excluded from retrieval.
+
+### 5. Initial Retrieval and RBAC Validation
+
+Performed initial end-to-end tests through the FastAPI RAG query endpoint.
+
+Validated scenarios included:
+
+- HR manager retrieving employee onboarding information from authorized HR documents.
+- Engineer retrieving pull-request and engineering development standards.
+- Engineer querying finance-related information without receiving restricted Finance documents.
+- Engineer asking an HR-related question without receiving restricted HR documents.
+
+Initial tests indicate that role-based retrieval isolation is functioning in the tested scenarios. They also revealed opportunities to improve retrieval relevance, context selection, and answer precision.
+
+### 6. Current Status
+
+**Completed:**
+- TXT, PDF, and Confluence dataset ingestion.
+- Embedding generation and database verification.
+- Document-level role assignments.
+- Initial positive and negative RBAC retrieval checks.
+
+**Next steps:**
+- Establish a retrieval evaluation benchmark.
+- Improve hybrid search relevance and context selection.
+- Evaluate reranking and other advanced RAG techniques.
+- Expand security, integration, and retrieval-quality testing.
