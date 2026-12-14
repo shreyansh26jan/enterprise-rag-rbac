@@ -1,0 +1,30 @@
+{
+    "run_id": "run_001",
+    "status": "historical_preliminary",
+    "benchmark_name": "Enterprise RAG Retrieval Evaluation",
+    "benchmark_version": "1.0",
+    "summary": {
+        "vector": {
+            "questions": 20,
+            "mean_precision_at_k": 0.4666666666666666,
+            "mean_recall_at_k": 0.6333333333333333,
+            "mean_reciprocal_rank": 0.7666666666666667,
+            "unauthorized_results": 0
+        },
+        "keyword": {
+            "questions": 20,
+            "mean_precision_at_k": 0.3333333333333333,
+            "mean_recall_at_k": 0.4666666666666667,
+            "mean_reciprocal_rank": 0.6083333333333333,
+            "unauthorized_results": 0
+        },
+        "hybrid_reranked": {
+            "questions": 20,
+            "mean_precision_at_k": 0.3833333333333333,
+            "mean_recall_at_k": 0.5333333333333333,
+            "mean_reciprocal_rank": 0.7166666666666667,
+            "unauthorized_results": 0
+        }
+    },
+    "note": "Preserved from the original baseline.json. Do not compare these metric values directly with corrected runs."
+}

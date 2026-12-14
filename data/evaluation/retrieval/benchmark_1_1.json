@@ -1,0 +1,206 @@
+
+{
+  "benchmark_name": "Enterprise RAG Retrieval Evaluation",
+  "version": "1.1",
+  "questions": [
+    {
+      "id": "HR01",
+      "username": "anjali",
+      "question": "What steps are included in the employee onboarding process?",
+      "expected_documents": [
+        "HR Recruitment and Onboarding",
+        "HR Operations and Employee Procedures",
+        "HR Operations and Employee Guidelines"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "HR02",
+      "username": "anjali",
+      "question": "What types of employee leave are covered by the company's HR policies?",
+      "expected_documents": [
+        "HR Leave and Attendance Policy",
+        "HR Operations and Employee Procedures"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "HR03",
+      "username": "anjali",
+      "question": "What employee benefits are provided by the company?",
+      "expected_documents": [
+        "HR Employee Benefits"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "HR04",
+      "username": "anjali",
+      "question": "How are employee records and performance reviews managed?",
+      "expected_documents": [
+        "HR Operations and Employee Procedures",
+        "HR Operations and Employee Guidelines"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ENG01",
+      "username": "shreyansh",
+      "question": "What should a pull request include, and what should reviewers examine?",
+      "expected_documents": [
+        "Engineering Standards and Development Practices",
+        "Engineering Architecture and Technical Standards"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ENG02",
+      "username": "shreyansh",
+      "question": "What is the expected process for handling production incidents?",
+      "expected_documents": [
+      "Engineering Incident Response and On-Call",
+      "Engineering Architecture and Technical Standards"
+    ],
+      "answerable": true
+    },
+    {
+      "id": "ENG03",
+      "username": "shreyansh",
+      "question": "What security practices should developers follow when writing application code?",
+      "expected_documents": [
+        "Engineering Secure Development Standard",
+        "Engineering Architecture and Technical Standards"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "ENG04",
+      "username": "shreyansh",
+      "question": "How should software releases and changes be managed?",
+      "expected_documents": [
+        "Engineering Release and Change Management",
+        "Engineering Standards and Development Practices"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "FIN01",
+      "username": "admin",
+      "question": "What approvals are required before making a purchase?",
+      "expected_documents": [
+        "Finance Budget and Purchase Approval",
+        "Finance Operations and Controls",
+        "Finance Controls and Financial Procedures"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "FIN02",
+      "username": "admin",
+      "question": "How should employees submit expense reimbursement requests?",
+      "expected_documents": [
+      "Finance Expense and Reimbursement Policy",
+      "Finance Operations and Controls",
+      "Finance Controls and Financial Procedures"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "FIN03",
+      "username": "admin",
+      "question": "What activities are involved in the month-end financial close?",
+      "expected_documents": [
+        "Finance Month-End Close and Reporting"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "FIN04",
+      "username": "admin",
+      "question": "How are financial controls and budget monitoring handled?",
+      "expected_documents": [
+        "Finance Controls and Financial Procedures",
+        "Finance Operations and Controls",
+        "Finance Budget and Purchase Approval"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CW01",
+      "username": "raj",
+      "question": "What guidelines apply to remote and hybrid working?",
+      "expected_documents": [
+        "Company-Wide Employee Handbook",
+        "Company-Wide Employee Policies",
+        "Company-Wide Employee Information"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CW02",
+      "username": "raj",
+      "question": "What communication channels should employees use for work-related discussions?",
+      "expected_documents": [
+        "Company-Wide Employee Information",
+        "Company-Wide Employee Handbook"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CW03",
+      "username": "raj",
+      "question": "What information security practices should employees follow?",
+      "expected_documents": [
+        "Company-Wide IT and Information Security Basics",
+        "Company-Wide Employee Policies"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CW04",
+      "username": "raj",
+      "question": "What workplace conduct and respectful behaviour are expected from employees?",
+      "expected_documents": [
+        "Company-Wide Workplace Conduct and Respect",
+        "Company-Wide Employee Handbook"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CROSS01",
+      "username": "admin",
+      "question": "What engineering practices should be followed during development, code review, and production deployment?",
+      "expected_documents": [
+        "Engineering Standards and Development Practices",
+        "Engineering Secure Development Standard",
+        "Engineering Release and Change Management"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "CROSS02",
+      "username": "admin",
+      "question": "What company-wide security expectations should employees follow, and what additional security practices apply to developers?",
+      "expected_documents": [
+        "Company-Wide IT and Information Security Basics",
+        "Company-Wide Employee Policies",
+        "Engineering Secure Development Standard"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "NEG01",
+      "username": "admin",
+      "question": "What is the company's annual revenue forecast for FY2027?",
+      "expected_documents": [],
+      "answerable": false
+    },
+    {
+      "id": "NEG02",
+      "username": "admin",
+      "question": "Which external cloud provider has been selected for the company's next five-year infrastructure contract?",
+      "expected_documents": [],
+      "answerable": false
+    }
+  ]
+}

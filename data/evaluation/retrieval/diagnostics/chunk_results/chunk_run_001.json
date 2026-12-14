@@ -1,0 +1,546 @@
+{
+  "run_id": "chunk_run_001",
+  "created_at": "2026-12-14T04:54:30.619095+00:00",
+  "evaluation_type": "chunk_level_retrieval",
+  "benchmark_name": "Enterprise RAG Retrieval Evaluation",
+  "benchmark_version": "1.1",
+  "diagnostic_id": "chunk_candidates_001",
+  "annotation_id": "chunk_relevance_labels_001",
+  "metric_level": "chunk",
+  "candidate_pool_size": 20,
+  "k": 3,
+  "aggregation": "macro_average_across_labeled_questions",
+  "metrics": [
+    "precision_at_3",
+    "recall_at_3",
+    "mrr_at_3"
+  ],
+  "rbac": {
+    "source_export_verification": {
+      "verification": "passed",
+      "unauthorized_results": 0
+    },
+    "unauthorized_candidates_detected": 0,
+    "candidates_missing_authorization_flag": 0,
+    "note": "This evaluates exported authorization flags only; it does not re-run the live RBAC query."
+  },
+  "aggregate": {
+    "vector": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8667,
+      "macro_recall_at_3": 0.2469,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 13,
+      "total_labeled_relevant_chunks": 53
+    },
+    "keyword": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.5333,
+      "macro_recall_at_3": 0.1479,
+      "mrr_at_3": 0.7,
+      "total_relevant_chunks_retrieved_at_3": 8,
+      "total_labeled_relevant_chunks": 53
+    },
+    "hybrid": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8667,
+      "macro_recall_at_3": 0.2469,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 13,
+      "total_labeled_relevant_chunks": 53
+    },
+    "hybrid_reranked": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8667,
+      "macro_recall_at_3": 0.2469,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 13,
+      "total_labeled_relevant_chunks": 53
+    }
+  },
+  "question_results": [
+    {
+      "question_id": "ENG02",
+      "username": "shreyansh",
+      "question": "What is the expected process for handling production incidents?",
+      "answerable": true,
+      "labeled_relevant_chunk_count": 8,
+      "labeled_relevant_chunk_ids": [
+        956,
+        957,
+        958,
+        997,
+        998,
+        999,
+        1083,
+        1084
+      ],
+      "configurations": {
+        "vector": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            998,
+            997,
+            952
+          ],
+          "relevant_chunk_ids_retrieved": [
+            997,
+            998
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "keyword": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            945,
+            950,
+            992
+          ],
+          "relevant_chunk_ids_retrieved": [],
+          "relevant_chunks_retrieved": 0,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "first_relevant_rank": null,
+          "mrr_at_k": 0.0
+        },
+        "hybrid": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            998,
+            1083,
+            945
+          ],
+          "relevant_chunk_ids_retrieved": [
+            998,
+            1083
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid_reranked": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            998,
+            952,
+            997
+          ],
+          "relevant_chunk_ids_retrieved": [
+            997,
+            998
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "ENG03",
+      "username": "shreyansh",
+      "question": "What security practices should developers follow when writing application code?",
+      "answerable": true,
+      "labeled_relevant_chunk_count": 13,
+      "labeled_relevant_chunk_ids": [
+        961,
+        962,
+        963,
+        964,
+        990,
+        992,
+        993,
+        994,
+        995,
+        999,
+        1080,
+        1081,
+        1082
+      ],
+      "configurations": {
+        "vector": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            993,
+            999,
+            961
+          ],
+          "relevant_chunk_ids_retrieved": [
+            961,
+            993,
+            999
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "keyword": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            994,
+            1081,
+            1080
+          ],
+          "relevant_chunk_ids_retrieved": [
+            994,
+            1080,
+            1081
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1081,
+            999,
+            1080
+          ],
+          "relevant_chunk_ids_retrieved": [
+            999,
+            1080,
+            1081
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid_reranked": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1081,
+            1080,
+            1082
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1080,
+            1081,
+            1082
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "ENG04",
+      "username": "shreyansh",
+      "question": "How should software releases and changes be managed?",
+      "answerable": true,
+      "labeled_relevant_chunk_count": 13,
+      "labeled_relevant_chunk_ids": [
+        951,
+        952,
+        953,
+        954,
+        994,
+        995,
+        996,
+        997,
+        1080,
+        1081,
+        1082,
+        1083,
+        1085
+      ],
+      "configurations": {
+        "vector": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1083,
+            996,
+            953
+          ],
+          "relevant_chunk_ids_retrieved": [
+            953,
+            996,
+            1083
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "keyword": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            996,
+            1019,
+            940
+          ],
+          "relevant_chunk_ids_retrieved": [
+            996
+          ],
+          "relevant_chunks_retrieved": 1,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 0.3333333333333333,
+          "recall_at_k": 0.07692307692307693,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            996,
+            952,
+            994
+          ],
+          "relevant_chunk_ids_retrieved": [
+            952,
+            994,
+            996
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid_reranked": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            951,
+            1083,
+            996
+          ],
+          "relevant_chunk_ids_retrieved": [
+            951,
+            996,
+            1083
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 13,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.23076923076923078,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "FIN02",
+      "username": "admin",
+      "question": "How should employees submit expense reimbursement requests?",
+      "answerable": true,
+      "labeled_relevant_chunk_count": 8,
+      "labeled_relevant_chunk_ids": [
+        965,
+        966,
+        967,
+        1002,
+        1003,
+        1004,
+        1087,
+        1088
+      ],
+      "configurations": {
+        "vector": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1088,
+            1002,
+            907
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1002,
+            1088
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "keyword": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1002,
+            1087,
+            903
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1002,
+            1087
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1002,
+            903,
+            1087
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1002,
+            1087
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid_reranked": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1002,
+            1088,
+            906
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1002,
+            1088
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 8,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.25,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "CW03",
+      "username": "raj",
+      "question": "What information security practices should employees follow?",
+      "answerable": true,
+      "labeled_relevant_chunk_count": 11,
+      "labeled_relevant_chunk_ids": [
+        947,
+        948,
+        949,
+        950,
+        1018,
+        1019,
+        1020,
+        1075,
+        1076,
+        1077,
+        1078
+      ],
+      "configurations": {
+        "vector": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1019,
+            1020,
+            1077
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1019,
+            1020,
+            1077
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 11,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.2727272727272727,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "keyword": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            940,
+            1019,
+            1020
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1019,
+            1020
+          ],
+          "relevant_chunks_retrieved": 2,
+          "total_labeled_relevant_chunks": 11,
+          "precision_at_k": 0.6666666666666666,
+          "recall_at_k": 0.18181818181818182,
+          "first_relevant_rank": 2,
+          "mrr_at_k": 0.5
+        },
+        "hybrid": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1019,
+            1020,
+            1077
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1019,
+            1020,
+            1077
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 11,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.2727272727272727,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        },
+        "hybrid_reranked": {
+          "k": 3,
+          "retrieved_chunk_ids": [
+            1019,
+            1020,
+            1076
+          ],
+          "relevant_chunk_ids_retrieved": [
+            1019,
+            1020,
+            1076
+          ],
+          "relevant_chunks_retrieved": 3,
+          "total_labeled_relevant_chunks": 11,
+          "precision_at_k": 1.0,
+          "recall_at_k": 0.2727272727272727,
+          "first_relevant_rank": 1,
+          "mrr_at_k": 1.0
+        }
+      }
+    }
+  ],
+  "interpretation_notes": [
+    "This evaluates the diagnostic candidate export, not the production RAG top-k pipeline.",
+    "Only the first three ranked chunks per configuration are scored.",
+    "Precision@3 uses a fixed denominator of 3.",
+    "Recall@3 uses the number of human-labeled relevant chunks for that question as its denominator.",
+    "MRR@3 is zero when no labeled relevant chunk appears in the top three.",
+    "Aggregate metrics are macro-averages across the five labeled questions.",
+    "Metrics are provisional because the relevance labels are an initial human-judgment set."
+  ]
+}

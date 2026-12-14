@@ -1,0 +1,98 @@
+{
+  "annotation_id": "chunk_relevance_labels_001",
+  "diagnostic_id": "chunk_candidates_001",
+  "benchmark_name": "Enterprise RAG Retrieval Evaluation",
+  "benchmark_version": "1.1",
+  "metric_level": "chunk",
+  "annotation_method": "Manual binary relevance labels based on whether the chunk directly or materially supports answering the benchmark question. Relevance is query-specific, not inferred solely from document title. Grade 1 = relevant; grade 0 = not relevant.",
+  "questions": {
+    "ENG02": {
+      "question": "What is the expected process for handling production incidents?",
+      "relevant_chunk_ids": [
+        956,
+        957,
+        958,
+        997,
+        998,
+        999,
+        1083,
+        1084
+      ],
+      "notes": "Includes severity/acknowledgement, incident command and escalation, monitoring, restoration, incident records, and post-incident review. Release-approval chunks are not counted as incident-response evidence."
+    },
+    "ENG03": {
+      "question": "What security practices should developers follow when writing application code?",
+      "relevant_chunk_ids": [
+        961,
+        962,
+        963,
+        964,
+        990,
+        992,
+        993,
+        994,
+        995,
+        999,
+        1080,
+        1081,
+        1082
+      ],
+      "notes": "Includes code review, dependency scanning, secrets handling, authorization testing, data protection, secure API/input/database practices, and security scrutiny. General employee security or incident-reporting content is not counted unless it addresses developer/code practices."
+    },
+    "ENG04": {
+      "question": "How should software releases and changes be managed?",
+      "relevant_chunk_ids": [
+        951,
+        952,
+        953,
+        954,
+        994,
+        995,
+        996,
+        997,
+        1080,
+        1081,
+        1082,
+        1083,
+        1085
+      ],
+      "notes": "Includes change classification/approval, release windows, rollback/monitoring, release records, deployment checks, ticketing, code review, testing, and release documentation."
+    },
+    "FIN02": {
+      "question": "How should employees submit expense reimbursement requests?",
+      "relevant_chunk_ids": [
+        965,
+        966,
+        967,
+        1002,
+        1003,
+        1004,
+        1087,
+        1088
+      ],
+      "notes": "Includes the expense claim process, required fields/evidence, deadlines, manager and Finance checks, and reimbursement timing. HR benefits reimbursement and purchase-request-only chunks are not relevant to this business-expense question."
+    },
+    "CW03": {
+      "question": "What information security practices should employees follow?",
+      "relevant_chunk_ids": [
+        947,
+        948,
+        949,
+        950,
+        1018,
+        1019,
+        1020,
+        1075,
+        1076,
+        1077,
+        1078
+      ],
+      "notes": "Includes account/password/MFA practices, phishing and incident reporting, device handling, data sharing, approved software/access, credentials, and protection of information during remote work. General meeting, attendance, conduct, and conflict-of-interest content is not relevant."
+    }
+  },
+  "label_semantics": {
+    "1": "Relevant",
+    "0": "Not relevant"
+  },
+  "caveat": "These labels are an initial human-judgment annotation set. Review before treating them as gold-standard ground truth, especially borderline chunks that contain adjacent policy material."
+}

@@ -1,0 +1,123 @@
+{
+  "evaluation_type": "chunk_level_retrieval",
+  "metric_level": "chunk",
+  "runs": [
+    {
+      "run_id": "chunk_run_001",
+      "file": "chunk_run_001.json",
+      "created_at": "2026-12-14T04:54:30.619095+00:00",
+      "diagnostic_id": "chunk_candidates_001",
+      "annotation_id": "chunk_relevance_labels_001",
+      "aggregate": {
+        "vector": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8667,
+          "macro_recall_at_3": 0.2469,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 13,
+          "total_labeled_relevant_chunks": 53
+        },
+        "keyword": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.5333,
+          "macro_recall_at_3": 0.1479,
+          "mrr_at_3": 0.7,
+          "total_relevant_chunks_retrieved_at_3": 8,
+          "total_labeled_relevant_chunks": 53
+        },
+        "hybrid": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8667,
+          "macro_recall_at_3": 0.2469,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 13,
+          "total_labeled_relevant_chunks": 53
+        },
+        "hybrid_reranked": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8667,
+          "macro_recall_at_3": 0.2469,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 13,
+          "total_labeled_relevant_chunks": 53
+        }
+      }
+    },
+    {
+      "run_id": "chunk_run_002",
+      "file": "chunk_run_002.json",
+      "created_at": "2026-12-14T05:32:27.861816+00:00",
+      "diagnostic_id": "chunk_candidates_002",
+      "annotation_id": "chunk_relevance_labels_002",
+      "aggregate": {
+        "vector": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8667,
+          "macro_recall_at_3": 0.2784,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 13,
+          "total_labeled_relevant_chunks": 47
+        },
+        "keyword": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.4667,
+          "macro_recall_at_3": 0.1419,
+          "mrr_at_3": 0.7,
+          "total_relevant_chunks_retrieved_at_3": 7,
+          "total_labeled_relevant_chunks": 47
+        },
+        "hybrid": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8,
+          "macro_recall_at_3": 0.2617,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 12,
+          "total_labeled_relevant_chunks": 47
+        },
+        "hybrid_reranked": {
+          "questions_evaluated": 5,
+          "macro_precision_at_3": 0.8,
+          "macro_recall_at_3": 0.2617,
+          "mrr_at_3": 1.0,
+          "total_relevant_chunks_retrieved_at_3": 12,
+          "total_labeled_relevant_chunks": 47
+        }
+      }
+    }
+  ],
+  "latest_run_id": "chunk_run_002",
+  "latest_aggregate": {
+    "vector": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8667,
+      "macro_recall_at_3": 0.2784,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 13,
+      "total_labeled_relevant_chunks": 47
+    },
+    "keyword": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.4667,
+      "macro_recall_at_3": 0.1419,
+      "mrr_at_3": 0.7,
+      "total_relevant_chunks_retrieved_at_3": 7,
+      "total_labeled_relevant_chunks": 47
+    },
+    "hybrid": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8,
+      "macro_recall_at_3": 0.2617,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 12,
+      "total_labeled_relevant_chunks": 47
+    },
+    "hybrid_reranked": {
+      "questions_evaluated": 5,
+      "macro_precision_at_3": 0.8,
+      "macro_recall_at_3": 0.2617,
+      "mrr_at_3": 1.0,
+      "total_relevant_chunks_retrieved_at_3": 12,
+      "total_labeled_relevant_chunks": 47
+    }
+  }
+}

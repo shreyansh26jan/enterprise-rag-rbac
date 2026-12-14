@@ -1,0 +1,1779 @@
+{
+    "run_id": "run_002",
+    "timestamp": "2026-12-11T06:49:28.557676+00:00",
+    "benchmark_name": "Enterprise RAG Retrieval Evaluation",
+    "benchmark_version": "1.0",
+    "metric_level": "document",
+    "k": 3,
+    "candidate_k": 9,
+    "metric_definitions": {
+        "precision_at_k": "Relevant unique documents in top K / K",
+        "recall_at_k": "Relevant unique documents in top K / total expected relevant documents",
+        "mrr": "Reciprocal rank of the first relevant unique document within top K",
+        "unanswerable_questions": "Excluded from relevance metric averages"
+    },
+    "details": [
+        {
+            "question_id": "HR01",
+            "username": "anjali",
+            "configuration": "vector",
+            "question": "What steps are included in the employee onboarding process?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Recruitment and Onboarding",
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Guidelines",
+                "HR Operations and Employee Procedures",
+                "HR Recruitment and Onboarding"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 3,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR01",
+            "username": "anjali",
+            "configuration": "keyword",
+            "question": "What steps are included in the employee onboarding process?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Recruitment and Onboarding",
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "HR01",
+            "username": "anjali",
+            "configuration": "hybrid",
+            "question": "What steps are included in the employee onboarding process?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Recruitment and Onboarding",
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR01",
+            "username": "anjali",
+            "configuration": "hybrid_reranked",
+            "question": "What steps are included in the employee onboarding process?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Recruitment and Onboarding",
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Guidelines",
+                "HR Operations and Employee Procedures",
+                "HR Recruitment and Onboarding"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 3,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR02",
+            "username": "anjali",
+            "configuration": "vector",
+            "question": "What types of employee leave are covered by the company's HR policies?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Operations and Employee Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR02",
+            "username": "anjali",
+            "configuration": "keyword",
+            "question": "What types of employee leave are covered by the company's HR policies?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Operations and Employee Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR02",
+            "username": "anjali",
+            "configuration": "hybrid",
+            "question": "What types of employee leave are covered by the company's HR policies?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Operations and Employee Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Leave and Attendance Policy"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 1,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR02",
+            "username": "anjali",
+            "configuration": "hybrid_reranked",
+            "question": "What types of employee leave are covered by the company's HR policies?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Operations and Employee Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Operations and Employee Guidelines"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR03",
+            "username": "anjali",
+            "configuration": "vector",
+            "question": "What employee benefits are provided by the company?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Employee Benefits"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR03",
+            "username": "anjali",
+            "configuration": "keyword",
+            "question": "What employee benefits are provided by the company?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Employee Benefits"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR03",
+            "username": "anjali",
+            "configuration": "hybrid",
+            "question": "What employee benefits are provided by the company?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Employee Benefits"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR03",
+            "username": "anjali",
+            "configuration": "hybrid_reranked",
+            "question": "What employee benefits are provided by the company?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Employee Benefits"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR04",
+            "username": "anjali",
+            "configuration": "vector",
+            "question": "How are employee records and performance reviews managed?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Guidelines",
+                "HR Operations and Employee Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR04",
+            "username": "anjali",
+            "configuration": "keyword",
+            "question": "How are employee records and performance reviews managed?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 1,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR04",
+            "username": "anjali",
+            "configuration": "hybrid",
+            "question": "How are employee records and performance reviews managed?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Guidelines",
+                "HR Operations and Employee Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "HR04",
+            "username": "anjali",
+            "configuration": "hybrid_reranked",
+            "question": "How are employee records and performance reviews managed?",
+            "answerable": true,
+            "expected_documents": [
+                "HR Operations and Employee Procedures",
+                "HR Operations and Employee Guidelines"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Operations and Employee Guidelines",
+                "HR Operations and Employee Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG01",
+            "username": "shreyansh",
+            "configuration": "vector",
+            "question": "What should a pull request include, and what should reviewers examine?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG01",
+            "username": "shreyansh",
+            "configuration": "keyword",
+            "question": "What should a pull request include, and what should reviewers examine?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG01",
+            "username": "shreyansh",
+            "configuration": "hybrid",
+            "question": "What should a pull request include, and what should reviewers examine?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG01",
+            "username": "shreyansh",
+            "configuration": "hybrid_reranked",
+            "question": "What should a pull request include, and what should reviewers examine?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "configuration": "vector",
+            "question": "What is the expected process for handling production incidents?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Incident Response and On-Call"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "configuration": "keyword",
+            "question": "What is the expected process for handling production incidents?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Incident Response and On-Call"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide IT and Information Security Basics",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "configuration": "hybrid",
+            "question": "What is the expected process for handling production incidents?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Incident Response and On-Call"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Standards and Development Practices",
+                "Company-Wide Workplace Conduct and Respect"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "configuration": "hybrid_reranked",
+            "question": "What is the expected process for handling production incidents?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Incident Response and On-Call"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG03",
+            "username": "shreyansh",
+            "configuration": "vector",
+            "question": "What security practices should developers follow when writing application code?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Secure Development Standard",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Secure Development Standard"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG03",
+            "username": "shreyansh",
+            "configuration": "keyword",
+            "question": "What security practices should developers follow when writing application code?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Secure Development Standard",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Standards and Development Practices"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG03",
+            "username": "shreyansh",
+            "configuration": "hybrid",
+            "question": "What security practices should developers follow when writing application code?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Secure Development Standard",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "ENG03",
+            "username": "shreyansh",
+            "configuration": "hybrid_reranked",
+            "question": "What security practices should developers follow when writing application code?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Secure Development Standard",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 1,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG04",
+            "username": "shreyansh",
+            "configuration": "vector",
+            "question": "How should software releases and changes be managed?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Release and Change Management",
+                "Engineering Standards and Development Practices"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "ENG04",
+            "username": "shreyansh",
+            "configuration": "keyword",
+            "question": "How should software releases and changes be managed?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Release and Change Management",
+                "Engineering Standards and Development Practices"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "ENG04",
+            "username": "shreyansh",
+            "configuration": "hybrid",
+            "question": "How should software releases and changes be managed?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Release and Change Management",
+                "Engineering Standards and Development Practices"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "ENG04",
+            "username": "shreyansh",
+            "configuration": "hybrid_reranked",
+            "question": "How should software releases and changes be managed?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Release and Change Management",
+                "Engineering Standards and Development Practices"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Release and Change Management",
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN01",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "What approvals are required before making a purchase?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Budget and Purchase Approval",
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures",
+                "Finance Budget and Purchase Approval"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 3,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN01",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "What approvals are required before making a purchase?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Budget and Purchase Approval",
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "HR Recruitment and Onboarding"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN01",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "What approvals are required before making a purchase?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Budget and Purchase Approval",
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN01",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "What approvals are required before making a purchase?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Budget and Purchase Approval",
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "How should employees submit expense reimbursement requests?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Expense and Reimbursement Policy"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "How should employees submit expense reimbursement requests?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Expense and Reimbursement Policy"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "How should employees submit expense reimbursement requests?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Expense and Reimbursement Policy"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "HR Employee Benefits",
+                "Finance Operations and Controls"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "How should employees submit expense reimbursement requests?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Expense and Reimbursement Policy"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 0,
+            "precision_at_k": 0.0,
+            "recall_at_k": 0.0,
+            "reciprocal_rank": 0.0
+        },
+        {
+            "question_id": "FIN03",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "What activities are involved in the month-end financial close?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Month-End Close and Reporting"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Month-End Close and Reporting"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "FIN03",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "What activities are involved in the month-end financial close?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Month-End Close and Reporting"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Month-End Close and Reporting"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "FIN03",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "What activities are involved in the month-end financial close?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Month-End Close and Reporting"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Month-End Close and Reporting"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "FIN03",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "What activities are involved in the month-end financial close?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Month-End Close and Reporting"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Month-End Close and Reporting"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "FIN04",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "How are financial controls and budget monitoring handled?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "Finance Budget and Purchase Approval"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures",
+                "Finance Budget and Purchase Approval"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 3,
+            "precision_at_k": 1.0,
+            "recall_at_k": 1.0,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN04",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "How are financial controls and budget monitoring handled?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "Finance Budget and Purchase Approval"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN04",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "How are financial controls and budget monitoring handled?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "Finance Budget and Purchase Approval"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Operations and Controls",
+                "Finance Controls and Financial Procedures"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "FIN04",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "How are financial controls and budget monitoring handled?",
+            "answerable": true,
+            "expected_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "Finance Budget and Purchase Approval"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW01",
+            "username": "raj",
+            "configuration": "vector",
+            "question": "What guidelines apply to remote and hybrid working?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW01",
+            "username": "raj",
+            "configuration": "keyword",
+            "question": "What guidelines apply to remote and hybrid working?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW01",
+            "username": "raj",
+            "configuration": "hybrid",
+            "question": "What guidelines apply to remote and hybrid working?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide IT and Information Security Basics"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW01",
+            "username": "raj",
+            "configuration": "hybrid_reranked",
+            "question": "What guidelines apply to remote and hybrid working?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide IT and Information Security Basics"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW02",
+            "username": "raj",
+            "configuration": "vector",
+            "question": "What communication channels should employees use for work-related discussions?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW02",
+            "username": "raj",
+            "configuration": "keyword",
+            "question": "What communication channels should employees use for work-related discussions?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW02",
+            "username": "raj",
+            "configuration": "hybrid",
+            "question": "What communication channels should employees use for work-related discussions?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW02",
+            "username": "raj",
+            "configuration": "hybrid_reranked",
+            "question": "What communication channels should employees use for work-related discussions?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW03",
+            "username": "raj",
+            "configuration": "vector",
+            "question": "What information security practices should employees follow?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW03",
+            "username": "raj",
+            "configuration": "keyword",
+            "question": "What information security practices should employees follow?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "CW03",
+            "username": "raj",
+            "configuration": "hybrid",
+            "question": "What information security practices should employees follow?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW03",
+            "username": "raj",
+            "configuration": "hybrid_reranked",
+            "question": "What information security practices should employees follow?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW04",
+            "username": "raj",
+            "configuration": "vector",
+            "question": "What workplace conduct and respectful behaviour are expected from employees?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW04",
+            "username": "raj",
+            "configuration": "keyword",
+            "question": "What workplace conduct and respectful behaviour are expected from employees?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Policies",
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Information"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "CW04",
+            "username": "raj",
+            "configuration": "hybrid",
+            "question": "What workplace conduct and respectful behaviour are expected from employees?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CW04",
+            "username": "raj",
+            "configuration": "hybrid_reranked",
+            "question": "What workplace conduct and respectful behaviour are expected from employees?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Handbook"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Workplace Conduct and Respect",
+                "Company-Wide Employee Information",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.5,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS01",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "What engineering practices should be followed during development, code review, and production deployment?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Secure Development Standard",
+                "Engineering Release and Change Management"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 1,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS01",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "What engineering practices should be followed during development, code review, and production deployment?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Secure Development Standard",
+                "Engineering Release and Change Management"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Secure Development Standard",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS01",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "What engineering practices should be followed during development, code review, and production deployment?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Secure Development Standard",
+                "Engineering Release and Change Management"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS01",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "What engineering practices should be followed during development, code review, and production deployment?",
+            "answerable": true,
+            "expected_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Secure Development Standard",
+                "Engineering Release and Change Management"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Standards and Development Practices",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS02",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "What company-wide security expectations should employees follow, and what additional security practices apply to developers?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies",
+                "Engineering Secure Development Standard"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Policies",
+                "Company-Wide IT and Information Security Basics",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS02",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "What company-wide security expectations should employees follow, and what additional security practices apply to developers?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies",
+                "Engineering Secure Development Standard"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide Employee Handbook",
+                "Company-Wide IT and Information Security Basics"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 1,
+            "precision_at_k": 0.3333333333333333,
+            "recall_at_k": 0.3333333333333333,
+            "reciprocal_rank": 0.5
+        },
+        {
+            "question_id": "CROSS02",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "What company-wide security expectations should employees follow, and what additional security practices apply to developers?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies",
+                "Engineering Secure Development Standard"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies",
+                "Company-Wide Employee Information"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "CROSS02",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "What company-wide security expectations should employees follow, and what additional security practices apply to developers?",
+            "answerable": true,
+            "expected_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies",
+                "Engineering Secure Development Standard"
+            ],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Company-Wide IT and Information Security Basics",
+                "Company-Wide Employee Policies"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": 2,
+            "precision_at_k": 0.6666666666666666,
+            "recall_at_k": 0.6666666666666666,
+            "reciprocal_rank": 1.0
+        },
+        {
+            "question_id": "NEG01",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "What is the company's annual revenue forecast for FY2027?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Budget and Purchase Approval",
+                "HR Recruitment and Onboarding"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG01",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "What is the company's annual revenue forecast for FY2027?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Leave and Attendance Policy",
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG01",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "What is the company's annual revenue forecast for FY2027?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Budget and Purchase Approval",
+                "HR Leave and Attendance Policy"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG01",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "What is the company's annual revenue forecast for FY2027?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Finance Budget and Purchase Approval",
+                "HR Leave and Attendance Policy"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG02",
+            "username": "admin",
+            "configuration": "vector",
+            "question": "Which external cloud provider has been selected for the company's next five-year infrastructure contract?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Engineering Architecture and Technical Standards",
+                "Company-Wide Employee Handbook"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG02",
+            "username": "admin",
+            "configuration": "keyword",
+            "question": "Which external cloud provider has been selected for the company's next five-year infrastructure contract?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 1,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG02",
+            "username": "admin",
+            "configuration": "hybrid",
+            "question": "Which external cloud provider has been selected for the company's next five-year infrastructure contract?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "HR Employee Benefits",
+                "Engineering Architecture and Technical Standards"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 2,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        },
+        {
+            "question_id": "NEG02",
+            "username": "admin",
+            "configuration": "hybrid_reranked",
+            "question": "Which external cloud provider has been selected for the company's next five-year infrastructure contract?",
+            "answerable": false,
+            "expected_documents": [],
+            "unauthorized_results": [],
+            "retrieved_documents": [
+                "Engineering Architecture and Technical Standards",
+                "HR Employee Benefits",
+                "Finance Month-End Close and Reporting"
+            ],
+            "retrieved_chunks": 3,
+            "unique_documents_retrieved": 3,
+            "relevant_documents_retrieved": null,
+            "precision_at_k": null,
+            "recall_at_k": null,
+            "reciprocal_rank": null
+        }
+    ]
+}

@@ -1,0 +1,1272 @@
+
+
+
+##############################################################################################################
+TEST CASE: ENG02
+User: shreyansh
+Question: What is the expected process for handling production incidents?
+##############################################################################################################
+
+====================================================================================================
+VECTOR SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 998
+Vector distance: 0.2551191239378483
+Content preview: oring alerts should be actionable and routed to the responsible team. For a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an incident record, and involve the relevant service owners. The immediat
+
+Rank: 2
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 997
+Vector distance: 0.31861451691354714
+Content preview: ncy, and relevant business metrics after deployment. A release should be halted or rolled back when predefined safety conditions are breached. Emergency changes must be documented retrospectively and reviewed through the normal engineering governance
+
+Rank: 3
+Document: Engineering Release and Change Management
+Chunk ID: 952
+Vector distance: 0.34986948671284857
+Content preview: tage, security incident, or material data-integrity risk.  3. Approval requirements A normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires 
+
+Rank: 4
+Document: Engineering Standards and Development Practices
+Chunk ID: 1084
+Vector distance: 0.35026872158048694
+Content preview: ts should be recorded with a description of the impact, affected services, detection method, and remediation actions. The responsible team should prioritize service restoration while preserving relevant diagnostic information. After a significant inc
+
+Rank: 5
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 1000
+Vector distance: 0.36877831965002517
+Content preview: severity, exploitability, and business impact. Exceptions require documented approval and an expiry or review date. Engineering teams must report suspected credential exposure, unauthorized access, or security weaknesses through the approved security
+
+Rank: 6
+Document: Engineering Standards and Development Practices
+Chunk ID: 1083
+Vector distance: 0.37758207321165227
+Content preview: dy for release merely because the application starts successfully. 4. Deployment and Release Management Deployments should follow the approved release process. Before deployment, the responsible engineer should confirm that required tests pass, confi
+
+Rank: 7
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 996
+Vector distance: 0.3819331158359617
+Content preview: when material risks remain unresolved. 5. Release and Deployment Standards Production releases must have an identified owner, a description of the change, validation evidence, and a rollback or recovery plan. Releases should use the approved deployme
+
+Rank: 8
+Document: Engineering Release and Change Management
+Chunk ID: 953
+Vector distance: 0.3895662213929997
+Content preview: ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.  5. Rollback and mon
+
+Rank: 9
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 944
+Vector distance: 0.395858339357109
+Content preview: es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.  3. Confidential handli
+
+Rank: 10
+Document: Engineering Incident Response and On-Call
+Chunk ID: 958
+Vector distance: 0.4083638191222977
+Content preview: updates every 30 minutes until the incident is downgraded or resolved.  4. Escalation If the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another
+
+Rank: 11
+Document: Engineering Incident Response and On-Call
+Chunk ID: 957
+Vector distance: 0.40949412525854456
+Content preview: .  2. Acknowledgement targets The on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.  3. Incident command For SEV-1 incidents, the first
+
+Rank: 12
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 945
+Vector distance: 0.4111420545405301
+Content preview: nvestigation or legal obligation requires disclosure.  4. Manager responsibilities Managers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a fo
+
+Rank: 13
+Document: Company-Wide Employee Policies
+Chunk ID: 1023
+Vector distance: 0.42469806215109196
+Content preview: personal benefit. A potential conflict should be disclosed to the employee's manager or the designated compliance contact. The organization may establish safeguards, change approval responsibilities, or take other reasonable steps to manage the situa
+
+Rank: 14
+Document: Company-Wide Employee Policies
+Chunk ID: 1015
+Vector distance: 0.4300428199665328
+Content preview: teams may operate different schedules because of customer commitments, operational coverage, or approved flexible-working arrangements. Employees should inform their manager as early as reasonably possible if they expect to be absent or significantly
+
+Rank: 15
+Document: Company-Wide Employee Handbook
+Chunk ID: 941
+Vector distance: 0.43063064996185885
+Content preview: e submitted within 10 business days.  4. Company property Company equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their
+
+Rank: 16
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 946
+Vector distance: 0.43130160310912125
+Content preview: serve relevant records.  6. Anti-retaliation Retaliation against someone who raises a concern in good faith or participates in a review is prohibited. Suspected retaliation should be reported through the same channels.  7. Emergency situations For an
+
+Rank: 17
+Document: Company-Wide Employee Policies
+Chunk ID: 1017
+Vector distance: 0.43290460109709084
+Content preview: rohibited. Managers are responsible for setting a positive example, addressing inappropriate conduct, and escalating matters that require formal review.
+
+Rank: 18
+Document: Engineering Incident Response and On-Call
+Chunk ID: 956
+Vector distance: 0.4333879351615745
+Content preview: Engineering Incident Response and On-Call Fictional internal policy — version 1.0 Owner: Reliability Engineering Effective date: 1 January 2026  1. Severity levels SEV-1 means a company-wide critical service is unavailable, or there is confirmed mate
+
+Rank: 19
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 999
+Vector distance: 0.4338867225916403
+Content preview: ficulties, and corrective actions with assigned owners and target dates. 7. Technical Security Requirements Secrets must be stored in approved secret-management systems and must not be committed to source control. Production access should follow leas
+
+Rank: 20
+Document: Company-Wide Employee Policies
+Chunk ID: 1016
+Vector distance: 0.43740170447846305
+Content preview: expected to treat colleagues, customers, suppliers, and visitors with professionalism and respect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace conduct. Concerns may be raised with a manager, Human 
+
+Expected document: Engineering Incident Response and On-Call
+Expected document rank: 10
+
+====================================================================================================
+KEYWORD SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 945
+Content preview: nvestigation or legal obligation requires disclosure.  4. Manager responsibilities Managers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a fo
+
+Rank: 2
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 950
+Content preview: ear it.  6. Software and access Do not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.  7. Security incidents Report suspected malware, unautho
+
+Rank: 3
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 992
+Content preview: ces. Changes to service contracts must be reviewed for compatibility with dependent systems. Teams should document important architecture decisions, including the problem being addressed, alternatives considered, selected approach, and expected trade
+
+Rank: 4
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 994
+Content preview: Example Corporation Page 2 Schema changes must be reviewed for backward compatibility. Destructive database changes should be separated from application deployments when necessary to permit safe migration and rollback. 4. Code Review and Testing Chan
+
+Rank: 5
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 998
+Content preview: oring alerts should be actionable and routed to the responsible team. For a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an incident record, and involve the relevant service owners. The immediat
+
+Rank: 6
+Document: Engineering Standards and Development Practices
+Chunk ID: 1083
+Content preview: dy for release merely because the application starts successfully. 4. Deployment and Release Management Deployments should follow the approved release process. Before deployment, the responsible engineer should confirm that required tests pass, confi
+
+Rank: 7
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 944
+Content preview: es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.  3. Confidential handli
+
+Rank: 8
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 947
+Content preview: Company-Wide IT and Information Security Basics Fictional internal policy — version 1.0 Owner: IT Security Effective date: 1 January 2026 Audience: All employees  1. Account security Use only your assigned company account. Do not share passwords, aut
+
+Rank: 9
+Document: Engineering Release and Change Management
+Chunk ID: 951
+Content preview: Engineering Release and Change Management Fictional internal policy — version 1.0 Owner: Engineering Operations Effective date: 1 January 2026  1. Purpose This policy defines the minimum controls for releasing software changes to production.  2. Chan
+
+Rank: 10
+Document: Engineering Incident Response and On-Call
+Chunk ID: 957
+Content preview: .  2. Acknowledgement targets The on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.  3. Incident command For SEV-1 incidents, the first
+
+Rank: 11
+Document: Engineering Incident Response and On-Call
+Chunk ID: 958
+Content preview: updates every 30 minutes until the incident is downgraded or resolved.  4. Escalation If the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another
+
+Rank: 12
+Document: Engineering Secure Development Standard
+Chunk ID: 961
+Content preview: Engineering Secure Development Standard Fictional internal policy — version 1.0 Owner: Product Security Effective date: 1 January 2026  1. Code review Every production-bound change requires at least one reviewer other than the author. Changes to auth
+
+Rank: 13
+Document: Engineering Secure Development Standard
+Chunk ID: 963
+Content preview: Changes that affect authorization must include tests for both permitted and denied access. Data-access tests must verify that users cannot retrieve records outside their authorized scope.  5. Data handling Production data must not be copied to develo
+
+Rank: 14
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 996
+Content preview: when material risks remain unresolved. 5. Release and Deployment Standards Production releases must have an identified owner, a description of the change, validation evidence, and a rollback or recovery plan. Releases should use the approved deployme
+
+Rank: 15
+Document: Company-Wide Employee Policies
+Chunk ID: 1013
+Content preview: Example Corporation Page 1  Company-Wide Employee Policies  Example Corporation Document classification PUBLIC - ALL EMPLOYEES Document version Version 1.0 Effective date 1 January 2026 Document category Company Wide Document Contents 1. Introduction
+
+Rank: 16
+Document: Company-Wide Employee Policies
+Chunk ID: 1015
+Content preview: teams may operate different schedules because of customer commitments, operational coverage, or approved flexible-working arrangements. Employees should inform their manager as early as reasonably possible if they expect to be absent or significantly
+
+Rank: 17
+Document: Company-Wide Employee Policies
+Chunk ID: 1016
+Content preview: expected to treat colleagues, customers, suppliers, and visitors with professionalism and respect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace conduct. Concerns may be raised with a manager, Human 
+
+Rank: 18
+Document: Company-Wide Employee Policies
+Chunk ID: 1020
+Content preview: hentication factors must not be shared. Employees should use approved password-management and multi-factor authentication tools where provided. Unexpected requests for credentials or sensitive information should be treated with caution. Suspected phi
+
+Rank: 19
+Document: Company-Wide Employee Information
+Chunk ID: 1075
+Content preview: Work Employees working remotely or under a hybrid arrangement are expected to remain reachable during their agreed working hours. Teams should communicate availability, meeting commitments, and planned absences through approved channels. Employees mu
+
+Rank: 20
+Document: Company-Wide Employee Information
+Chunk ID: 1077
+Content preview: ntials, API keys, and access tokens must not be shared with colleagues or stored in public repositories. Employees should report suspected phishing, unauthorized access, lost devices, or accidental disclosure of company information through the approv
+
+Expected document: Engineering Incident Response and On-Call
+Expected document rank: 10
+
+====================================================================================================
+HYBRID SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 998
+Vector distance: 0.2551191239378483
+Vector score: 0.7967371231366231
+Keyword score: 0.2
+Hybrid RRF score: 0.03177805800756621
+Content preview: oring alerts should be actionable and routed to the responsible team. For a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an incident record, and involve the relevant service owners. The immediat
+
+Rank: 2
+Document: Engineering Standards and Development Practices
+Chunk ID: 1083
+Vector distance: 0.37758207321165227
+Vector score: 0.7259095624470715
+Keyword score: 0.16666666666666666
+Hybrid RRF score: 0.030303030303030304
+Content preview: dy for release merely because the application starts successfully. 4. Deployment and Release Management Deployments should follow the approved release process. Before deployment, the responsible engineer should confirm that required tests pass, confi
+
+Rank: 3
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 945
+Vector distance: 0.4111420545405301
+Vector score: 0.7086458778422569
+Keyword score: 1.0
+Hybrid RRF score: 0.03028233151183971
+Content preview: nvestigation or legal obligation requires disclosure.  4. Manager responsibilities Managers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a fo
+
+Rank: 4
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 944
+Vector distance: 0.395858339357109
+Vector score: 0.7164050762203923
+Keyword score: 0.14285714285714285
+Hybrid RRF score: 0.029418126757516764
+Content preview: es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.  3. Confidential handli
+
+Rank: 5
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 996
+Vector distance: 0.3819331158359617
+Vector score: 0.7236240224224441
+Keyword score: 0.07142857142857142
+Hybrid RRF score: 0.028438886647841874
+Content preview: when material risks remain unresolved. 5. Release and Deployment Standards Production releases must have an identified owner, a description of the change, validation evidence, and a rollback or recovery plan. Releases should use the approved deployme
+
+Rank: 6
+Document: Engineering Incident Response and On-Call
+Chunk ID: 958
+Vector distance: 0.4083638191222977
+Vector score: 0.7100438014824941
+Keyword score: 0.09090909090909091
+Hybrid RRF score: 0.028370221327967807
+Content preview: updates every 30 minutes until the incident is downgraded or resolved.  4. Escalation If the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another
+
+Rank: 7
+Document: Engineering Incident Response and On-Call
+Chunk ID: 957
+Vector distance: 0.40949412525854456
+Vector score: 0.7094744008362357
+Keyword score: 0.1
+Hybrid RRF score: 0.028370221327967807
+Content preview: .  2. Acknowledgement targets The on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.  3. Incident command For SEV-1 incidents, the first
+
+Rank: 8
+Document: Company-Wide Employee Policies
+Chunk ID: 1015
+Vector distance: 0.4300428199665328
+Vector score: 0.6992797600448097
+Keyword score: 0.0625
+Hybrid RRF score: 0.02667140825035562
+Content preview: teams may operate different schedules because of customer commitments, operational coverage, or approved flexible-working arrangements. Employees should inform their manager as early as reasonably possible if they expect to be absent or significantly
+
+Rank: 9
+Document: Company-Wide Employee Policies
+Chunk ID: 1016
+Vector distance: 0.43740170447846305
+Vector score: 0.6956997455090908
+Keyword score: 0.058823529411764705
+Hybrid RRF score: 0.02548701298701299
+Content preview: expected to treat colleagues, customers, suppliers, and visitors with professionalism and respect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace conduct. Concerns may be raised with a manager, Human 
+
+Rank: 10
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 997
+Vector distance: 0.31861451691354714
+Vector score: 0.7583717509349727
+Keyword score: 0.0
+Hybrid RRF score: 0.016129032258064516
+Content preview: ncy, and relevant business metrics after deployment. A release should be halted or rolled back when predefined safety conditions are breached. Emergency changes must be documented retrospectively and reviewed through the normal engineering governance
+
+Rank: 11
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 950
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.5
+Hybrid RRF score: 0.016129032258064516
+Content preview: ear it.  6. Software and access Do not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.  7. Security incidents Report suspected malware, unautho
+
+Rank: 12
+Document: Engineering Release and Change Management
+Chunk ID: 952
+Vector distance: 0.34986948671284857
+Vector score: 0.74081235989352
+Keyword score: 0.0
+Hybrid RRF score: 0.015873015873015872
+Content preview: tage, security incident, or material data-integrity risk.  3. Approval requirements A normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires 
+
+Rank: 13
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 992
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.3333333333333333
+Hybrid RRF score: 0.015873015873015872
+Content preview: ces. Changes to service contracts must be reviewed for compatibility with dependent systems. Teams should document important architecture decisions, including the problem being addressed, alternatives considered, selected approach, and expected trade
+
+Rank: 14
+Document: Engineering Standards and Development Practices
+Chunk ID: 1084
+Vector distance: 0.35026872158048694
+Vector score: 0.740593323401213
+Keyword score: 0.0
+Hybrid RRF score: 0.015625
+Content preview: ts should be recorded with a description of the impact, affected services, detection method, and remediation actions. The responsible team should prioritize service restoration while preserving relevant diagnostic information. After a significant inc
+
+Rank: 15
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 994
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.25
+Hybrid RRF score: 0.015625
+Content preview: Example Corporation Page 2 Schema changes must be reviewed for backward compatibility. Destructive database changes should be separated from application deployments when necessary to permit safe migration and rollback. 4. Code Review and Testing Chan
+
+Rank: 16
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 1000
+Vector distance: 0.36877831965002517
+Vector score: 0.7305784915235098
+Keyword score: 0.0
+Hybrid RRF score: 0.015384615384615385
+Content preview: severity, exploitability, and business impact. Exceptions require documented approval and an expiry or review date. Engineering teams must report suspected credential exposure, unauthorized access, or security weaknesses through the approved security
+
+Rank: 17
+Document: Engineering Release and Change Management
+Chunk ID: 953
+Vector distance: 0.3895662213929997
+Vector score: 0.7196490419848642
+Keyword score: 0.0
+Hybrid RRF score: 0.014705882352941176
+Content preview: ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.  5. Rollback and mon
+
+Rank: 18
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 947
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.125
+Hybrid RRF score: 0.014705882352941176
+Content preview: Company-Wide IT and Information Security Basics Fictional internal policy — version 1.0 Owner: IT Security Effective date: 1 January 2026 Audience: All employees  1. Account security Use only your assigned company account. Do not share passwords, aut
+
+Rank: 19
+Document: Engineering Release and Change Management
+Chunk ID: 951
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.1111111111111111
+Hybrid RRF score: 0.014492753623188406
+Content preview: Engineering Release and Change Management Fictional internal policy — version 1.0 Owner: Engineering Operations Effective date: 1 January 2026  1. Purpose This policy defines the minimum controls for releasing software changes to production.  2. Chan
+
+Rank: 20
+Document: Engineering Secure Development Standard
+Chunk ID: 961
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.08333333333333333
+Hybrid RRF score: 0.013888888888888888
+Content preview: Engineering Secure Development Standard Fictional internal policy — version 1.0 Owner: Product Security Effective date: 1 January 2026  1. Code review Every production-bound change requires at least one reviewer other than the author. Changes to auth
+
+Expected document: Engineering Incident Response and On-Call
+Expected document rank: 6
+
+====================================================================================================
+HYBRID + RERANKER — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 998
+Vector distance: 0.2551191239378483
+Vector score: 0.7967371231366231
+Keyword score: 0.2
+Hybrid RRF score: 0.03177805800756621
+Reranker score: 1.9464972019195557
+Content preview: oring alerts should be actionable and routed to the responsible team. For a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an incident record, and involve the relevant service owners. The immediat
+
+Rank: 2
+Document: Engineering Release and Change Management
+Chunk ID: 952
+Vector distance: 0.34986948671284857
+Vector score: 0.74081235989352
+Keyword score: 0.0
+Hybrid RRF score: 0.015873015873015872
+Reranker score: 0.008306048810482025
+Content preview: tage, security incident, or material data-integrity risk.  3. Approval requirements A normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires 
+
+Rank: 3
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 997
+Vector distance: 0.31861451691354714
+Vector score: 0.7583717509349727
+Keyword score: 0.0
+Hybrid RRF score: 0.016129032258064516
+Reranker score: -0.6515442132949829
+Content preview: ncy, and relevant business metrics after deployment. A release should be halted or rolled back when predefined safety conditions are breached. Emergency changes must be documented retrospectively and reviewed through the normal engineering governance
+
+Rank: 4
+Document: Engineering Standards and Development Practices
+Chunk ID: 1083
+Vector distance: 0.37758207321165227
+Vector score: 0.7259095624470715
+Keyword score: 0.16666666666666666
+Hybrid RRF score: 0.030303030303030304
+Reranker score: -1.1113274097442627
+Content preview: dy for release merely because the application starts successfully. 4. Deployment and Release Management Deployments should follow the approved release process. Before deployment, the responsible engineer should confirm that required tests pass, confi
+
+Rank: 5
+Document: Engineering Release and Change Management
+Chunk ID: 953
+Vector distance: 0.3895662213929997
+Vector score: 0.7196490419848642
+Keyword score: 0.0
+Hybrid RRF score: 0.014705882352941176
+Reranker score: -3.831737756729126
+Content preview: ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.  5. Rollback and mon
+
+Rank: 6
+Document: Engineering Release and Change Management
+Chunk ID: 951
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.1111111111111111
+Hybrid RRF score: 0.014492753623188406
+Reranker score: -6.378532886505127
+Content preview: Engineering Release and Change Management Fictional internal policy — version 1.0 Owner: Engineering Operations Effective date: 1 January 2026  1. Purpose This policy defines the minimum controls for releasing software changes to production.  2. Chan
+
+Rank: 7
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 996
+Vector distance: 0.3819331158359617
+Vector score: 0.7236240224224441
+Keyword score: 0.07142857142857142
+Hybrid RRF score: 0.028438886647841874
+Reranker score: -6.605314254760742
+Content preview: when material risks remain unresolved. 5. Release and Deployment Standards Production releases must have an identified owner, a description of the change, validation evidence, and a rollback or recovery plan. Releases should use the approved deployme
+
+Rank: 8
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 1000
+Vector distance: 0.36877831965002517
+Vector score: 0.7305784915235098
+Keyword score: 0.0
+Hybrid RRF score: 0.015384615384615385
+Reranker score: -6.786370277404785
+Content preview: severity, exploitability, and business impact. Exceptions require documented approval and an expiry or review date. Engineering teams must report suspected credential exposure, unauthorized access, or security weaknesses through the approved security
+
+Rank: 9
+Document: Engineering Secure Development Standard
+Chunk ID: 961
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.08333333333333333
+Hybrid RRF score: 0.013888888888888888
+Reranker score: -7.590256690979004
+Content preview: Engineering Secure Development Standard Fictional internal policy — version 1.0 Owner: Product Security Effective date: 1 January 2026  1. Code review Every production-bound change requires at least one reviewer other than the author. Changes to auth
+
+Rank: 10
+Document: Engineering Standards and Development Practices
+Chunk ID: 1084
+Vector distance: 0.35026872158048694
+Vector score: 0.740593323401213
+Keyword score: 0.0
+Hybrid RRF score: 0.015625
+Reranker score: -8.331682205200195
+Content preview: ts should be recorded with a description of the impact, affected services, detection method, and remediation actions. The responsible team should prioritize service restoration while preserving relevant diagnostic information. After a significant inc
+
+Rank: 11
+Document: Company-Wide Employee Policies
+Chunk ID: 1016
+Vector distance: 0.43740170447846305
+Vector score: 0.6956997455090908
+Keyword score: 0.058823529411764705
+Hybrid RRF score: 0.02548701298701299
+Reranker score: -8.386589050292969
+Content preview: expected to treat colleagues, customers, suppliers, and visitors with professionalism and respect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace conduct. Concerns may be raised with a manager, Human 
+
+Rank: 12
+Document: Engineering Incident Response and On-Call
+Chunk ID: 957
+Vector distance: 0.40949412525854456
+Vector score: 0.7094744008362357
+Keyword score: 0.1
+Hybrid RRF score: 0.028370221327967807
+Reranker score: -8.53735065460205
+Content preview: .  2. Acknowledgement targets The on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.  3. Incident command For SEV-1 incidents, the first
+
+Rank: 13
+Document: Engineering Incident Response and On-Call
+Chunk ID: 958
+Vector distance: 0.4083638191222977
+Vector score: 0.7100438014824941
+Keyword score: 0.09090909090909091
+Hybrid RRF score: 0.028370221327967807
+Reranker score: -8.574210166931152
+Content preview: updates every 30 minutes until the incident is downgraded or resolved.  4. Escalation If the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another
+
+Rank: 14
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 945
+Vector distance: 0.4111420545405301
+Vector score: 0.7086458778422569
+Keyword score: 1.0
+Hybrid RRF score: 0.03028233151183971
+Reranker score: -8.717917442321777
+Content preview: nvestigation or legal obligation requires disclosure.  4. Manager responsibilities Managers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a fo
+
+Rank: 15
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 994
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.25
+Hybrid RRF score: 0.015625
+Reranker score: -8.800115585327148
+Content preview: Example Corporation Page 2 Schema changes must be reviewed for backward compatibility. Destructive database changes should be separated from application deployments when necessary to permit safe migration and rollback. 4. Code Review and Testing Chan
+
+Rank: 16
+Document: Company-Wide Workplace Conduct and Respect
+Chunk ID: 944
+Vector distance: 0.395858339357109
+Vector score: 0.7164050762203923
+Keyword score: 0.14285714285714285
+Hybrid RRF score: 0.029418126757516764
+Reranker score: -9.436565399169922
+Content preview: es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.  3. Confidential handli
+
+Rank: 17
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 950
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.5
+Hybrid RRF score: 0.016129032258064516
+Reranker score: -9.872121810913086
+Content preview: ear it.  6. Software and access Do not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.  7. Security incidents Report suspected malware, unautho
+
+Rank: 18
+Document: Company-Wide Employee Policies
+Chunk ID: 1015
+Vector distance: 0.4300428199665328
+Vector score: 0.6992797600448097
+Keyword score: 0.0625
+Hybrid RRF score: 0.02667140825035562
+Reranker score: -10.580184936523438
+Content preview: teams may operate different schedules because of customer commitments, operational coverage, or approved flexible-working arrangements. Employees should inform their manager as early as reasonably possible if they expect to be absent or significantly
+
+Rank: 19
+Document: Engineering Architecture and Technical Standards
+Chunk ID: 992
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.3333333333333333
+Hybrid RRF score: 0.015873015873015872
+Reranker score: -10.75771427154541
+Content preview: ces. Changes to service contracts must be reviewed for compatibility with dependent systems. Teams should document important architecture decisions, including the problem being addressed, alternatives considered, selected approach, and expected trade
+
+Rank: 20
+Document: Company-Wide IT and Information Security Basics
+Chunk ID: 947
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.125
+Hybrid RRF score: 0.014705882352941176
+Reranker score: -11.47802448272705
+Content preview: Company-Wide IT and Information Security Basics Fictional internal policy — version 1.0 Owner: IT Security Effective date: 1 January 2026 Audience: All employees  1. Account security Use only your assigned company account. Do not share passwords, aut
+
+Expected document: Engineering Incident Response and On-Call
+Expected document rank: 12
+
+
+
+##############################################################################################################
+TEST CASE: FIN02
+User: admin
+Question: How should employees submit expense reimbursement requests?
+##############################################################################################################
+
+====================================================================================================
+VECTOR SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Finance Operations and Controls
+Chunk ID: 1088
+Vector distance: 0.22913599448442346
+Content preview: loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts. Claims should be submitted through the designated expense process. The reporting manager reviews the business purpose a
+
+Rank: 2
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1002
+Vector distance: 0.24571716104188068
+Content preview: . It is intended to support consistent financial administration and reliable reporting. Finance owns the interpretation and administration of these procedures. Department managers are responsible for ensuring that expenditure requests are legitimate,
+
+Rank: 3
+Document: HR Employee Benefits
+Chunk ID: 907
+Vector distance: 0.27872829456201875
+Content preview: h the expense portal. Step 2: Reporting manager approves the claim where manager approval is required. Step 3: HR checks policy eligibility and supporting evidence. Step 4: Finance processes an approved claim in the next scheduled reimbursement cycle
+
+Rank: 4
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 965
+Vector distance: 0.29699803519201995
+Content preview: Finance Expense and Reimbursement Policy Fictional internal policy — version 1.0 Owner: Finance Operations Effective date: 1 January 2026  1. Scope This policy covers employee business expenses paid personally and submitted for reimbursement. It does
+
+Rank: 5
+Document: HR Employee Benefits
+Chunk ID: 903
+Vector distance: 0.30094664999365384
+Content preview: s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories. Claims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid inv
+
+Rank: 6
+Document: HR Employee Benefits
+Chunk ID: 906
+Vector distance: 0.3054519916666504
+Content preview: y and cannot exceed the actual expense.  6. PARENTAL SUPPORT Eligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit i
+
+Rank: 7
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1003
+Vector distance: 0.3175517524018213
+Content preview: identify the business purpose, date, amount, currency, expense category, and relevant project or cost centre. Receipts or other supporting evidence must be attached where required. Claims should be submitted within thirty calendar days of the expendi
+
+Rank: 8
+Document: Finance Operations and Controls
+Chunk ID: 1087
+Vector distance: 0.322896657508014
+Content preview: commitment is made. 2. Invoice Processing Invoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information. Finance checks invoices for completeness and 
+
+Rank: 9
+Document: HR Employee Benefits
+Chunk ID: 905
+Vector distance: 0.32298383894225546
+Content preview: an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.  5. INTERNET AND REMOTE-WORK SUPPORT Employees whose roles are a
+
+Rank: 10
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1004
+Vector distance: 0.3272983827381769
+Content preview: ies are not eligible for reimbursement. Exceptions require documented approval from an authorized manager and Finance. 3. Purchase Requests and Approval A purchase request must be raised before a commitment is made to a supplier. The request should d
+
+Rank: 11
+Document: Company-Wide Employee Handbook
+Chunk ID: 941
+Vector distance: 0.32911465552790187
+Content preview: e submitted within 10 business days.  4. Company property Company equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their
+
+Rank: 12
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 966
+Vector distance: 0.32945402336102747
+Content preview: fter 30 days require written approval from the Finance Operations manager.  3. Required evidence A claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the emp
+
+Rank: 13
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 967
+Vector distance: 0.3457981543004921
+Content preview: budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.  5. Reimbursement timing Complete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved 
+
+Rank: 14
+Document: HR Employee Benefits
+Chunk ID: 904
+Vector distance: 0.34771802242368766
+Content preview: financial year and cannot be carried forward.  4. LEARNING AND DEVELOPMENT Employees may request up to INR 30,000 per financial year for role-relevant courses, technical certifications, or approved professional workshops. The employee's reporting man
+
+Rank: 15
+Document: Finance Operations and Controls
+Chunk ID: 1086
+Vector distance: 0.35415365236538277
+Content preview: Finance Operations and Controls 1. Purchase Requests Employees must obtain the required approval before making purchases on behalf of the organization. A purchase request should include: Business justification. Estimated cost. Department and project 
+
+Rank: 16
+Document: Company-Wide Employee Policies
+Chunk ID: 1023
+Vector distance: 0.36040253173180525
+Content preview: personal benefit. A potential conflict should be disclosed to the employee's manager or the designated compliance contact. The organization may establish safeguards, change approval responsibilities, or take other reasonable steps to manage the situa
+
+Rank: 17
+Document: Company-Wide Employee Handbook
+Chunk ID: 940
+Vector distance: 0.36044247864356804
+Content preview: xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making
+
+Rank: 18
+Document: HR Employee Benefits
+Chunk ID: 908
+Vector distance: 0.3604854036968709
+Content preview: burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.  9. QUESTIONS 
+
+Rank: 19
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1005
+Vector distance: 0.36820195222502106
+Content preview: m the department manager. Requests above INR 25,000 and up to INR 2,00,000 require department manager and Finance approval. Requests above INR 2,00,000 require additional approval from the designated executive authority.
+
+Rank: 20
+Document: HR Employee Benefits
+Chunk ID: 902
+Vector distance: 0.3843805056981261
+Content preview: e Enterprise RAG with RBAC evaluation project.  2. ELIGIBILITY Employees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary age
+
+Expected document: Finance Expense and Reimbursement Policy
+Expected document rank: 4
+
+====================================================================================================
+KEYWORD SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1002
+Content preview: . It is intended to support consistent financial administration and reliable reporting. Finance owns the interpretation and administration of these procedures. Department managers are responsible for ensuring that expenditure requests are legitimate,
+
+Rank: 2
+Document: Finance Operations and Controls
+Chunk ID: 1087
+Content preview: commitment is made. 2. Invoice Processing Invoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information. Finance checks invoices for completeness and 
+
+Rank: 3
+Document: HR Employee Benefits
+Chunk ID: 903
+Content preview: s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories. Claims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid inv
+
+Rank: 4
+Document: HR Employee Benefits
+Chunk ID: 905
+Content preview: an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.  5. INTERNET AND REMOTE-WORK SUPPORT Employees whose roles are a
+
+Rank: 5
+Document: HR Employee Benefits
+Chunk ID: 906
+Content preview: y and cannot exceed the actual expense.  6. PARENTAL SUPPORT Eligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit i
+
+Rank: 6
+Document: HR Leave and Attendance Policy
+Chunk ID: 912
+Content preview: or two days should normally be submitted at least three calendar days in advance. Annual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.  3. SICK L
+
+Rank: 7
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 965
+Content preview: Finance Expense and Reimbursement Policy Fictional internal policy — version 1.0 Owner: Finance Operations Effective date: 1 January 2026  1. Scope This policy covers employee business expenses paid personally and submitted for reimbursement. It does
+
+Rank: 8
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1003
+Content preview: identify the business purpose, date, amount, currency, expense category, and relevant project or cost centre. Receipts or other supporting evidence must be attached where required. Claims should be submitted within thirty calendar days of the expendi
+
+Rank: 9
+Document: HR Operations and Employee Guidelines
+Chunk ID: 1069
+Content preview: n onboarding buddy where applicable. Completion of mandatory workplace and information-security training. Managers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations. 2. Leave Mana
+
+Rank: 10
+Document: Finance Operations and Controls
+Chunk ID: 1088
+Content preview: loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts. Claims should be submitted through the designated expense process. The reporting manager reviews the business purpose a
+
+Rank: 11
+Document: HR Employee Benefits
+Chunk ID: 902
+Content preview: e Enterprise RAG with RBAC evaluation project.  2. ELIGIBILITY Employees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary age
+
+Rank: 12
+Document: HR Employee Benefits
+Chunk ID: 908
+Content preview: burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.  9. QUESTIONS 
+
+Rank: 13
+Document: HR Leave and Attendance Policy
+Chunk ID: 911
+Content preview: r the Enterprise RAG with RBAC evaluation project.  2. ANNUAL LEAVE Eligible full-time employees receive 18 working days of annual leave per calendar year. Leave accrues at 1.5 days per completed month of service. Employees joining during a calendar 
+
+Rank: 14
+Document: HR Leave and Attendance Policy
+Chunk ID: 914
+Content preview: approves an exception. Unused casual leave expires at the end of the calendar year and is not encashable.  5. PARENTAL LEAVE Eligible employees may take 15 calendar days of paternity leave within six months of the child's birth or adoption placement.
+
+Rank: 15
+Document: HR Leave and Attendance Policy
+Chunk ID: 918
+Content preview: 10. RESPONSIBILITIES Employees are responsible for submitting accurate requests and ensuring handover of urgent work. Managers are responsible for timely decisions and workload planning. HR maintains leave records and resolves policy interpretation q
+
+Rank: 16
+Document: Company-Wide Employee Handbook
+Chunk ID: 940
+Content preview: xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making
+
+Rank: 17
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1004
+Content preview: ies are not eligible for reimbursement. Exceptions require documented approval from an authorized manager and Finance. 3. Purchase Requests and Approval A purchase request must be raised before a commitment is made to a supplier. The request should d
+
+Rank: 18
+Document: Company-Wide Employee Policies
+Chunk ID: 1020
+Content preview: hentication factors must not be shared. Employees should use approved password-management and multi-factor authentication tools where provided. Unexpected requests for credentials or sensitive information should be treated with caution. Suspected phi
+
+Rank: 19
+Document: Company-Wide Employee Policies
+Chunk ID: 1023
+Content preview: personal benefit. A potential conflict should be disclosed to the employee's manager or the designated compliance contact. The organization may establish safeguards, change approval responsibilities, or take other reasonable steps to manage the situa
+
+Rank: 20
+Document: Finance Operations and Controls
+Chunk ID: 1086
+Content preview: Finance Operations and Controls 1. Purchase Requests Employees must obtain the required approval before making purchases on behalf of the organization. A purchase request should include: Business justification. Estimated cost. Department and project 
+
+Expected document: Finance Expense and Reimbursement Policy
+Expected document rank: 7
+
+====================================================================================================
+HYBRID SEARCH — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1002
+Vector distance: 0.24571716104188068
+Vector score: 0.8027504406888236
+Keyword score: 1.0
+Hybrid RRF score: 0.03252247488101534
+Content preview: . It is intended to support consistent financial administration and reliable reporting. Finance owns the interpretation and administration of these procedures. Department managers are responsible for ensuring that expenditure requests are legitimate,
+
+Rank: 2
+Document: HR Employee Benefits
+Chunk ID: 903
+Vector distance: 0.30094664999365384
+Vector score: 0.7686710289041278
+Keyword score: 0.3333333333333333
+Hybrid RRF score: 0.03125763125763126
+Content preview: s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories. Claims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid inv
+
+Rank: 3
+Document: Finance Operations and Controls
+Chunk ID: 1087
+Vector distance: 0.322896657508014
+Vector score: 0.7559169450799993
+Keyword score: 0.5
+Hybrid RRF score: 0.030834914611005692
+Content preview: commitment is made. 2. Invoice Processing Invoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information. Finance checks invoices for completeness and 
+
+Rank: 4
+Document: Finance Operations and Controls
+Chunk ID: 1088
+Vector distance: 0.22913599448442346
+Vector score: 0.8135796238067721
+Keyword score: 0.1
+Hybrid RRF score: 0.030679156908665108
+Content preview: loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts. Claims should be submitted through the designated expense process. The reporting manager reviews the business purpose a
+
+Rank: 5
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 965
+Vector distance: 0.29699803519201995
+Vector score: 0.7710111911248583
+Keyword score: 0.14285714285714285
+Hybrid RRF score: 0.03055037313432836
+Content preview: Finance Expense and Reimbursement Policy Fictional internal policy — version 1.0 Owner: Finance Operations Effective date: 1 January 2026  1. Scope This policy covers employee business expenses paid personally and submitted for reimbursement. It does
+
+Rank: 6
+Document: HR Employee Benefits
+Chunk ID: 906
+Vector distance: 0.3054519916666504
+Vector score: 0.7660182116106128
+Keyword score: 0.2
+Hybrid RRF score: 0.030536130536130537
+Content preview: y and cannot exceed the actual expense.  6. PARENTAL SUPPORT Eligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit i
+
+Rank: 7
+Document: HR Employee Benefits
+Chunk ID: 905
+Vector distance: 0.32298383894225546
+Vector score: 0.755867131982137
+Keyword score: 0.25
+Hybrid RRF score: 0.030117753623188408
+Content preview: an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.  5. INTERNET AND REMOTE-WORK SUPPORT Employees whose roles are a
+
+Rank: 8
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1003
+Vector distance: 0.3175517524018213
+Vector score: 0.7589834692846467
+Keyword score: 0.125
+Hybrid RRF score: 0.029631255487269532
+Content preview: identify the business purpose, date, amount, currency, expense category, and relevant project or cost centre. Receipts or other supporting evidence must be attached where required. Claims should be submitted within thirty calendar days of the expendi
+
+Rank: 9
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1004
+Vector distance: 0.3272983827381769
+Vector score: 0.7534100945237572
+Keyword score: 0.058823529411764705
+Hybrid RRF score: 0.027272727272727275
+Content preview: ies are not eligible for reimbursement. Exceptions require documented approval from an authorized manager and Finance. 3. Purchase Requests and Approval A purchase request must be raised before a commitment is made to a supplier. The request should d
+
+Rank: 10
+Document: HR Employee Benefits
+Chunk ID: 908
+Vector distance: 0.3604854036968709
+Vector score: 0.7350317741614004
+Keyword score: 0.08333333333333333
+Hybrid RRF score: 0.026709401709401708
+Content preview: burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.  9. QUESTIONS 
+
+Rank: 11
+Document: HR Employee Benefits
+Chunk ID: 902
+Vector distance: 0.3843805056981261
+Vector score: 0.7223447570115213
+Keyword score: 0.09090909090909091
+Hybrid RRF score: 0.02658450704225352
+Content preview: e Enterprise RAG with RBAC evaluation project.  2. ELIGIBILITY Employees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary age
+
+Rank: 12
+Document: Company-Wide Employee Handbook
+Chunk ID: 940
+Vector distance: 0.36044247864356804
+Vector score: 0.7350549660850432
+Keyword score: 0.0625
+Hybrid RRF score: 0.026144907723855092
+Content preview: xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making
+
+Rank: 13
+Document: Finance Operations and Controls
+Chunk ID: 1086
+Vector distance: 0.35415365236538277
+Vector score: 0.7384686355593688
+Keyword score: 0.05
+Hybrid RRF score: 0.025833333333333333
+Content preview: Finance Operations and Controls 1. Purchase Requests Employees must obtain the required approval before making purchases on behalf of the organization. A purchase request should include: Business justification. Estimated cost. Department and project 
+
+Rank: 14
+Document: Company-Wide Employee Policies
+Chunk ID: 1023
+Vector distance: 0.36040253173180525
+Vector score: 0.7350765502670673
+Keyword score: 0.05263157894736842
+Hybrid RRF score: 0.02581612258494337
+Content preview: personal benefit. A potential conflict should be disclosed to the employee's manager or the designated compliance contact. The organization may establish safeguards, change approval responsibilities, or take other reasonable steps to manage the situa
+
+Rank: 15
+Document: HR Employee Benefits
+Chunk ID: 907
+Vector distance: 0.27872829456201875
+Vector score: 0.7820269593256424
+Keyword score: 0.0
+Hybrid RRF score: 0.015873015873015872
+Content preview: h the expense portal. Step 2: Reporting manager approves the claim where manager approval is required. Step 3: HR checks policy eligibility and supporting evidence. Step 4: Finance processes an approved claim in the next scheduled reimbursement cycle
+
+Rank: 16
+Document: HR Leave and Attendance Policy
+Chunk ID: 912
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.16666666666666666
+Hybrid RRF score: 0.015151515151515152
+Content preview: or two days should normally be submitted at least three calendar days in advance. Annual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.  3. SICK L
+
+Rank: 17
+Document: HR Operations and Employee Guidelines
+Chunk ID: 1069
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.1111111111111111
+Hybrid RRF score: 0.014492753623188406
+Content preview: n onboarding buddy where applicable. Completion of mandatory workplace and information-security training. Managers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations. 2. Leave Mana
+
+Rank: 18
+Document: Company-Wide Employee Handbook
+Chunk ID: 941
+Vector distance: 0.32911465552790187
+Vector score: 0.7523805383086509
+Keyword score: 0.0
+Hybrid RRF score: 0.014084507042253521
+Content preview: e submitted within 10 business days.  4. Company property Company equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their
+
+Rank: 19
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 966
+Vector distance: 0.32945402336102747
+Vector score: 0.7521884792013144
+Keyword score: 0.0
+Hybrid RRF score: 0.013888888888888888
+Content preview: fter 30 days require written approval from the Finance Operations manager.  3. Required evidence A claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the emp
+
+Rank: 20
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 967
+Vector distance: 0.3457981543004921
+Vector score: 0.7430534785654924
+Keyword score: 0.0
+Hybrid RRF score: 0.0136986301369863
+Content preview: budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.  5. Reimbursement timing Complete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved 
+
+Expected document: Finance Expense and Reimbursement Policy
+Expected document rank: 5
+
+====================================================================================================
+HYBRID + RERANKER — 20 results
+====================================================================================================
+
+Rank: 1
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1002
+Vector distance: 0.24571716104188068
+Vector score: 0.8027504406888236
+Keyword score: 1.0
+Hybrid RRF score: 0.03252247488101534
+Reranker score: 8.060715675354004
+Content preview: . It is intended to support consistent financial administration and reliable reporting. Finance owns the interpretation and administration of these procedures. Department managers are responsible for ensuring that expenditure requests are legitimate,
+
+Rank: 2
+Document: Finance Operations and Controls
+Chunk ID: 1088
+Vector distance: 0.22913599448442346
+Vector score: 0.8135796238067721
+Keyword score: 0.1
+Hybrid RRF score: 0.030679156908665108
+Reranker score: 7.005830764770508
+Content preview: loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts. Claims should be submitted through the designated expense process. The reporting manager reviews the business purpose a
+
+Rank: 3
+Document: HR Employee Benefits
+Chunk ID: 906
+Vector distance: 0.3054519916666504
+Vector score: 0.7660182116106128
+Keyword score: 0.2
+Hybrid RRF score: 0.030536130536130537
+Reranker score: 6.552370548248291
+Content preview: y and cannot exceed the actual expense.  6. PARENTAL SUPPORT Eligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit i
+
+Rank: 4
+Document: Finance Operations and Controls
+Chunk ID: 1087
+Vector distance: 0.322896657508014
+Vector score: 0.7559169450799993
+Keyword score: 0.5
+Hybrid RRF score: 0.030834914611005692
+Reranker score: 6.393921852111816
+Content preview: commitment is made. 2. Invoice Processing Invoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information. Finance checks invoices for completeness and 
+
+Rank: 5
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 965
+Vector distance: 0.29699803519201995
+Vector score: 0.7710111911248583
+Keyword score: 0.14285714285714285
+Hybrid RRF score: 0.03055037313432836
+Reranker score: 5.636489391326904
+Content preview: Finance Expense and Reimbursement Policy Fictional internal policy — version 1.0 Owner: Finance Operations Effective date: 1 January 2026  1. Scope This policy covers employee business expenses paid personally and submitted for reimbursement. It does
+
+Rank: 6
+Document: HR Employee Benefits
+Chunk ID: 903
+Vector distance: 0.30094664999365384
+Vector score: 0.7686710289041278
+Keyword score: 0.3333333333333333
+Hybrid RRF score: 0.03125763125763126
+Reranker score: 4.0951080322265625
+Content preview: s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories. Claims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid inv
+
+Rank: 7
+Document: HR Employee Benefits
+Chunk ID: 907
+Vector distance: 0.27872829456201875
+Vector score: 0.7820269593256424
+Keyword score: 0.0
+Hybrid RRF score: 0.015873015873015872
+Reranker score: 3.285107135772705
+Content preview: h the expense portal. Step 2: Reporting manager approves the claim where manager approval is required. Step 3: HR checks policy eligibility and supporting evidence. Step 4: Finance processes an approved claim in the next scheduled reimbursement cycle
+
+Rank: 8
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1003
+Vector distance: 0.3175517524018213
+Vector score: 0.7589834692846467
+Keyword score: 0.125
+Hybrid RRF score: 0.029631255487269532
+Reranker score: 3.207070827484131
+Content preview: identify the business purpose, date, amount, currency, expense category, and relevant project or cost centre. Receipts or other supporting evidence must be attached where required. Claims should be submitted within thirty calendar days of the expendi
+
+Rank: 9
+Document: HR Employee Benefits
+Chunk ID: 905
+Vector distance: 0.32298383894225546
+Vector score: 0.755867131982137
+Keyword score: 0.25
+Hybrid RRF score: 0.030117753623188408
+Reranker score: 2.574673652648926
+Content preview: an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.  5. INTERNET AND REMOTE-WORK SUPPORT Employees whose roles are a
+
+Rank: 10
+Document: Company-Wide Employee Handbook
+Chunk ID: 940
+Vector distance: 0.36044247864356804
+Vector score: 0.7350549660850432
+Keyword score: 0.0625
+Hybrid RRF score: 0.026144907723855092
+Reranker score: 1.687666654586792
+Content preview: xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making
+
+Rank: 11
+Document: Finance Controls and Financial Procedures
+Chunk ID: 1004
+Vector distance: 0.3272983827381769
+Vector score: 0.7534100945237572
+Keyword score: 0.058823529411764705
+Hybrid RRF score: 0.027272727272727275
+Reranker score: 0.5416240692138672
+Content preview: ies are not eligible for reimbursement. Exceptions require documented approval from an authorized manager and Finance. 3. Purchase Requests and Approval A purchase request must be raised before a commitment is made to a supplier. The request should d
+
+Rank: 12
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 966
+Vector distance: 0.32945402336102747
+Vector score: 0.7521884792013144
+Keyword score: 0.0
+Hybrid RRF score: 0.013888888888888888
+Reranker score: 0.4516618549823761
+Content preview: fter 30 days require written approval from the Finance Operations manager.  3. Required evidence A claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the emp
+
+Rank: 13
+Document: Finance Operations and Controls
+Chunk ID: 1086
+Vector distance: 0.35415365236538277
+Vector score: 0.7384686355593688
+Keyword score: 0.05
+Hybrid RRF score: 0.025833333333333333
+Reranker score: -0.11640278249979019
+Content preview: Finance Operations and Controls 1. Purchase Requests Employees must obtain the required approval before making purchases on behalf of the organization. A purchase request should include: Business justification. Estimated cost. Department and project 
+
+Rank: 14
+Document: HR Leave and Attendance Policy
+Chunk ID: 912
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.16666666666666666
+Hybrid RRF score: 0.015151515151515152
+Reranker score: -0.2377956658601761
+Content preview: or two days should normally be submitted at least three calendar days in advance. Annual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.  3. SICK L
+
+Rank: 15
+Document: HR Employee Benefits
+Chunk ID: 908
+Vector distance: 0.3604854036968709
+Vector score: 0.7350317741614004
+Keyword score: 0.08333333333333333
+Hybrid RRF score: 0.026709401709401708
+Reranker score: -0.7368589639663696
+Content preview: burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.  9. QUESTIONS 
+
+Rank: 16
+Document: HR Employee Benefits
+Chunk ID: 902
+Vector distance: 0.3843805056981261
+Vector score: 0.7223447570115213
+Keyword score: 0.09090909090909091
+Hybrid RRF score: 0.02658450704225352
+Reranker score: -0.8942190408706665
+Content preview: e Enterprise RAG with RBAC evaluation project.  2. ELIGIBILITY Employees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary age
+
+Rank: 17
+Document: HR Operations and Employee Guidelines
+Chunk ID: 1069
+Vector distance: None
+Vector score: 0.0
+Keyword score: 0.1111111111111111
+Hybrid RRF score: 0.014492753623188406
+Reranker score: -1.8739633560180664
+Content preview: n onboarding buddy where applicable. Completion of mandatory workplace and information-security training. Managers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations. 2. Leave Mana
+
+Rank: 18
+Document: Finance Expense and Reimbursement Policy
+Chunk ID: 967
+Vector distance: 0.3457981543004921
+Vector score: 0.7430534785654924
+Keyword score: 0.0
+Hybrid RRF score: 0.0136986301369863
+Reranker score: -2.011800765991211
+Content preview: budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.  5. Reimbursement timing Complete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved 
+
+Rank: 19
+Document: Company-Wide Employee Policies
+Chunk ID: 1023
+Vector distance: 0.36040253173180525
+Vector score: 0.7350765502670673
+Keyword score: 0.05263157894736842
+Hybrid RRF score: 0.02581612258494337
+Reranker score: -2.5971362590789795
+Content preview: personal benefit. A potential conflict should be disclosed to the employee's manager or the designated compliance contact. The organization may establish safeguards, change approval responsibilities, or take other reasonable steps to manage the situa
+
+Rank: 20
+Document: Company-Wide Employee Handbook
+Chunk ID: 941
+Vector distance: 0.32911465552790187
+Vector score: 0.7523805383086509
+Keyword score: 0.0
+Hybrid RRF score: 0.014084507042253521
+Reranker score: -4.379487991333008
+Content preview: e submitted within 10 business days.  4. Company property Company equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their
+
+Expected document: Finance Expense and Reimbursement Policy
+Expected document rank: 5

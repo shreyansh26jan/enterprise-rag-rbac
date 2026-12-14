@@ -1,0 +1,1750 @@
+{
+    "experiment": "candidate_pool_size_comparison",
+    "timestamp": "2026-12-12T12:41:08.573319+00:00",
+    "candidate_k_values": [
+        9,
+        15,
+        20
+    ],
+    "final_k": 3,
+    "note": "Diagnostic experiment only. Does not modify production configuration or official evaluation run history.",
+    "results": [
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "question": "What is the expected process for handling production incidents?",
+            "expected_document": "Engineering Incident Response and On-Call",
+            "candidate_k": 9,
+            "candidate_count": 9,
+            "expected_document_candidate_rank": null,
+            "expected_document_reranked_rank": null,
+            "hybrid_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Standards and Development Practices",
+                "Company-Wide Workplace Conduct and Respect"
+            ],
+            "reranked_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": null,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": null,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": null,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.01639344262295082,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": null,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": null,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": null,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": 1.9464972019195557,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": 0.008306048810482025,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": -0.6515442132949829,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": -1.1113274097442627,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": -8.331682205200195,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.01639344262295082,
+                    "vector_distance": null,
+                    "rerank_score": -8.717917442321777,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": -9.436565399169922,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": -9.872121810913086,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": -10.75771427154541,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                }
+            ]
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "question": "What is the expected process for handling production incidents?",
+            "expected_document": "Engineering Incident Response and On-Call",
+            "candidate_k": 15,
+            "candidate_count": 15,
+            "expected_document_candidate_rank": 6,
+            "expected_document_reranked_rank": 9,
+            "hybrid_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Standards and Development Practices",
+                "Company-Wide Workplace Conduct and Respect"
+            ],
+            "reranked_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": null,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": null,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.03028233151183971,
+                    "vector_distance": 0.4111420545405301,
+                    "rerank_score": null,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": null,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 996,
+                    "hybrid_score": 0.028438886647841874,
+                    "vector_distance": 0.3819331158359617,
+                    "rerank_score": null,
+                    "content_preview": "when material risks remain unresolved.\n5. Release and Deployment Standards\nProduction releases must have an identified owner, a description of the change, validation evidence, and a\nrollback or recovery plan. Releases should use the approved deployment pipeline rather than manual changes\nto production systems.\nHigh-risk changes should be deployed p"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 958,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.4083638191222977,
+                    "rerank_score": null,
+                    "content_preview": "updates every 30 minutes until the incident is downgraded or resolved.\n\n4. Escalation\nIf the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another 10 minutes, the engineering manager is contacted. For suspected security incidents, the security on"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 957,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.40949412525854456,
+                    "rerank_score": null,
+                    "content_preview": ".\n\n2. Acknowledgement targets\nThe on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.\n\n3. Incident command\nFor SEV-1 incidents, the first available on-call engineer starts mitigation and appoints an incident commander as soon as practica"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": null,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": null,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": null,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 994,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "Example Corporation\nPage 2\nSchema changes must be reviewed for backward compatibility. Destructive database changes should be\nseparated from application deployments when necessary to permit safe migration and rollback.\n4. Code Review and Testing\nChanges intended for production must be submitted through the approved version-control review process. A"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 1000,
+                    "hybrid_score": 0.015384615384615385,
+                    "vector_distance": 0.36877831965002517,
+                    "rerank_score": null,
+                    "content_preview": "severity, exploitability, and business impact. Exceptions require\ndocumented approval and an expiry or review date.\nEngineering teams must report suspected credential exposure, unauthorized access, or security weaknesses\nthrough the approved security incident process."
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 953,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": 0.3895662213929997,
+                    "rerank_score": null,
+                    "content_preview": "ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.\n\n5. Rollback and monitoring\nEvery release must have a documented rollback or mitigation plan, a named release owner, and"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": 1.9464972019195557,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": 0.008306048810482025,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": -0.6515442132949829,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": -1.1113274097442627,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 953,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": 0.3895662213929997,
+                    "rerank_score": -3.831737756729126,
+                    "content_preview": "ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.\n\n5. Rollback and monitoring\nEvery release must have a documented rollback or mitigation plan, a named release owner, and"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 996,
+                    "hybrid_score": 0.028438886647841874,
+                    "vector_distance": 0.3819331158359617,
+                    "rerank_score": -6.605314254760742,
+                    "content_preview": "when material risks remain unresolved.\n5. Release and Deployment Standards\nProduction releases must have an identified owner, a description of the change, validation evidence, and a\nrollback or recovery plan. Releases should use the approved deployment pipeline rather than manual changes\nto production systems.\nHigh-risk changes should be deployed p"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 1000,
+                    "hybrid_score": 0.015384615384615385,
+                    "vector_distance": 0.36877831965002517,
+                    "rerank_score": -6.786370277404785,
+                    "content_preview": "severity, exploitability, and business impact. Exceptions require\ndocumented approval and an expiry or review date.\nEngineering teams must report suspected credential exposure, unauthorized access, or security weaknesses\nthrough the approved security incident process."
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": -8.331682205200195,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 957,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.40949412525854456,
+                    "rerank_score": -8.53735065460205,
+                    "content_preview": ".\n\n2. Acknowledgement targets\nThe on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.\n\n3. Incident command\nFor SEV-1 incidents, the first available on-call engineer starts mitigation and appoints an incident commander as soon as practica"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 958,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.4083638191222977,
+                    "rerank_score": -8.574210166931152,
+                    "content_preview": "updates every 30 minutes until the incident is downgraded or resolved.\n\n4. Escalation\nIf the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another 10 minutes, the engineering manager is contacted. For suspected security incidents, the security on"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.03028233151183971,
+                    "vector_distance": 0.4111420545405301,
+                    "rerank_score": -8.717917442321777,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 994,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": null,
+                    "rerank_score": -8.800115585327148,
+                    "content_preview": "Example Corporation\nPage 2\nSchema changes must be reviewed for backward compatibility. Destructive database changes should be\nseparated from application deployments when necessary to permit safe migration and rollback.\n4. Code Review and Testing\nChanges intended for production must be submitted through the approved version-control review process. A"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": -9.436565399169922,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": -9.872121810913086,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": -10.75771427154541,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                }
+            ]
+        },
+        {
+            "question_id": "ENG02",
+            "username": "shreyansh",
+            "question": "What is the expected process for handling production incidents?",
+            "expected_document": "Engineering Incident Response and On-Call",
+            "candidate_k": 20,
+            "candidate_count": 20,
+            "expected_document_candidate_rank": 6,
+            "expected_document_reranked_rank": 12,
+            "hybrid_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Standards and Development Practices",
+                "Company-Wide Workplace Conduct and Respect"
+            ],
+            "reranked_top3": [
+                "Engineering Architecture and Technical Standards",
+                "Engineering Release and Change Management"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": null,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": null,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.03028233151183971,
+                    "vector_distance": 0.4111420545405301,
+                    "rerank_score": null,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": null,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 996,
+                    "hybrid_score": 0.028438886647841874,
+                    "vector_distance": 0.3819331158359617,
+                    "rerank_score": null,
+                    "content_preview": "when material risks remain unresolved.\n5. Release and Deployment Standards\nProduction releases must have an identified owner, a description of the change, validation evidence, and a\nrollback or recovery plan. Releases should use the approved deployment pipeline rather than manual changes\nto production systems.\nHigh-risk changes should be deployed p"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 958,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.4083638191222977,
+                    "rerank_score": null,
+                    "content_preview": "updates every 30 minutes until the incident is downgraded or resolved.\n\n4. Escalation\nIf the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another 10 minutes, the engineering manager is contacted. For suspected security incidents, the security on"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 957,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.40949412525854456,
+                    "rerank_score": null,
+                    "content_preview": ".\n\n2. Acknowledgement targets\nThe on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.\n\n3. Incident command\nFor SEV-1 incidents, the first available on-call engineer starts mitigation and appoints an incident commander as soon as practica"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1015,
+                    "hybrid_score": 0.02667140825035562,
+                    "vector_distance": 0.4300428199665328,
+                    "rerank_score": null,
+                    "content_preview": "teams may operate different schedules because of customer commitments, operational\ncoverage, or approved flexible-working arrangements.\nEmployees should inform their manager as early as reasonably possible if they expect to be absent or\nsignificantly delayed. Attendance records must be maintained through the approved system. Managers should\naddress"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1016,
+                    "hybrid_score": 0.02548701298701299,
+                    "vector_distance": 0.43740170447846305,
+                    "rerank_score": null,
+                    "content_preview": "expected to treat colleagues, customers, suppliers, and visitors with professionalism and\nrespect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace\nconduct.\nConcerns may be raised with a manager, Human Resources, or another designated reporting channel. Reports\nshould be handled with appropriate confi"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": null,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": null,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                },
+                {
+                    "rank": 14,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": null,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 994,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "Example Corporation\nPage 2\nSchema changes must be reviewed for backward compatibility. Destructive database changes should be\nseparated from application deployments when necessary to permit safe migration and rollback.\n4. Code Review and Testing\nChanges intended for production must be submitted through the approved version-control review process. A"
+                },
+                {
+                    "rank": 16,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 1000,
+                    "hybrid_score": 0.015384615384615385,
+                    "vector_distance": 0.36877831965002517,
+                    "rerank_score": null,
+                    "content_preview": "severity, exploitability, and business impact. Exceptions require\ndocumented approval and an expiry or review date.\nEngineering teams must report suspected credential exposure, unauthorized access, or security weaknesses\nthrough the approved security incident process."
+                },
+                {
+                    "rank": 17,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 953,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": 0.3895662213929997,
+                    "rerank_score": null,
+                    "content_preview": "ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.\n\n5. Rollback and monitoring\nEvery release must have a documented rollback or mitigation plan, a named release owner, and"
+                },
+                {
+                    "rank": 18,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 947,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "Company-Wide IT and Information Security Basics\nFictional internal policy — version 1.0\nOwner: IT Security\nEffective date: 1 January 2026\nAudience: All employees\n\n1. Account security\nUse only your assigned company account. Do not share passwords, authentication codes, or access tokens. Use the company-approved password manager and multi-factor auth"
+                },
+                {
+                    "rank": 19,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 951,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "Engineering Release and Change Management\nFictional internal policy — version 1.0\nOwner: Engineering Operations\nEffective date: 1 January 2026\n\n1. Purpose\nThis policy defines the minimum controls for releasing software changes to production.\n\n2. Change classification\nStandard changes are low-risk, repeatable changes covered by an approved runbook. "
+                },
+                {
+                    "rank": 20,
+                    "document_name": "Engineering Secure Development Standard",
+                    "chunk_id": 961,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "Engineering Secure Development Standard\nFictional internal policy — version 1.0\nOwner: Product Security\nEffective date: 1 January 2026\n\n1. Code review\nEvery production-bound change requires at least one reviewer other than the author. Changes to authentication, authorization, cryptography, or sensitive-data handling require review by a designated s"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 998,
+                    "hybrid_score": 0.03177805800756621,
+                    "vector_distance": 0.2551191239378483,
+                    "rerank_score": 1.9464972019195557,
+                    "content_preview": "oring alerts should be actionable and routed to the responsible team.\nFor a production incident, the on-call engineer should acknowledge the alert, assess the impact, establish an\nincident record, and involve the relevant service owners. The immediate priority is to restore service safely and\nlimit further impact.\nSignificant incidents should recei"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 952,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.34986948671284857,
+                    "rerank_score": 0.008306048810482025,
+                    "content_preview": "tage, security incident, or material data-integrity risk.\n\n3. Approval requirements\nA normal production change requires approval from one code owner and one on-call engineer who is not the author of the change. A database schema change also requires approval from the database owner. Emergency changes may proceed with the incident commander’s approv"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 997,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": 0.31861451691354714,
+                    "rerank_score": -0.6515442132949829,
+                    "content_preview": "ncy, and relevant business metrics after deployment. A release should be halted\nor rolled back when predefined safety conditions are breached.\nEmergency changes must be documented retrospectively and reviewed through the normal engineering\ngovernance process.\n6. Reliability and Incident Management\nProduction services should define appropriate servi"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1083,
+                    "hybrid_score": 0.030303030303030304,
+                    "vector_distance": 0.37758207321165227,
+                    "rerank_score": -1.1113274097442627,
+                    "content_preview": "dy for release merely because the application starts successfully.\n4. Deployment and Release Management\nDeployments should follow the approved release process.\nBefore deployment, the responsible engineer should confirm that required tests pass, configuration changes are documented, and database migrations have been reviewed.\nProduction changes shou"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 953,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": 0.3895662213929997,
+                    "rerank_score": -3.831737756729126,
+                    "content_preview": "ne production releases are scheduled Tuesday through Thursday, between 10:00 and 15:00 local time. Releases are avoided during the final two business days of a calendar month unless the engineering director approves an exception.\n\n5. Rollback and monitoring\nEvery release must have a documented rollback or mitigation plan, a named release owner, and"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "Engineering Release and Change Management",
+                    "chunk_id": 951,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": -6.378532886505127,
+                    "content_preview": "Engineering Release and Change Management\nFictional internal policy — version 1.0\nOwner: Engineering Operations\nEffective date: 1 January 2026\n\n1. Purpose\nThis policy defines the minimum controls for releasing software changes to production.\n\n2. Change classification\nStandard changes are low-risk, repeatable changes covered by an approved runbook. "
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 996,
+                    "hybrid_score": 0.028438886647841874,
+                    "vector_distance": 0.3819331158359617,
+                    "rerank_score": -6.605314254760742,
+                    "content_preview": "when material risks remain unresolved.\n5. Release and Deployment Standards\nProduction releases must have an identified owner, a description of the change, validation evidence, and a\nrollback or recovery plan. Releases should use the approved deployment pipeline rather than manual changes\nto production systems.\nHigh-risk changes should be deployed p"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 1000,
+                    "hybrid_score": 0.015384615384615385,
+                    "vector_distance": 0.36877831965002517,
+                    "rerank_score": -6.786370277404785,
+                    "content_preview": "severity, exploitability, and business impact. Exceptions require\ndocumented approval and an expiry or review date.\nEngineering teams must report suspected credential exposure, unauthorized access, or security weaknesses\nthrough the approved security incident process."
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Engineering Secure Development Standard",
+                    "chunk_id": 961,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": null,
+                    "rerank_score": -7.590256690979004,
+                    "content_preview": "Engineering Secure Development Standard\nFictional internal policy — version 1.0\nOwner: Product Security\nEffective date: 1 January 2026\n\n1. Code review\nEvery production-bound change requires at least one reviewer other than the author. Changes to authentication, authorization, cryptography, or sensitive-data handling require review by a designated s"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Engineering Standards and Development Practices",
+                    "chunk_id": 1084,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": 0.35026872158048694,
+                    "rerank_score": -8.331682205200195,
+                    "content_preview": "ts should be recorded with a description of the impact, affected services, detection method, and remediation actions.\nThe responsible team should prioritize service restoration while preserving relevant diagnostic information.\nAfter a significant incident, the team should document contributing factors and preventive actions. Incident reviews should"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1016,
+                    "hybrid_score": 0.02548701298701299,
+                    "vector_distance": 0.43740170447846305,
+                    "rerank_score": -8.386589050292969,
+                    "content_preview": "expected to treat colleagues, customers, suppliers, and visitors with professionalism and\nrespect. Harassment, discrimination, bullying, intimidation, and retaliation are not acceptable workplace\nconduct.\nConcerns may be raised with a manager, Human Resources, or another designated reporting channel. Reports\nshould be handled with appropriate confi"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 957,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.40949412525854456,
+                    "rerank_score": -8.53735065460205,
+                    "content_preview": ".\n\n2. Acknowledgement targets\nThe on-call engineer should acknowledge a SEV-1 page within 5 minutes and a SEV-2 page within 15 minutes. These are response targets, not guarantees of resolution time.\n\n3. Incident command\nFor SEV-1 incidents, the first available on-call engineer starts mitigation and appoints an incident commander as soon as practica"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Engineering Incident Response and On-Call",
+                    "chunk_id": 958,
+                    "hybrid_score": 0.028370221327967807,
+                    "vector_distance": 0.4083638191222977,
+                    "rerank_score": -8.574210166931152,
+                    "content_preview": "updates every 30 minutes until the incident is downgraded or resolved.\n\n4. Escalation\nIf the primary on-call engineer has not acknowledged a SEV-1 page within 5 minutes, the paging system escalates to the secondary. If neither responds within another 10 minutes, the engineering manager is contacted. For suspected security incidents, the security on"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 945,
+                    "hybrid_score": 0.03028233151183971,
+                    "vector_distance": 0.4111420545405301,
+                    "rerank_score": -8.717917442321777,
+                    "content_preview": "nvestigation or legal obligation requires disclosure.\n\n4. Manager responsibilities\nManagers must listen without retaliation, promptly refer serious concerns to People Operations, and avoid conducting informal investigations that could compromise a formal review.\n\n5. Review process\nPeople Operations will assess the report, determine appropriate next"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 994,
+                    "hybrid_score": 0.015625,
+                    "vector_distance": null,
+                    "rerank_score": -8.800115585327148,
+                    "content_preview": "Example Corporation\nPage 2\nSchema changes must be reviewed for backward compatibility. Destructive database changes should be\nseparated from application deployments when necessary to permit safe migration and rollback.\n4. Code Review and Testing\nChanges intended for production must be submitted through the approved version-control review process. A"
+                },
+                {
+                    "rank": 16,
+                    "document_name": "Company-Wide Workplace Conduct and Respect",
+                    "chunk_id": 944,
+                    "hybrid_score": 0.029418126757516764,
+                    "vector_distance": 0.395858339357109,
+                    "rerank_score": -9.436565399169922,
+                    "content_preview": "es or witnesses inappropriate conduct may report it to their manager, People Operations, or the designated reporting channel. If the concern involves the employee's manager, the employee may contact People Operations directly.\n\n3. Confidential handling\nReports will be handled as discreetly as practical and shared only with people who need the infor"
+                },
+                {
+                    "rank": 17,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 950,
+                    "hybrid_score": 0.016129032258064516,
+                    "vector_distance": null,
+                    "rerank_score": -9.872121810913086,
+                    "content_preview": "ear it.\n\n6. Software and access\nDo not install unapproved software or bypass security controls. Request access through the approved IT process and use only the permissions needed for your work.\n\n7. Security incidents\nReport suspected malware, unauthorized access, accidental disclosure, or unusual account activity promptly. Do not delete relevant me"
+                },
+                {
+                    "rank": 18,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1015,
+                    "hybrid_score": 0.02667140825035562,
+                    "vector_distance": 0.4300428199665328,
+                    "rerank_score": -10.580184936523438,
+                    "content_preview": "teams may operate different schedules because of customer commitments, operational\ncoverage, or approved flexible-working arrangements.\nEmployees should inform their manager as early as reasonably possible if they expect to be absent or\nsignificantly delayed. Attendance records must be maintained through the approved system. Managers should\naddress"
+                },
+                {
+                    "rank": 19,
+                    "document_name": "Engineering Architecture and Technical Standards",
+                    "chunk_id": 992,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": null,
+                    "rerank_score": -10.75771427154541,
+                    "content_preview": "ces. Changes to service contracts must be reviewed for compatibility with\ndependent systems.\nTeams should document important architecture decisions, including the problem being addressed, alternatives\nconsidered, selected approach, and expected trade-offs.\n3. API and Data Standards\nAPIs must use consistent naming, input validation, error handling, "
+                },
+                {
+                    "rank": 20,
+                    "document_name": "Company-Wide IT and Information Security Basics",
+                    "chunk_id": 947,
+                    "hybrid_score": 0.014705882352941176,
+                    "vector_distance": null,
+                    "rerank_score": -11.47802448272705,
+                    "content_preview": "Company-Wide IT and Information Security Basics\nFictional internal policy — version 1.0\nOwner: IT Security\nEffective date: 1 January 2026\nAudience: All employees\n\n1. Account security\nUse only your assigned company account. Do not share passwords, authentication codes, or access tokens. Use the company-approved password manager and multi-factor auth"
+                }
+            ]
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "question": "How should employees submit expense reimbursement requests?",
+            "expected_document": "Finance Expense and Reimbursement Policy",
+            "candidate_k": 9,
+            "candidate_count": 9,
+            "expected_document_candidate_rank": 4,
+            "expected_document_reranked_rank": 5,
+            "hybrid_top3": [
+                "Finance Controls and Financial Procedures",
+                "HR Employee Benefits",
+                "Finance Operations and Controls"
+            ],
+            "reranked_top3": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "HR Employee Benefits"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": null,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": null,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": null,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": null,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": null,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": null,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": null,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.01639344262295082,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": null,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": null,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": 8.060715675354004,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.01639344262295082,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": 7.005830764770508,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": 6.552370071411133,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": 6.393923759460449,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": 5.636489391326904,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": 4.0951080322265625,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": 3.285106897354126,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": 3.207070827484131,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": 2.574673652648926,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                }
+            ]
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "question": "How should employees submit expense reimbursement requests?",
+            "expected_document": "Finance Expense and Reimbursement Policy",
+            "candidate_k": 15,
+            "candidate_count": 15,
+            "expected_document_candidate_rank": 5,
+            "expected_document_reranked_rank": 5,
+            "hybrid_top3": [
+                "Finance Controls and Financial Procedures",
+                "HR Employee Benefits",
+                "Finance Operations and Controls"
+            ],
+            "reranked_top3": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "HR Employee Benefits"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": null,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": null,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": null,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.030679156908665108,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": null,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": null,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": null,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": null,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": null,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": null,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "HR Leave and Attendance Policy",
+                    "chunk_id": 912,
+                    "hybrid_score": 0.015151515151515152,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "or two days should normally be submitted at least three calendar days in advance.\nAnnual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.\n\n3. SICK LEAVE\nEmployees receive 10 working days of sick leave per calendar year. For an absence of more than "
+                },
+                {
+                    "rank": 11,
+                    "document_name": "HR Operations and Employee Guidelines",
+                    "chunk_id": 1069,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "n onboarding buddy where applicable.\nCompletion of mandatory workplace and information-security training.\nManagers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations.\n2. Leave Management\nEmployees must submit planned leave requests through the organization's designated leave-mana"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1004,
+                    "hybrid_score": 0.014285714285714285,
+                    "vector_distance": 0.3272983827381769,
+                    "rerank_score": null,
+                    "content_preview": "ies are not eligible for reimbursement. Exceptions require documented approval from an authorized\nmanager and Finance.\n3. Purchase Requests and Approval\nA purchase request must be raised before a commitment is made to a supplier. The request should describe the\nbusiness requirement, estimated cost, supplier, budget owner, expected delivery, and app"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 941,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": 0.32911465552790187,
+                    "rerank_score": null,
+                    "content_preview": "e submitted within 10 business days.\n\n4. Company property\nCompany equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their manager and IT Support promptly.\n\n5. Questions and support\nFor questions about employment terms or "
+                },
+                {
+                    "rank": 14,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 902,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "e Enterprise RAG with RBAC evaluation project.\n\n2. ELIGIBILITY\nEmployees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary agency workers are not covered by this policy.\n\n3. HEALTH AND WELLNESS ALLOWANCE\nEligible employees may"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 966,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": 0.32945402336102747,
+                    "rerank_score": null,
+                    "content_preview": "fter 30 days require written approval from the Finance Operations manager.\n\n3. Required evidence\nA claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the employee may submit a signed declaration. Missing receipts of INR 2,000 or more require Finance Operati"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": 8.060715675354004,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.030679156908665108,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": 7.005830764770508,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": 6.552370071411133,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": 6.393923759460449,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": 5.636489391326904,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": 4.0951080322265625,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": 3.285107135772705,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": 3.207070827484131,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": 2.574673652648926,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1004,
+                    "hybrid_score": 0.014285714285714285,
+                    "vector_distance": 0.3272983827381769,
+                    "rerank_score": 0.5416240692138672,
+                    "content_preview": "ies are not eligible for reimbursement. Exceptions require documented approval from an authorized\nmanager and Finance.\n3. Purchase Requests and Approval\nA purchase request must be raised before a commitment is made to a supplier. The request should describe the\nbusiness requirement, estimated cost, supplier, budget owner, expected delivery, and app"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 966,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": 0.32945402336102747,
+                    "rerank_score": 0.45166054368019104,
+                    "content_preview": "fter 30 days require written approval from the Finance Operations manager.\n\n3. Required evidence\nA claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the employee may submit a signed declaration. Missing receipts of INR 2,000 or more require Finance Operati"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "HR Leave and Attendance Policy",
+                    "chunk_id": 912,
+                    "hybrid_score": 0.015151515151515152,
+                    "vector_distance": null,
+                    "rerank_score": -0.2377956658601761,
+                    "content_preview": "or two days should normally be submitted at least three calendar days in advance.\nAnnual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.\n\n3. SICK LEAVE\nEmployees receive 10 working days of sick leave per calendar year. For an absence of more than "
+                },
+                {
+                    "rank": 13,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 902,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": null,
+                    "rerank_score": -0.8942190408706665,
+                    "content_preview": "e Enterprise RAG with RBAC evaluation project.\n\n2. ELIGIBILITY\nEmployees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary agency workers are not covered by this policy.\n\n3. HEALTH AND WELLNESS ALLOWANCE\nEligible employees may"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "HR Operations and Employee Guidelines",
+                    "chunk_id": 1069,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": -1.8739633560180664,
+                    "content_preview": "n onboarding buddy where applicable.\nCompletion of mandatory workplace and information-security training.\nManagers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations.\n2. Leave Management\nEmployees must submit planned leave requests through the organization's designated leave-mana"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 941,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": 0.32911465552790187,
+                    "rerank_score": -4.379487991333008,
+                    "content_preview": "e submitted within 10 business days.\n\n4. Company property\nCompany equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their manager and IT Support promptly.\n\n5. Questions and support\nFor questions about employment terms or "
+                }
+            ]
+        },
+        {
+            "question_id": "FIN02",
+            "username": "admin",
+            "question": "How should employees submit expense reimbursement requests?",
+            "expected_document": "Finance Expense and Reimbursement Policy",
+            "candidate_k": 20,
+            "candidate_count": 20,
+            "expected_document_candidate_rank": 5,
+            "expected_document_reranked_rank": 5,
+            "hybrid_top3": [
+                "Finance Controls and Financial Procedures",
+                "HR Employee Benefits",
+                "Finance Operations and Controls"
+            ],
+            "reranked_top3": [
+                "Finance Controls and Financial Procedures",
+                "Finance Operations and Controls",
+                "HR Employee Benefits"
+            ],
+            "expected_in_hybrid_top3": false,
+            "expected_in_reranked_top3": false,
+            "all_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": null,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": null,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": null,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.030679156908665108,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": null,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": null,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": null,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": null,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": null,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1004,
+                    "hybrid_score": 0.027272727272727275,
+                    "vector_distance": 0.3272983827381769,
+                    "rerank_score": null,
+                    "content_preview": "ies are not eligible for reimbursement. Exceptions require documented approval from an authorized\nmanager and Finance.\n3. Purchase Requests and Approval\nA purchase request must be raised before a commitment is made to a supplier. The request should describe the\nbusiness requirement, estimated cost, supplier, budget owner, expected delivery, and app"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 908,
+                    "hybrid_score": 0.026709401709401708,
+                    "vector_distance": 0.3604854036968709,
+                    "rerank_score": null,
+                    "content_preview": "burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.\n\n9. QUESTIONS AND ESCALATION\nQuestions about eligibility should be directed to the HR Benefits team. Questions abo"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 902,
+                    "hybrid_score": 0.02658450704225352,
+                    "vector_distance": 0.3843805056981261,
+                    "rerank_score": null,
+                    "content_preview": "e Enterprise RAG with RBAC evaluation project.\n\n2. ELIGIBILITY\nEmployees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary agency workers are not covered by this policy.\n\n3. HEALTH AND WELLNESS ALLOWANCE\nEligible employees may"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 940,
+                    "hybrid_score": 0.026144907723855092,
+                    "vector_distance": 0.36044247864356804,
+                    "rerank_score": null,
+                    "content_preview": "xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making non-refundable plans.\n\n3. Employee records\nEmployees should keep their contact details, emergency c"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1086,
+                    "hybrid_score": 0.025833333333333333,
+                    "vector_distance": 0.35415365236538277,
+                    "rerank_score": null,
+                    "content_preview": "Finance Operations and Controls\n1. Purchase Requests\nEmployees must obtain the required approval before making purchases on behalf of the organization.\nA purchase request should include:\nBusiness justification.\nEstimated cost.\nDepartment and project allocation.\nExpected delivery date.\nSupporting quotations or documentation where applicable.\nRequest"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1023,
+                    "hybrid_score": 0.02581612258494337,
+                    "vector_distance": 0.36040253173180525,
+                    "rerank_score": null,
+                    "content_preview": "personal benefit.\nA potential conflict should be disclosed to the employee's manager or the designated compliance contact. The\norganization may establish safeguards, change approval responsibilities, or take other reasonable steps to\nmanage the situation.\n8. Policy Questions and Support\nEmployees should contact Human Resources for questions about e"
+                },
+                {
+                    "rank": 15,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": null,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                },
+                {
+                    "rank": 16,
+                    "document_name": "HR Leave and Attendance Policy",
+                    "chunk_id": 912,
+                    "hybrid_score": 0.015151515151515152,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "or two days should normally be submitted at least three calendar days in advance.\nAnnual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.\n\n3. SICK LEAVE\nEmployees receive 10 working days of sick leave per calendar year. For an absence of more than "
+                },
+                {
+                    "rank": 17,
+                    "document_name": "HR Operations and Employee Guidelines",
+                    "chunk_id": 1069,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": null,
+                    "content_preview": "n onboarding buddy where applicable.\nCompletion of mandatory workplace and information-security training.\nManagers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations.\n2. Leave Management\nEmployees must submit planned leave requests through the organization's designated leave-mana"
+                },
+                {
+                    "rank": 18,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 941,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": 0.32911465552790187,
+                    "rerank_score": null,
+                    "content_preview": "e submitted within 10 business days.\n\n4. Company property\nCompany equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their manager and IT Support promptly.\n\n5. Questions and support\nFor questions about employment terms or "
+                },
+                {
+                    "rank": 19,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 966,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": 0.32945402336102747,
+                    "rerank_score": null,
+                    "content_preview": "fter 30 days require written approval from the Finance Operations manager.\n\n3. Required evidence\nA claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the employee may submit a signed declaration. Missing receipts of INR 2,000 or more require Finance Operati"
+                },
+                {
+                    "rank": 20,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 967,
+                    "hybrid_score": 0.0136986301369863,
+                    "vector_distance": 0.3457981543004921,
+                    "rerank_score": null,
+                    "content_preview": "budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.\n\n5. Reimbursement timing\nComplete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved by the 20th day of a month are targeted for payment by the final business day of that month.\n\n6. Lim"
+                }
+            ],
+            "all_reranked_candidates": [
+                {
+                    "rank": 1,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1002,
+                    "hybrid_score": 0.03252247488101534,
+                    "vector_distance": 0.24571716104188068,
+                    "rerank_score": 8.060715675354004,
+                    "content_preview": ". It is intended to support\nconsistent financial administration and reliable reporting.\nFinance owns the interpretation and administration of these procedures. Department managers are responsible\nfor ensuring that expenditure requests are legitimate, appropriately approved, and supported by required\nevidence.\n2. Expense Claims and Reimbursement\nEmp"
+                },
+                {
+                    "rank": 2,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1088,
+                    "hybrid_score": 0.030679156908665108,
+                    "vector_distance": 0.22913599448442346,
+                    "rerank_score": 7.005830764770508,
+                    "content_preview": "loyees submitting reimbursement claims must provide the business purpose, expense date, amount, category, and supporting receipts.\nClaims should be submitted through the designated expense process. The reporting manager reviews the business purpose and confirms that the expense relates to authorized organizational activity.\nFinance performs the req"
+                },
+                {
+                    "rank": 3,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 906,
+                    "hybrid_score": 0.030536130536130537,
+                    "vector_distance": 0.3054519916666504,
+                    "rerank_score": 6.552370548248291,
+                    "content_preview": "y and cannot exceed the actual expense.\n\n6. PARENTAL SUPPORT\nEligible employees may request a one-time childcare support reimbursement of up to INR 12,000 per child, subject to submission of valid receipts within 60 days of the expense. The benefit is available for children up to five years of age. HR verifies eligibility before Finance processes p"
+                },
+                {
+                    "rank": 4,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1087,
+                    "hybrid_score": 0.030834914611005692,
+                    "vector_distance": 0.322896657508014,
+                    "rerank_score": 6.393921852111816,
+                    "content_preview": "commitment is made.\n2. Invoice Processing\nInvoices submitted to Finance should include the supplier name, invoice number, invoice date, amount, applicable tax details, and supporting purchase information.\nFinance checks invoices for completeness and consistency with the corresponding purchase approval.\nDiscrepancies between invoices, purchase reque"
+                },
+                {
+                    "rank": 5,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 965,
+                    "hybrid_score": 0.03055037313432836,
+                    "vector_distance": 0.29699803519201995,
+                    "rerank_score": 5.636489391326904,
+                    "content_preview": "Finance Expense and Reimbursement Policy\nFictional internal policy — version 1.0\nOwner: Finance Operations\nEffective date: 1 January 2026\n\n1. Scope\nThis policy covers employee business expenses paid personally and submitted for reimbursement. It does not authorize purchases that require a separate procurement process.\n\n2. Submission deadline\nEmploy"
+                },
+                {
+                    "rank": 6,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 903,
+                    "hybrid_score": 0.03125763125763126,
+                    "vector_distance": 0.30094664999365384,
+                    "rerank_score": 4.0951080322265625,
+                    "content_preview": "s. Eligible expenses include annual preventive health check-ups, approved fitness memberships, and prescribed ergonomic accessories.\nClaims must be submitted through the employee expense portal within 45 calendar days of the expense date. A valid invoice showing the vendor, date, amount, and item description is required. The HR Benefits team review"
+                },
+                {
+                    "rank": 7,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 907,
+                    "hybrid_score": 0.015873015873015872,
+                    "vector_distance": 0.27872829456201875,
+                    "rerank_score": 3.285107135772705,
+                    "content_preview": "h the expense portal.\nStep 2: Reporting manager approves the claim where manager approval is required.\nStep 3: HR checks policy eligibility and supporting evidence.\nStep 4: Finance processes an approved claim in the next scheduled reimbursement cycle.\nIncomplete claims are returned to the employee with the missing information identified. The employ"
+                },
+                {
+                    "rank": 8,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1003,
+                    "hybrid_score": 0.029631255487269532,
+                    "vector_distance": 0.3175517524018213,
+                    "rerank_score": 3.207070827484131,
+                    "content_preview": "identify the business purpose, date, amount, currency, expense category, and relevant project or cost\ncentre.\nReceipts or other supporting evidence must be attached where required. Claims should be submitted within\nthirty calendar days of the expenditure. Finance may return incomplete claims for clarification or additional\nevidence.\nPersonal expend"
+                },
+                {
+                    "rank": 9,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 905,
+                    "hybrid_score": 0.030117753623188408,
+                    "vector_distance": 0.32298383894225546,
+                    "rerank_score": 2.574673652648926,
+                    "content_preview": "an employee leaves the company before completing a funded course, HR may review the case and determine whether reimbursement recovery is appropriate under the signed training agreement.\n\n5. INTERNET AND REMOTE-WORK SUPPORT\nEmployees whose roles are approved for hybrid or remote work may claim up to INR 1,000 per month for home internet expenses. Cl"
+                },
+                {
+                    "rank": 10,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 940,
+                    "hybrid_score": 0.026144907723855092,
+                    "vector_distance": 0.36044247864356804,
+                    "rerank_score": 1.687666654586792,
+                    "content_preview": "xpect to be late or absent should notify their manager as soon as practical and follow their department's absence-reporting process. For planned leave, submit the request through the approved HR system and wait for the required approval before making non-refundable plans.\n\n3. Employee records\nEmployees should keep their contact details, emergency c"
+                },
+                {
+                    "rank": 11,
+                    "document_name": "Finance Controls and Financial Procedures",
+                    "chunk_id": 1004,
+                    "hybrid_score": 0.027272727272727275,
+                    "vector_distance": 0.3272983827381769,
+                    "rerank_score": 0.5416240692138672,
+                    "content_preview": "ies are not eligible for reimbursement. Exceptions require documented approval from an authorized\nmanager and Finance.\n3. Purchase Requests and Approval\nA purchase request must be raised before a commitment is made to a supplier. The request should describe the\nbusiness requirement, estimated cost, supplier, budget owner, expected delivery, and app"
+                },
+                {
+                    "rank": 12,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 966,
+                    "hybrid_score": 0.013888888888888888,
+                    "vector_distance": 0.32945402336102747,
+                    "rerank_score": 0.4516618549823761,
+                    "content_preview": "fter 30 days require written approval from the Finance Operations manager.\n\n3. Required evidence\nA claim must include the business purpose, transaction date, amount, cost centre, and an itemized receipt. For a missing receipt under INR 2,000, the employee may submit a signed declaration. Missing receipts of INR 2,000 or more require Finance Operati"
+                },
+                {
+                    "rank": 13,
+                    "document_name": "Finance Operations and Controls",
+                    "chunk_id": 1086,
+                    "hybrid_score": 0.025833333333333333,
+                    "vector_distance": 0.35415365236538277,
+                    "rerank_score": -0.11640278249979019,
+                    "content_preview": "Finance Operations and Controls\n1. Purchase Requests\nEmployees must obtain the required approval before making purchases on behalf of the organization.\nA purchase request should include:\nBusiness justification.\nEstimated cost.\nDepartment and project allocation.\nExpected delivery date.\nSupporting quotations or documentation where applicable.\nRequest"
+                },
+                {
+                    "rank": 14,
+                    "document_name": "HR Leave and Attendance Policy",
+                    "chunk_id": 912,
+                    "hybrid_score": 0.015151515151515152,
+                    "vector_distance": null,
+                    "rerank_score": -0.2377956658601761,
+                    "content_preview": "or two days should normally be submitted at least three calendar days in advance.\nAnnual leave requires reporting-manager approval. Employees should not treat a submitted request as approved until the leave portal shows an approved status.\n\n3. SICK LEAVE\nEmployees receive 10 working days of sick leave per calendar year. For an absence of more than "
+                },
+                {
+                    "rank": 15,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 908,
+                    "hybrid_score": 0.026709401709401708,
+                    "vector_distance": 0.3604854036968709,
+                    "rerank_score": -0.7368589639663696,
+                    "content_preview": "burse expenses without valid supporting evidence, expenses submitted after the applicable deadline, or purchases unrelated to an eligible benefit category. An approval in one category does not create an entitlement in another category.\n\n9. QUESTIONS AND ESCALATION\nQuestions about eligibility should be directed to the HR Benefits team. Questions abo"
+                },
+                {
+                    "rank": 16,
+                    "document_name": "HR Employee Benefits",
+                    "chunk_id": 902,
+                    "hybrid_score": 0.02658450704225352,
+                    "vector_distance": 0.3843805056981261,
+                    "rerank_score": -0.8942190408706665,
+                    "content_preview": "e Enterprise RAG with RBAC evaluation project.\n\n2. ELIGIBILITY\nEmployees become eligible for the standard benefits package from their date of joining, unless a benefit below specifies a waiting period. Interns, external contractors, and temporary agency workers are not covered by this policy.\n\n3. HEALTH AND WELLNESS ALLOWANCE\nEligible employees may"
+                },
+                {
+                    "rank": 17,
+                    "document_name": "HR Operations and Employee Guidelines",
+                    "chunk_id": 1069,
+                    "hybrid_score": 0.014492753623188406,
+                    "vector_distance": null,
+                    "rerank_score": -1.8739633560180664,
+                    "content_preview": "n onboarding buddy where applicable.\nCompletion of mandatory workplace and information-security training.\nManagers should ensure that new employees understand their responsibilities, team structure, and initial performance expectations.\n2. Leave Management\nEmployees must submit planned leave requests through the organization's designated leave-mana"
+                },
+                {
+                    "rank": 18,
+                    "document_name": "Finance Expense and Reimbursement Policy",
+                    "chunk_id": 967,
+                    "hybrid_score": 0.0136986301369863,
+                    "vector_distance": 0.3457981543004921,
+                    "rerank_score": -2.011800765991211,
+                    "content_preview": "budget alignment. Finance verifies policy compliance and supporting evidence. A claimant may not approve their own expense.\n\n5. Reimbursement timing\nComplete, approved claims are normally paid in the next monthly reimbursement cycle. Claims approved by the 20th day of a month are targeted for payment by the final business day of that month.\n\n6. Lim"
+                },
+                {
+                    "rank": 19,
+                    "document_name": "Company-Wide Employee Policies",
+                    "chunk_id": 1023,
+                    "hybrid_score": 0.02581612258494337,
+                    "vector_distance": 0.36040253173180525,
+                    "rerank_score": -2.5971362590789795,
+                    "content_preview": "personal benefit.\nA potential conflict should be disclosed to the employee's manager or the designated compliance contact. The\norganization may establish safeguards, change approval responsibilities, or take other reasonable steps to\nmanage the situation.\n8. Policy Questions and Support\nEmployees should contact Human Resources for questions about e"
+                },
+                {
+                    "rank": 20,
+                    "document_name": "Company-Wide Employee Handbook",
+                    "chunk_id": 941,
+                    "hybrid_score": 0.014084507042253521,
+                    "vector_distance": 0.32911465552790187,
+                    "rerank_score": -4.379487991333008,
+                    "content_preview": "e submitted within 10 business days.\n\n4. Company property\nCompany equipment and accounts are provided for business use. Employees are responsible for taking reasonable care of assigned equipment and reporting loss, damage, or suspected theft to their manager and IT Support promptly.\n\n5. Questions and support\nFor questions about employment terms or "
+                }
+            ]
+        }
+    ]
+}
