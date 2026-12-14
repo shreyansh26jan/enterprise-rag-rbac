@@ -42,7 +42,7 @@ data/processed/*
 #PersonalCheckList
 checklist_daywise/
 CHECKLIST.md
-Commands/
+Commands/General
 sample_test_Del.py
 README2_0.md
 
