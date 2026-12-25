@@ -41,20 +41,18 @@ import os
 
 import requests
 from dotenv import load_dotenv
-from langchain_ollama import ChatOllama
 
 load_dotenv()
 
 REQUEST_TIMEOUT = int(os.getenv("INFERENCE_TIMEOUT_SECONDS", "120"))
 
-
-def get_llm() -> ChatOllama:
+def get_llm():
     """
     Return the local Ollama chat model.
-
-    This function is retained for local Ollama usage.
-    Cloudflare generation is handled by generate_answer().
+    Imported only when Ollama is selected.
     """
+
+    from langchain_ollama import ChatOllama
 
     model_name = os.getenv("LLM_MODEL")
 

@@ -2,6 +2,7 @@
 enterprise_rag_env/
 venv/
 .env/
+.venv-deploy
 
 # Environment variables
 .env

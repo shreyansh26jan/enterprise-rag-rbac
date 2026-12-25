@@ -19,7 +19,6 @@ from functools import lru_cache
 
 import requests
 from dotenv import load_dotenv
-from langchain_ollama import OllamaEmbeddings
 
 load_dotenv()
 
@@ -28,14 +27,15 @@ REQUEST_TIMEOUT = int(os.getenv("INFERENCE_TIMEOUT_SECONDS", "60"))
 
 
 @lru_cache(maxsize=1)
-def _get_ollama_embeddings() -> OllamaEmbeddings:
+def _get_ollama_embeddings():
+    from langchain_ollama import OllamaEmbeddings
+
     model_name = os.getenv(
         "EMBEDDING_MODEL",
         "mxbai-embed-large",
     )
 
     return OllamaEmbeddings(model=model_name)
-
 
 def _get_cloudflare_config() -> tuple[str, str]:
     account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID")

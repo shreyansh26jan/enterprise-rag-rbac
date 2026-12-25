@@ -1,0 +1,26 @@
+fastapi==0.142.2
+uvicorn==0.54.0
+SQLAlchemy==2.1.3
+alembic==1.20.0
+psycopg2-binary==2.9.13
+pgvector==0.5.0
+pydantic==2.13.5
+python-dotenv==1.2.4
+# python-multipart==0.0.32
+PyJWT==2.15.1
+# passlib==1.7.4
+# bcrypt==5.0.0
+requests==2.34.2
+httpx==0.28.1
+pypdf==6.20.1
+# langchain-core==1.6.7
+# langchain-text-splitters==1.1.3
+
+
+# Why these dependencies?
+# - FastAPI/Uvicorn: API hosting.
+# - SQLAlchemy/Alembic/pgvector: database and migrations.
+# - PyJWT/passlib/bcrypt: authentication.
+# - Requests: Cloudflare inference.
+## - LangChain core/text splitters: existing RAG components.
+# - pypdf: PDF ingestion.
