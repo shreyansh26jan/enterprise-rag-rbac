@@ -6,16 +6,16 @@ from app.generation.rag_service import answer_question
 from app.security.dependencies import get_current_username
 from app.api.business import router as business_router
 from app.api.document_access import router as document_access_router
-
+from app.api.auth import router as auth_router
 
 app = FastAPI(
     title="Enterprise RAG with RBAC",
     description="Secure internal knowledge assistant",
     version="0.1.0",
 )
+app.include_router(auth_router)
 app.include_router(business_router)
 app.include_router(document_access_router)
-
 
 @app.get("/")
 def root():
