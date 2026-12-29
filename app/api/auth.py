@@ -1,3 +1,4 @@
+
 import hmac
 import os
 
@@ -22,6 +23,12 @@ DEMO_ACCOUNTS = {
     "raj": "DEMO_EMPLOYEE_PASSWORD",
 }
 
+# Admin password is configured separately on the backend.
+AUTH_ACCOUNTS = {
+    **DEMO_ACCOUNTS,
+    "admin": "ADMIN_PASSWORD",
+}
+
 
 @router.post("/login", response_model=LoginResponse)
 def login(
@@ -30,7 +37,7 @@ def login(
 ):
     username = request.username.strip().lower()
 
-    password_variable = DEMO_ACCOUNTS.get(username)
+    password_variable = AUTH_ACCOUNTS.get(username)
 
     if not password_variable:
         raise HTTPException(
