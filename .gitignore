@@ -64,3 +64,5 @@ temp.py
 debug_rag_prompt.txt
 temp_txtfile_generator.py
 temp_pdf_generator.py
+.streamlit/secrets.toml
+.streamlit

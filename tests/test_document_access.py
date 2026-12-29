@@ -6,7 +6,7 @@ from app.db.database import SessionLocal
 from app.main import app
 from app.models.rbac import Document, DocumentChunk, Role
 from app.security.authentication import create_access_token
-
+from app.models.audit import DocumentAccessAudit
 
 client = TestClient(app)
 
@@ -441,3 +441,103 @@ def test_document_inventory_requires_authentication():
     response = client.get("/api/v1/documents")
 
     assert response.status_code == 401
+
+
+def test_grant_creates_audit_event(
+    db_session,
+    roleless_document,
+):
+    response = client.post(
+        f"/api/v1/documents/{roleless_document.id}/roles",
+        headers=auth_headers("admin"),
+        json={"role_name": "engineer"},
+    )
+
+    assert response.status_code == 200
+
+    event = (
+        db_session.query(DocumentAccessAudit)
+        .filter(
+            DocumentAccessAudit.document_id == roleless_document.id
+        )
+        .one()
+    )
+
+    assert event.action == "GRANT"
+    assert event.actor_username == "admin"
+    assert event.document_name == roleless_document.name
+    assert event.role_name == "engineer"
+    assert event.created_at is not None
+
+
+def test_revoke_creates_audit_event(
+    db_session,
+    roleless_document,
+):
+    client.post(
+        f"/api/v1/documents/{roleless_document.id}/roles",
+        headers=auth_headers("admin"),
+        json={"role_name": "engineer"},
+    )
+
+    response = client.delete(
+        f"/api/v1/documents/{roleless_document.id}/roles/engineer",
+        headers=auth_headers("admin"),
+    )
+
+    assert response.status_code == 200
+
+    events = (
+        db_session.query(DocumentAccessAudit)
+        .filter(
+            DocumentAccessAudit.document_id == roleless_document.id
+        )
+        .order_by(DocumentAccessAudit.id)
+        .all()
+    )
+
+    assert [event.action for event in events] == [
+        "GRANT",
+        "REVOKE",
+    ]
+
+    assert all(
+        event.actor_username == "admin"
+        for event in events
+    )
+
+
+def test_idempotent_operations_do_not_create_audit_events(
+    db_session,
+    roleless_document,
+):
+    url = f"/api/v1/documents/{roleless_document.id}/roles"
+    headers = auth_headers("admin")
+
+    # First grant changes access; second grant is a no-op.
+    client.post(url, headers=headers, json={"role_name": "engineer"})
+    client.post(url, headers=headers, json={"role_name": "engineer"})
+
+    # First revoke changes access; second revoke is a no-op.
+    client.delete(
+        f"{url}/engineer",
+        headers=headers,
+    )
+    client.delete(
+        f"{url}/engineer",
+        headers=headers,
+    )
+
+    events = (
+        db_session.query(DocumentAccessAudit)
+        .filter(
+            DocumentAccessAudit.document_id == roleless_document.id
+        )
+        .all()
+    )
+
+    assert len(events) == 2
+    assert {event.action for event in events} == {
+        "GRANT",
+        "REVOKE",
+    }

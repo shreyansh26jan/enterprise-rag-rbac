@@ -14,6 +14,7 @@ from app.models.rbac import (
     Document,
     DocumentChunk,
 )
+from app.models import audit
 
 config = context.config
 

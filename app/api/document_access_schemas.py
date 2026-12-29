@@ -1,6 +1,5 @@
-
 from pydantic import BaseModel, Field, field_validator
-
+from datetime import datetime
 
 class DocumentRoleAssignmentRequest(BaseModel):
     role_name: str = Field(..., min_length=1, max_length=100)
@@ -36,3 +35,19 @@ class DocumentInventoryItem(BaseModel):
 class DocumentInventoryResponse(BaseModel):
     total: int
     documents: list[DocumentInventoryItem]
+
+class DocumentAccessAuditItem(BaseModel):
+    id: int
+    action: str
+    actor_username: str
+    document_id: int
+    document_name: str
+    role_name: str
+    created_at: datetime
+
+
+class DocumentAccessAuditResponse(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    events: list[DocumentAccessAuditItem]

@@ -6,3 +6,4 @@ from app.models.rbac import (
     Role,
     User,
 )
+from app.models.audit import DocumentAccessAudit
