@@ -1,3 +1,4 @@
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -20,3 +21,18 @@ class DocumentRoleAssignmentResponse(BaseModel):
     document_name: str
     role_name: str
     assigned: bool
+
+
+class DocumentInventoryItem(BaseModel):
+    id: int
+    name: str
+    source: str
+    source_id: str | None = None
+    source_url: str | None = None
+    classification: str
+    roles: list[str]
+
+
+class DocumentInventoryResponse(BaseModel):
+    total: int
+    documents: list[DocumentInventoryItem]

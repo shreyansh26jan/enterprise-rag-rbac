@@ -370,3 +370,74 @@ def test_revoke_unassigned_role_is_idempotent(
         "role_name": "engineer",
         "assigned": False,
     }
+
+
+def test_admin_can_list_document_inventory(
+    db_session,
+    roleless_document,
+):
+    response = client.get(
+        "/api/v1/documents",
+        headers=auth_headers("admin"),
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total"] >= 1
+
+    document = next(
+        item
+        for item in data["documents"]
+        if item["id"] == roleless_document.id
+    )
+
+    assert document["name"] == "Document Access Test Policy"
+    assert document["source"] == "confluence"
+    assert document["source_id"] == "document-access-test-1101"
+    assert document["classification"] == "internal"
+    assert document["roles"] == []
+
+
+def test_document_inventory_includes_assigned_roles(
+    db_session,
+    roleless_document,
+):
+    assign_response = client.post(
+        f"/api/v1/documents/{roleless_document.id}/roles",
+        headers=auth_headers("admin"),
+        json={"role_name": "engineer"},
+    )
+
+    assert assign_response.status_code == 200
+
+    response = client.get(
+        "/api/v1/documents",
+        headers=auth_headers("admin"),
+    )
+
+    assert response.status_code == 200
+
+    document = next(
+        item
+        for item in response.json()["documents"]
+        if item["id"] == roleless_document.id
+    )
+
+    assert document["roles"] == ["engineer"]
+
+
+def test_non_admin_cannot_view_document_inventory():
+    response = client.get(
+        "/api/v1/documents",
+        headers=auth_headers("raj"),
+    )
+
+    assert response.status_code == 403
+
+
+def test_document_inventory_requires_authentication():
+    response = client.get("/api/v1/documents")
+
+    assert response.status_code == 401
