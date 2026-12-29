@@ -1030,7 +1030,7 @@ elif page == "Admin Login":
                 if "session expired" in str(exc).lower():
                     st.session_state.admin_access_token = None
                     st.rerun()
-                    
+
             st.caption(
                 "Changes are applied through the authenticated backend API. "
                 "Document access is enforced server-side."
@@ -1112,10 +1112,10 @@ elif page == "Admin Login":
                     except APIError as exc:
                         st.error(str(exc))
 
-                    except Exception:
+                    except Exception as exc:
                         st.error(
-                            "Unable to complete admin login. "
-                            "Check the backend configuration."
+                            f"Unexpected admin login error: "
+                            f"{type(exc).__name__}: {exc}"
                         )
 
 # --------------------------------------------------

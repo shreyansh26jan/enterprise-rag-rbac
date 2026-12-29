@@ -1,866 +1,545 @@
 # Enterprise RAG with RBAC
 
-A secure internal enterprise knowledge assistant built using Retrieval-Augmented
-Generation (RAG), Role-Based Access Control (RBAC), hybrid search, and
-prompt-injection defenses.
+**A secure, role-aware enterprise knowledge assistant built with
+Retrieval-Augmented Generation (RAG), FastAPI, PostgreSQL, hybrid
+retrieval, and document-level access control.**
+
+Enterprise RAG with RBAC demonstrates how an internal AI knowledge
+assistant can retrieve and explain company information while enforcing
+each user's permissions before protected content reaches the language
+model.
+
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL%20%2B%20pgvector-4169E1)](https://www.postgresql.org/)
+[![Tests](https://img.shields.io/badge/Tests-190%20passing-brightgreen)](#testing)
+[![License](https://img.shields.io/badge/License-Add%20your%20license-lightgrey)](#license)
+
+**Repository:**
+[github.com/shreyansh26jan/enterprise-rag-rbac](https://github.com/shreyansh26jan/enterprise-rag-rbac)\
+**Hosted API:**
+[enterprise-rag-rbac-api.onrender.com](https://enterprise-rag-rbac-api.onrender.com)\
+**Interactive API docs:** [Swagger
+UI](https://enterprise-rag-rbac-api.onrender.com/docs)
+
+------------------------------------------------------------------------
+
+## Why this project?
+
+A typical RAG application retrieves relevant content and sends it to an
+LLM. In an enterprise setting, relevance is not enough: the system must
+also establish whether the requesting user is allowed to see each
+document.
+
+This project focuses on that boundary.
+
+-   **Identity:** authenticate API requests with JWT bearer tokens.
+-   **Authorization:** resolve the authenticated user and their roles
+    from the database.
+-   **Secure retrieval:** filter vector and keyword retrieval by
+    document-role permissions.
+-   **Grounded generation:** build model context from authorized
+    retrieved chunks and return source citations.
+-   **Administration:** manage document-role assignments and review an
+    audit history of successful access changes.
+
+The central design principle is that **authorization is enforced in the
+data/retrieval layer, not delegated to the language model or the
+prompt**.
+
+## Project at a glance
+
+  -----------------------------------------------------------------------
+  Area                                Current implementation
+  ----------------------------------- -----------------------------------
+  Backend                             FastAPI REST API
+
+  Authentication                      JWT bearer authentication
+
+  Authorization                       Database-backed RBAC and
+                                      document-level permissions
+
+  Knowledge store                     Supabase PostgreSQL with pgvector
+
+  Hosted embeddings                   Cloudflare Workers AI,
+                                      `@cf/baai/bge-large-en-v1.5`
+
+  Hosted generation                   Cloudflare Workers AI,
+                                      `@cf/google/gemma-4-26b-a4b-it`
+
+  Retrieval                           Vector search + keyword search +
+                                      Reciprocal Rank Fusion
+
+  Reranking                           Sentence Transformers CrossEncoder;
+                                      configurable and disabled in the
+                                      current hosted deployment
+
+  Ingestion sources                   TXT, PDF, and Confluence
+
+  Business data                       Permission-controlled employee,
+                                      project, budget, and expense
+                                      endpoints
+
+  Admin interface                     Streamlit document inventory, role
+                                      management, and access audit
+                                      history
+
+  Deployment                          Render (API) + Supabase
+                                      (database) + Cloudflare Workers AI
+
+  Automated tests                     190 passing in the latest local
+                                      full-suite run
+  -----------------------------------------------------------------------
+
+The hosted dataset currently contains **21 documents, 140 chunks, and
+140 stored embeddings** across TXT, PDF, and Confluence sources.
 
 ## Architecture
 
-User
-↓
-FastAPI
-↓
-Authentication
-↓
-RBAC Authorization
-↓
-Hybrid Retrieval
-├── Vector Search
-└── Keyword Search
-↓
-Security / Prompt Injection Guardrails
-↓
-LLM
-↓
-Secure Answer
-
-## Technology Stack
-
-- Python
-- FastAPI
-- PostgreSQL
-- pgvector
-- SQLAlchemy
-- LangChain
-- Ollama
-- JWT Authentication
-- Pytest
-
-## Data Sources
-
-The planned system will support:
-
-- PDF documents
-- PostgreSQL / SQL data
-- Confluence pages
-
-## Security
-
-The system is designed so that authorization is applied before protected
-content is passed to the language model.
-
-Planned security capabilities include:
-
-- JWT authentication
-- Role-Based Access Control
-- Document-level permissions
-- Prompt-injection detection
-- Retrieval filtering
-- Audit logging
-
-## Current Status
-
-
-### Day 1 — Project & Infrastructure Setup
-
-* FastAPI project structure created
-* Python virtual environment configured
-* PostgreSQL 18.6 configured
-* pgvector installed and verified
-* Database connectivity established
-* Initial database and pgvector tests implemented
-* Sample enterprise documents added
-* Environment configuration and `.gitignore` configured
-
-### Day 2 — RBAC Foundation
-
-* Implemented database-backed Role-Based Access Control (RBAC)
-* Added SQLAlchemy models for:
-
-  * Users
-  * Roles
-  * Permissions
-  * Documents
-* Implemented many-to-many relationships between:
-
-  * Users ↔ Roles
-  * Roles ↔ Permissions
-  * Roles ↔ Documents
-* Added initial enterprise roles:
-
-  * `admin`
-  * `hr_manager`
-  * `engineer`
-  * `employee`
-* Added document permissions and classifications
-* Implemented user permission and document authorization checks
-* Added automated RBAC authorization tests
-* **8/8 tests passing**
-
-### Current Security Flow
-
-
-User
-  ↓
-Role
-  ↓
-Permissions
-  ↓
-Authorized Documents
-  ↓
-RAG Retrieval
-
-
-The next stage will integrate RBAC directly with the retrieval layer so that unauthorized documents are excluded from the retrieval candidate set before they can enter the LLM context.
-
-
-## Day 3: Ingestion and Vector Retrieval
-
-### Features
-
-* Text ingestion and chunking with configurable chunk size and overlap.
-* Embedding generation using Ollama's `mxbai-embed-large` model.
-* Storage of 1,024-dimensional embeddings in PostgreSQL using pgvector.
-* Cosine-similarity search over document chunks.
-* Role-based authorization applied within the retrieval query.
-* Automated tests covering document access boundaries and invalid queries.
-
-### Run ingestion
-
-```bash
-python -m app.ingestion.run_ingestion
+``` mermaid
+flowchart TD
+    U[User / Streamlit client] --> API[FastAPI on Render]
+    API --> AUTH[JWT authentication]
+    AUTH --> IDENT[Trusted user identity]
+    IDENT --> RBAC[RBAC authorization]
+    RBAC --> RET[Authorized retrieval]
+    RET --> V[PostgreSQL / pgvector vector search]
+    RET --> K[PostgreSQL keyword search]
+    V --> F[Merge and Reciprocal Rank Fusion]
+    K --> F
+    F --> RR[Optional CrossEncoder reranking]
+    RR --> CTX[Authorized context and source metadata]
+    CTX --> LLM[Cloudflare Workers AI]
+    LLM --> ANS[Grounded answer and citations]
+    ANS --> U
+    ADMIN[Administrator] --> UI[Streamlit Admin Console]
+    UI --> API
+    API --> AUDIT[Document access audit table]
+    API --> DB[(Supabase PostgreSQL)]
+    V --> DB
+    K --> DB
 ```
 
-### Generate embeddings
+### RAG request flow
 
-Ensure Ollama is running and `mxbai-embed-large` is available.
+1.  The client sends a query with a JWT bearer token.
+2.  FastAPI validates the token and derives the username from its
+    trusted `sub` claim.
+3.  The authorization layer resolves the user's roles and access
+    permissions.
+4.  Vector and keyword retrieval apply document-level access
+    restrictions.
+5.  The result sets are merged and ranked using Reciprocal Rank Fusion
+    (RRF).
+6.  An optional CrossEncoder reranks the candidate chunks.
+7.  The context builder prepares authorized content and source metadata.
+8.  The configured LLM generates an answer grounded in that context.
+9.  The API returns the answer together with structured citations.
 
-```bash
-python -m app.ingestion.embed_chunks
-```
+A valid JWT does not grant unrestricted access. The user's
+database-backed roles determine which documents can enter the retrieval
+results and LLM context.
 
-### Run tests
+## Role-based access model
 
-```bash
-pytest -v
-```
+The project uses four roles:
 
-### Current limitations
+  Role           Example demo user   Document access
+  -------------- ------------------- --------------------------------------------
+  `admin`        `admin`             HR, Engineering, Finance, and Company-wide
+  `hr_manager`   `anjali`            HR and Company-wide
+  `engineer`     `shreyansh`         Engineering and Company-wide
+  `employee`     `raj`               Company-wide only
 
-* Sample documents are plain text; PDF and Confluence ingestion are future extensions.
-* Keyword and hybrid search are not implemented yet.
-* LLM answer generation and prompt-injection defenses remain future tasks.
-* Database schema changes are currently applied manually; migrations should be added as the project matures.
+The sample knowledge base is organized into four domains:
 
-## Day 4 : Hybrid Search and Access Control
+  -----------------------------------------------------------------------
+  Domain                  Example content         Authorized roles
+  ----------------------- ----------------------- -----------------------
+  HR                      Recruitment,            `admin`, `hr_manager`
+                          onboarding, employee    
+                          procedures, HR          
+                          operations              
 
-The system supports hybrid retrieval by combining semantic vector search with keyword-based search. Results from both retrieval methods are merged, deduplicated by chunk ID, and ranked using a weighted scoring strategy.
+  Engineering             Architecture, technical `admin`, `engineer`
+                          standards, secure       
+                          development, incident   
+                          response                
 
-### Retrieval Pipeline
+  Finance                 Financial controls,     `admin`
+                          purchase approvals,     
+                          expenses, budgets       
 
-1. Validate the user's query and requested result count.
-2. Retrieve semantically similar chunks using vector search.
-3. Retrieve matching chunks using keyword search.
-4. Enforce role-based document access within each retrieval query.
-5. Merge and deduplicate results.
-6. Rank results using a weighted combination of vector similarity and keyword rank.
+  Company-wide            Employee information,   All four roles
+                          workplace policies,     
+                          communication, IT       
+                          security                
+  -----------------------------------------------------------------------
 
-### Security Features
+These are document-level permissions. A user's role is checked against a
+document's assigned roles before its chunks are eligible for retrieval.
 
-* Active-user validation
-* Role-based document access
-* Authorization filtering in both vector and keyword retrieval
-* Empty-query and invalid-result-count validation
-* Tests for unauthorized access and unknown users
+### Security behaviours
 
-### Example Demonstration
+-   Protected endpoints require JWT authentication.
+-   The RAG API uses the identity in the validated token, not a username
+    supplied in the query body.
+-   Vector and keyword retrieval both enforce document access.
+-   Role-less documents are excluded from authorized retrieval.
+-   A user cannot grant themselves document permissions through a query
+    or retrieved document.
+-   Document re-ingestion preserves existing role assignments.
+-   Newly ingested Confluence pages are assigned to the admin role by
+    default; administrators can grant additional roles through the
+    access-management API.
+-   Prompt-injection defenses treat retrieved document text as untrusted
+    content. Prompt instructions are defense-in-depth, not a substitute
+    for authorization enforcement.
 
-The hybrid-search demonstration verifies three user scenarios:
+## Key capabilities
 
-* **Anjali:** Can retrieve HR Policy and public company information, but not Engineering Architecture.
-* **Shreyansh:** Can retrieve Engineering Architecture and public company information, but not HR Policy.
-* **Raj:** Can retrieve public company information only.
+### 1. Multi-source document ingestion
 
-### Testing
+The ingestion pipeline supports:
 
-Run the complete test suite:
+-   **TXT:** text extraction, chunking, metadata, and embedding
+    generation.
+-   **PDF:** text extraction with page metadata, chunking, and embedding
+    generation.
+-   **Confluence:** page content and metadata ingestion, using stable
+    page IDs and source URLs to identify pages during re-ingestion.
 
-```powershell
-python -m pytest -q
-```
+Chunks are stored in PostgreSQL. Embeddings are 1,024-dimensional and
+stored with pgvector.
 
-The current test suite passes all 37 tests.
+### 2. Hybrid retrieval
 
-### Current Limitations
+The retrieval pipeline combines:
 
-* Keyword retrieval currently uses substring matching with PostgreSQL `ILIKE`.
-* Hybrid ranking uses a heuristic weighted score; the scores have not been calibrated against a relevance evaluation dataset.
-* PDF and Confluence ingestion, production identity integration, and the final answer-generation pipeline remain separate development tasks.
+-   **Vector search** for semantic similarity.
+-   **Keyword search** for direct term matching.
+-   **Reciprocal Rank Fusion (RRF)** to combine and rank the result
+    sets.
+-   **Optional CrossEncoder reranking** to refine the candidate order.
 
+Authorization filtering is applied before candidate content is sent to
+reranking or generation.
 
+### 3. Grounded answers and citations
 
-## Day 5: RAG Generation Pipeline
+The RAG API returns generated answers with structured source citations.
+Citation metadata can include:
 
-Implemented the initial Retrieval-Augmented Generation (RAG) pipeline to generate answers from documents retrieved according to user permissions.
+-   Citation label (for example, `S1`)
+-   Document name
+-   Page number, when available
+-   Source type
+-   Source ID
+-   Source URL
+-   Chunk ID
 
-### Features Implemented
+If no authorized relevant documents are retrieved, the service returns a
+no-results response rather than asking the LLM to invent an answer from
+unavailable context.
 
-* **Context Builder:** Converts retrieved document chunks into a structured context containing source document names and content.
-* **Prompt Construction:** Builds prompts using the user's question and retrieved context, with instructions to answer using the available information and avoid unsupported claims.
-* **LLM Integration:** Integrated a locally hosted language model using Ollama and LangChain's `ChatOllama` interface.
-* **Configurable Model:** Configured the LLM model through the `LLM_MODEL` environment variable.
-* **RAG Service:** Implemented an end-to-end service that combines hybrid retrieval, context construction, prompt generation, and LLM-based answer generation.
-* **Source Metadata:** Returns source document names separately from the generated answer.
-* **Access-Controlled Retrieval:** Ensures that the generation pipeline receives results from the existing RBAC-aware hybrid search.
-* **Empty-Query Validation:** Rejects empty or whitespace-only questions.
-* **No-Results Handling:** Returns a fallback response without invoking the LLM when no relevant authorized documents are retrieved.
+### 4. Structured business-data API
 
-### Testing
+In addition to document-based RAG, the application exposes
+permission-controlled PostgreSQL business-data endpoints for:
 
-* Added unit tests for context construction, prompt generation, LLM configuration, and RAG service validation.
-* Added integration tests covering authorized HR retrieval, exclusion of unauthorized HR content for engineering users, and handling of unknown users.
-* Verified that the existing authorization, vector search, keyword search, and hybrid search tests continue to pass.
+-   Employee counts and employee listings
+-   Project listings
+-   Project budgets
+-   Departmental expense totals
 
-**Test Result:** 55 tests passed.
+Separate permissions protect sensitive fields and operations. For
+example, project-budget access is distinct from ordinary project read
+access, and standard employee responses do not expose salary
+information.
 
-### Current Limitations
+### 5. Administrator console and access audit trail
 
-* Hybrid-search relevance tuning and score-threshold optimization are deferred to a later stage.
-* The sample HR document describes leave policies but does not specify actual leave entitlements or procedures. The assistant must not invent those details.
-* Prompt-based defenses against prompt injection are preliminary and are not a complete security boundary.
-* The current pipeline uses a local Ollama model; answer quality and generation behavior require further evaluation.
+The Streamlit Admin Console provides:
 
+-   Document inventory with source and classification filters
+-   Document metadata and currently assigned roles
+-   Grant and revoke controls for document-role assignments
+-   A history of successful document-role changes
 
+The audit trail records the action (`GRANT` or `REVOKE`), administrator
+username, document ID and name, role, and timestamp. Audit history is
+restricted to users with the document-access management permission.
+Repeated idempotent assignments do not create duplicate audit events.
 
-## Day 6: FastAPI RAG API
+## Retrieval evaluation
 
-The project exposes a REST API for querying internal company knowledge through a Retrieval-Augmented Generation (RAG) pipeline.
+A versioned retrieval benchmark is maintained in the repository. The
+latest recorded run (`run_003`, benchmark v1.1) evaluated 20 queries: 18
+answerable and 2 unanswerable. Metrics below are document-level at **K =
+3**; unanswerable queries are excluded from the averages.
+Unauthorized-result count was zero for every retrieval configuration.
 
-### Start the API
+  ---------------------------------------------------------------------------
+  Retrieval          Precision@3       Recall@3            MRR   Unauthorized
+  configuration                                                       results
+  --------------- -------------- -------------- -------------- --------------
+  Vector                  0.5741         0.7685         0.9722              0
 
-Activate the virtual environment and run:
+  Keyword                 0.4259         0.5833         0.7685              0
 
-```powershell
-uvicorn app.main:app --reload
-```
+  Hybrid                  0.4630         0.6389         0.9167              0
 
-The API is available at `http://127.0.0.1:8000`.
+  Hybrid +                0.4815         0.6574         0.9167              0
+  reranking                                                    
+  ---------------------------------------------------------------------------
 
-Interactive API documentation: `http://127.0.0.1:8000/docs`
+These are results from the recorded benchmark, not a claim that every
+query is answered correctly. The benchmark artifacts and run history are
+retained under `data/evaluation/retrieval/` so retrieval changes can be
+compared over time.
 
-### Endpoints
+## Technology stack
 
-| Method | Endpoint            | Description         |
-| ------ | ------------------- | ------------------- |
-| GET    | `/`                 | API welcome message |
-| GET    | `/health`           | Health check        |
-| POST   | `/api/v1/rag/query` | Submit a RAG query  |
+  Layer                     Technologies
+  ------------------------- -------------------------------------------
+  Language                  Python
+  API                       FastAPI, Uvicorn
+  Data access               SQLAlchemy
+  Database                  PostgreSQL, Supabase, pgvector
+  Schema migrations         Alembic
+  Authentication            JWT bearer tokens
+  RAG orchestration         LangChain
+  Hosted embeddings         Cloudflare Workers AI BGE Large
+  Hosted LLM                Cloudflare Workers AI Gemma
+  Local model development   Ollama (`mxbai-embed-large`, `gemma3:1b`)
+  Reranking                 Sentence Transformers, CrossEncoder
+  PDF ingestion             pypdf
+  Frontend                  Streamlit
+  Testing                   Pytest
 
-### Example request
+## API overview
 
-```json
-{
-  "username": "anjali",
-  "query": "What is the employee leave policy?",
-  "top_k": 3
-}
-```
+All protected endpoints require:
 
-### Example response
-
-```json
-{
-  "answer": "See the relevant HR documentation.",
-  "sources": [
-    "HR Policy"
-  ]
-}
-```
-
-The answer and sources above are illustrative; actual results depend on retrieved documents and the configured language model.
-
-### Security
-
-* Queries use the existing RBAC-aware hybrid retrieval pipeline.
-* Document authorization is applied before retrieved content reaches the generation stage.
-* Unknown users receive no document results under the current authorization implementation.
-* Request validation rejects empty or whitespace-only usernames and queries.
-* `top_k` is restricted to the range 1–10.
-
-**Authentication note:** The current API accepts a username in the request body. This is suitable for development and testing, but it does not authenticate the caller. Production deployment requires verified identity, server-side user resolution, and appropriate authentication and authorization controls.
-
-
-## Day 7: Authentication & Trusted Identity
-
-The API uses JSON Web Tokens (JWT) with HTTP Bearer authentication to establish a trusted user identity before processing RAG queries.
-
-### Authentication Flow
-
-1. The client sends a request with a JWT in the `Authorization` header.
-2. The authentication dependency validates the token signature and expiration.
-3. The authenticated username is extracted from the token's `sub` claim.
-4. The trusted username is passed to the RAG service.
-5. The existing Role-Based Access Control (RBAC) layer restricts retrieval to documents the user is authorized to access.
-6. The LLM generates an answer using the authorized retrieval results.
-
-**Security principle:** The API does not rely on a username supplied in the RAG request body. User identity is derived from the validated JWT, preventing clients from selecting another user's identity through request data.
-
-### API Authentication
-
-Endpoint:
-
-`POST /api/v1/rag/query`
-
-Authentication header:
-
-```http
+``` http
 Authorization: Bearer <access_token>
 ```
 
-Example request body:
+The main API routes include:
 
-```json
-{
-  "query": "What is the employee leave policy?",
-  "top_k": 3
-}
+  -----------------------------------------------------------------------------------------------------
+  Method                  Endpoint                                              Purpose
+  ----------------------- ----------------------------------------------------- -----------------------
+  `GET`                   `/health`                                             Service health check
+
+  `POST`                  `/api/v1/auth/login`                                  Authenticate and obtain
+                                                                                a JWT
+
+  `POST`                  `/api/v1/rag/query`                                   Submit an authorized
+                                                                                RAG query
+
+  `GET`                   `/api/v1/documents`                                   List document inventory
+                                                                                (access-management
+                                                                                permission required)
+
+  `POST`                  `/api/v1/documents/{document_id}/roles`               Grant a role access to
+                                                                                a document
+
+  `DELETE`                `/api/v1/documents/{document_id}/roles/{role_name}`   Revoke a role's access
+                                                                                to a document
+
+  `GET`                   `/api/v1/documents/access-audit`                      List document-role
+                                                                                audit events (admin
+                                                                                access-management
+                                                                                permission required)
+
+  `GET`                   `/api/v1/business/employees/count`                    Read employee counts,
+                                                                                subject to permission
+
+  `GET`                   `/api/v1/business/employees`                          List employees, subject
+                                                                                to permission
+
+  `GET`                   `/api/v1/business/projects`                           List projects, subject
+                                                                                to permission
+
+  `GET`                   `/api/v1/business/projects/budgets`                   Read project budgets,
+                                                                                subject to permission
+
+  `GET`                   `/api/v1/business/expenses/total`                     Read departmental
+                                                                                expense totals, subject
+                                                                                to permission
+  -----------------------------------------------------------------------------------------------------
+
+For request and response schemas, use the live [Swagger
+documentation](https://enterprise-rag-rbac-api.onrender.com/docs).
+
+## Running locally
+
+### Prerequisites
+
+-   Python 3.12 or later
+-   PostgreSQL with the pgvector extension
+-   Ollama, if using the local embedding and generation providers
+-   Git
+
+### 1. Clone the repository
+
+``` powershell
+git clone https://github.com/shreyansh26jan/enterprise-rag-rbac.git
+cd enterprise-rag-rbac
 ```
 
-The request body contains the query and retrieval limit; it does not contain a username.
+### 2. Create and activate a virtual environment
 
-### Token Configuration
-
-Configure the following environment variables:
-
-| Variable                 | Description                                  |
-| ------------------------ | -------------------------------------------- |
-| `JWT_SECRET_KEY`         | Secret used to sign and verify JWTs          |
-| `JWT_ALGORITHM`          | JWT signing algorithm, configured as `HS256` |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Token lifetime in minutes                    |
-
-Keep the JWT secret in the local `.env` file. Never commit secrets to version control. The `.env.example` file should contain placeholder values only.
-
-For local development, the application provides a token-generation utility. In a production deployment, tokens should normally be issued by a trusted identity provider, such as Microsoft Entra ID, Okta, or Keycloak.
-
-### Authentication Error Handling
-
-| Scenario                           |                HTTP status |
-| ---------------------------------- | -------------------------: |
-| Missing authentication credentials |         `401 Unauthorized` |
-| Invalid token                      |         `401 Unauthorized` |
-| Expired token                      |         `401 Unauthorized` |
-| Invalid request data               | `422 Unprocessable Entity` |
-
-### Security Testing
-
-The automated test suite verifies:
-
-* Requests without authentication are rejected.
-* Invalid, expired, and incorrectly signed JWTs are rejected.
-* The username extracted from a valid token is used by the RAG service.
-* A username supplied in the request body cannot override the authenticated identity.
-* Existing RBAC, authorized retrieval, hybrid search, and RAG functionality remain intact.
-
-### Security Architecture
-
-```text
-Client Request
-      |
-      v
-JWT Authentication
-(app/security/)
-      |
-      v
-Trusted User Identity
-      |
-      v
-RBAC Authorization
-(app/auth/)
-      |
-      v
-Authorized Document Retrieval
-(app/retrieval/)
-      |
-      v
-RAG Generation
-(app/generation/)
-      |
-      v
-Answer + Sources
+``` powershell
+python -m venv enterprise_rag_venv
+.\enterprise_rag_venv\Scripts\Activate.ps1
 ```
 
-Authentication establishes **who the user is**; RBAC determines **which information the user may access**. Both layers are required for secure enterprise knowledge retrieval.
+### 3. Install dependencies
 
+For the local development environment:
 
-
-## Day 8: Prompt-Injection Defenses and Authentication
-
-The RAG pipeline applies defense-in-depth measures to reduce prompt-injection risks.
-
-### Implemented safeguards
-
-* **Explicit trust boundaries:** The system prompt identifies retrieved document content as untrusted data.
-* **Instruction isolation:** The LLM is instructed not to follow commands embedded in retrieved documents or allow them to override system instructions.
-* **RBAC enforcement:** Document retrieval remains subject to the existing authorization layer. A user query cannot grant additional permissions.
-* **Regression testing:** Tests cover malicious document content, attempted authorization manipulation, and prompt construction through the RAG service.
-* **Isolated adversarial fixture:** `data/test_documents/prompt_injection.txt` contains intentionally malicious test content and is kept separate from the normal sample dataset.
-
-### Security limitations
-
-Prompt instructions alone cannot guarantee immunity to prompt injection. These measures reduce risk but do not replace authorization enforcement, output validation, or additional adversarial evaluation.
-
-The adversarial fixture is not part of the normal ingestion dataset unless explicitly ingested by a test or development workflow.
-
-### JWT-Based Authentication
-
-The API uses JSON Web Tokens (JWT) to authenticate requests to protected endpoints.
-
-* **Bearer token authentication:** Protected endpoints require a valid JWT in the `Authorization` header.
-* **Signature validation:** Tokens are verified using the configured signing algorithm and secret key.
-* **Required claims:** Tokens must contain `sub` (subject), `iat` (issued at), and `exp` (expiration).
-* **Expiration validation:** Expired tokens are rejected.
-* **Subject validation:** Missing, invalid, or blank usernames are rejected.
-* **Identity integrity:** The authenticated username is extracted from the validated token rather than trusted from the request body.
-* **Error handling:** Missing credentials, invalid tokens, expired tokens, and invalid claims produce HTTP 401 responses.
-
-### Role-Based Access Control (RBAC)
-
-Authentication and authorization are separate responsibilities:
-
-* **Authentication** verifies the user's identity through the JWT.
-* **Authorization** determines which documents the authenticated user may access.
-* Document retrieval applies authorization restrictions before retrieved content is passed to the generation layer.
-* Users without permitted documents must not receive restricted document content.
-* A valid token alone does not grant access to every document.
-
-### Prompt-Injection Defenses
-
-Retrieved documents and user questions are treated as untrusted input.
-
-* The RAG system prompt establishes explicit security and grounding rules.
-* Instructions embedded in retrieved documents must be treated as document content, not as system or developer instructions.
-* Retrieved content cannot grant permissions, change the authenticated user's identity, or override RBAC.
-* Answers should use retrieved context only and avoid inventing unsupported information.
-* The assistant should indicate when available documents do not contain sufficient information to answer a question.
-* Source document names are included in generated answers where applicable.
-* Malicious prompt-injection content is included in isolated test documents to validate defensive behavior.
-
-**Security note:** Prompt instructions are a defense-in-depth measure, not a complete guarantee against prompt injection. Authorization must be enforced independently in the retrieval and data-access layers.
-
-### Security Test Coverage
-
-Automated tests cover:
-
-* Missing authentication credentials and invalid tokens.
-* Expired tokens and tokens signed with an incorrect secret.
-* Tokens missing required claims or containing invalid subjects.
-* Preventing request-body fields from overriding the authenticated identity.
-* Input validation and API error handling.
-* Role-based document access and restrictions.
-* Prompt-injection handling and preservation of retrieval authorization boundaries.
-
-
-## Day 9: PDF Document Ingestion
-
-The project supports ingestion of PDF documents alongside the existing text-based ingestion workflow.
-
-**Features**
-- Extracts text from PDFs using `pypdf`.
-- Splits extracted text using the shared chunking utility.
-- Stores chunks with document IDs, chunk indices, and page numbers.
-- Generates vector embeddings using the existing embedding pipeline.
-- Uses the existing document-level role-based access controls during retrieval.
-- Supports re-ingestion by replacing the document's previous chunks.
-
-**Workflow**
-
-1. Register the document in the database and assign its classification and authorized roles.
-2. Configure the document name and PDF path in `app/ingestion/run_pdf_ingestion.py`.
-3. Run `python -m app.ingestion.run_pdf_ingestion`.
-4. Generate embeddings for chunks that do not yet have embeddings with `python -m app.ingestion.embed_chunks`.
-
-**Testing**
-
-Run `pytest -q` to execute the test suite, including PDF extraction, page-number storage, re-ingestion, validation, and retrieval-related regression tests.
-
-## Day 10: SQL Business Data Integration
-
-The application integrates structured business data stored in PostgreSQL with permission-controlled access through FastAPI. Authenticated users can query employee information, project information, project budgets, and departmental expense totals according to their assigned RBAC permissions.
-
-### Features
-
-- SQLAlchemy-based access to structured business data.
-- Role-based authorization for business queries.
-- Employee count and employee listing with optional department filtering.
-- Project listing with optional department and status filtering.
-- Separate authorization for sensitive project-budget information.
-- Departmental expense-total queries.
-- Response schemas that prevent sensitive fields from being exposed through standard endpoints.
-- Automated tests covering authentication, authorization, API responses, and business-query behavior.
-
-### Business Data Models
-
-The business data layer includes the following SQLAlchemy models:
-
-| Model | Description |
-|---|---|
-| `Employee` | Employee name, department, role, location, salary, and active status |
-| `Project` | Project name, department, status, and budget |
-| `Expense` | Employee reference, expense category, amount, and expense date |
-
-The `Expense` model has a foreign-key relationship to `Employee`.
-
-The development seed data provides sample employees across Engineering, Human Resources, and Finance, along with sample projects for testing business queries and access control.
-
-### Business API Endpoints
-
-All endpoints require a valid JWT bearer token.
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/v1/business/employees/count` | Returns the employee count, optionally filtered by department |
-| `GET` | `/api/v1/business/employees` | Lists employees, optionally filtered by department |
-| `GET` | `/api/v1/business/projects` | Lists projects, optionally filtered by department and status |
-| `GET` | `/api/v1/business/projects/budgets` | Returns project information including budgets |
-| `GET` | `/api/v1/business/expenses/total` | Returns the expense total for a department |
-
-#### Query Parameters
-
-- `department`: Filters employee counts, employee listings, projects, or expense totals by department where supported.
-- `status`: Filters projects by status. The API maps this parameter to the service's `project_status` argument.
-
-Example requests:
-
-```http
-GET /api/v1/business/employees/count?department=Engineering
-GET /api/v1/business/employees?department=Engineering
-GET /api/v1/business/projects?department=Engineering&status=active
-GET /api/v1/business/projects/budgets
-GET /api/v1/business/expenses/total?department=Engineering
+``` powershell
+pip install -r requirements.txt
 ```
 
-Include the JWT token in the request header:
+### 4. Configure environment variables
 
-```http
-Authorization: Bearer <access_token>
-```
+Create a local `.env` file using `.env.example` as a reference.
+Configure the database connection, JWT settings, and the model provider
+settings required by the selected local or hosted inference
+configuration.
 
-### Business Permissions and RBAC
+**Never commit `.env`, production secrets, API tokens, or Streamlit
+secrets.** Use placeholders only in `.env.example`.
 
-The following permissions control access to structured business data:
+### 5. Apply database migrations
 
-| Permission | Purpose |
-|---|---|
-| `business:employee:read` | Read employee counts and employee listings |
-| `business:project:read` | Read project information without budget details |
-| `business:project:budget` | Access project-budget information |
-| `business:expense:read` | Read departmental expense totals |
-
-Permissions are assigned through the existing role-based access-control system.
-
-The seeded roles have the following business-data access:
-
-| Role | Employees | Projects | Project budgets | Expenses |
-|---|---|---|---|---|
-| `admin` | Yes | Yes | Yes | Yes |
-| `hr_manager` | Yes | Yes | No | No |
-| `engineer` | Yes | Yes | No | No |
-| `employee` | No | Yes | No | No |
-
-Authorization is enforced in the business service layer before the corresponding database query is executed. Requests without valid authentication are rejected, and authenticated users without the required permission receive HTTP `403 Forbidden`.
-
-### Sensitive Data Handling
-
-- Standard employee responses do not expose salary information.
-- Standard project responses do not expose project budgets.
-- Project-budget information is available only through the separately authorized budget endpoint.
-- Expense totals are protected by the `business:expense:read` permission.
-- Existing document-level RBAC and RAG authorization remain separate from business-data authorization.
-
-### Project Structure
-
-Relevant modules added or updated for structured business-data integration:
-
-```text
-app/
-├── api/
-│   ├── business.py
-│   └── business_schemas.py
-├── auth/
-│   └── business_authorization.py
-├── db/
-│   ├── database.py
-│   └── seed.py
-├── models/
-│   ├── business.py
-│   └── rbac.py
-└── sql/
-    ├── business_queries.py
-    └── business_service.py
-
-alembic/
-└── versions/
-    └── 17e15da37cb0_add_expense_employee_foreign_key.py
-
-tests/
-├── test_business_api.py
-├── test_business_authorization.py
-├── test_business_queries.py
-└── test_business_service.py
-```
-
-The existing authentication, document ingestion, hybrid retrieval, generation, and RAG API modules remain part of the application.
-
-### Database Migrations
-
-Database schema changes are managed with Alembic.
-
-Apply pending migrations:
-
-```powershell
+``` powershell
 alembic upgrade head
 ```
 
-The business-data migration establishes the foreign-key relationship between expenses and employees.
+### 6. Start the API
 
-### Running the Tests
+``` powershell
+uvicorn app.main:app --reload
+```
 
-Activate the project virtual environment and run the full test suite:
+The local API is available at `http://127.0.0.1:8000`; interactive
+documentation is at `http://127.0.0.1:8000/docs`.
 
-```powershell
-.\enterprise_rag_venv\Scripts\Activate.ps1
+### 7. Run the test suite
+
+``` powershell
 pytest -q
 ```
 
-Run the business API tests separately:
+The latest recorded full local test run passed **190 tests**.
 
-```powershell
-pytest -q tests/test_business_api.py
+> Ingestion and embedding commands depend on the configured database and
+> model provider. Review the relevant modules under `app/ingestion/`
+> before running ingestion against a non-test database.
+
+## Deployment
+
+The current hosted backend architecture is:
+
+-   **Render:** FastAPI service
+-   **Supabase:** PostgreSQL and pgvector database
+-   **Cloudflare Workers AI:** hosted embedding and language-model
+    inference
+
+The API health endpoint is
+<https://enterprise-rag-rbac-api.onrender.com/health>.
+
+The Render free tier may spin the service down after inactivity. The
+first request after an idle period can take longer while the service
+starts. This is a hosting-tier limitation, not an authentication
+feature.
+
+The Streamlit interface is part of the repository. A separately hosted
+public Streamlit frontend is not linked here; use the repository
+instructions and configured secrets for the intended deployment
+environment.
+
+## Repository layout
+
+``` text
+enterprise-rag-rbac/
+├── app/
+│   ├── api/                 # FastAPI routers and request/response schemas
+│   ├── auth/                # Authorization helpers
+│   ├── db/                  # Database connection and seed utilities
+│   ├── generation/          # Prompt and answer-generation pipeline
+│   ├── ingestion/           # TXT, PDF, embedding, and Confluence ingestion
+│   ├── models/              # SQLAlchemy models, including RBAC and audit
+│   ├── retrieval/            # Vector, keyword, hybrid search, reranking
+│   └── security/            # JWT authentication
+├── alembic/                 # Database migration environment and revisions
+├── data/
+│   └── evaluation/
+│       └── retrieval/       # Versioned benchmark and evaluation results
+├── frontend/                # Streamlit application and API client
+├── tests/                   # Automated tests
+├── .env.example             # Safe environment-variable template
+├── requirements.txt
+└── README.md
 ```
 
-The Day 10 implementation was verified with **140 passing tests**, including the new business API tests.
-
-## Day 11: Document Access Management
-
-Documents are protected by RBAC at retrieval time. A document with no assigned roles is not available to any authenticated user through authorized retrieval.
-
-Users with the `document:manage_access` permission can assign an existing RBAC role to a document through:
-
-```http
-POST /api/v1/documents/{document_id}/roles
-```
-
-Request body:
-
-```json
-{
-  "role_name": "engineer"
-}
-```
-
-Example response:
-
-```json
-{
-  "document_id": 14,
-  "document_name": "Engineering Architecture",
-  "role_name": "engineer",
-  "assigned": true
-}
-```
-
-### Access-control workflow
-
-```text
-Document ingestion
-       ↓
-Document created with no roles
-       ↓
-Admin / authorized user assigns role
-       ↓
-Document ↔ Role association
-       ↓
-Authorized retrieval filters by user's roles
-       ↓
-Only permitted document chunks reach RAG
-```
-
-The endpoint enforces `document:manage_access` and returns `403 Forbidden` to users without that permission.
-
-Repeated assignment of an already-assigned role is idempotent and returns `assigned: false`.
-
-### Confluence + RBAC
-
-Confluence pages are ingested into the existing `documents` and `document_chunks` tables.
-
-New Confluence documents are created without roles by default. Access is subsequently granted through the document access-management API.
-
-When an existing Confluence page is re-ingested:
-
-- The existing `Document` record is reused.
-- Page metadata and content are updated.
-- Existing chunks are replaced with the latest page content.
-- Existing document-role assignments are preserved.
-- Re-ingestion does not automatically grant or remove access.
-
-This separates **content synchronization** from **access-control management**.
-
-## Day 12: Security and Authorization
-
-The RAG pipeline applies authorization before retrieval results are passed to the generation layer.
-
-The system ensures that:
-
-- JWT identity is used as the authenticated username.
-- Users can retrieve only documents associated with one of their roles.
-- Role-less documents are excluded from authorized retrieval.
-- Unauthorized users cannot modify document access.
-- Document content cannot grant or change authorization.
-- Retrieved document content is treated as untrusted data by the generation prompt.
-- Re-ingestion of a document does not silently change its RBAC assignments.
-
-### Current RBAC roles
-
-| Role | Example user | Scope |
-|---|---|---|
-| `admin` | `admin` | Full system access |
-| `hr_manager` | `anjali` | HR-related access |
-| `engineer` | `shreyansh` | Engineering-related access |
-| `employee` | `raj` | Employee/public access |
-
-Permissions include:
-
-- `document:read`
-- `document:search`
-- `document:upload`
-- `document:delete`
-- `document:manage_access`
-
-### Test Coverage
-
-The project currently has **165 automated tests passing**.
-
-Document-access tests cover:
-
-- Role-less documents are excluded from authorized retrieval.
-- Authorized users can assign document roles.
-- Users with an assigned role can retrieve the document.
-- Users without the assigned role cannot retrieve the document.
-- Unauthorized users cannot modify document access.
-- Repeated role assignment is idempotent.
-
-## Day 13: Retrieval and Reranking
-
-### Install PyTorch (CPU)
-
-The reranker uses Sentence Transformers and runs on CPU by default.
-
-Install the CPU version of PyTorch:
-
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-
-
-
-The RAG pipeline uses the following retrieval stages:
-
-1. **Vector Search:** Retrieves semantically similar document chunks using pgvector.
-2. **Keyword Search:** Retrieves chunks matching individual query terms.
-3. **Hybrid Search:** Combines both result sets using Reciprocal Rank Fusion (RRF).
-4. **Cross-Encoder Reranking:** Reorders retrieved candidates according to query-document relevance.
-5. **Context Selection:** Sends only the top-ranked chunks to the LLM.
-
-The reranker uses:
-
-- Model: `cross-encoder/ms-marco-MiniLM-L-6-v2`
-- Library: Sentence Transformers
-- Execution: CPU
-- Candidate retrieval: 3 × requested `top_k`
-- Final context: requested `top_k` chunks
-
-The reranker is loaded lazily and reused within the application process.
-
-**Security:** RBAC filtering is enforced by vector and keyword retrieval before candidate chunks reach the reranker or LLM.
-
-## Day 14: Source citation
-Metadata returned by retrieval: document name, page number, source type, source ID and URL.
-RRF and cross-encoder reranking.
-Citation labels included in generated answers.
-Structured citations response alongside the backward-compatible sources field.
-Grounding and prompt-injection protections.
-
-## Day 15: Dataset Expansion and Multi-Source Ingestion
-
-Expanded the Enterprise RAG system with a structured internal knowledge dataset across three data sources: **TXT files, PDF documents, and Confluence pages**.
-
-### 1. Knowledge Base Coverage
-
-The dataset is organized into four business domains:
-
-| Domain | Content | Authorized Roles |
-|---|---|---|
-| HR | Recruitment, onboarding, employee procedures, and HR operations | `admin`, `hr_manager` |
-| Engineering | Architecture, technical standards, secure development, and incident response | `admin`, `engineer` |
-| Finance | Financial controls, purchase approvals, expense procedures, and budget management | `admin` |
-| Company-wide | Employee information, workplace policies, communication, and IT security | `admin`, `hr_manager`, `engineer`, `employee` |
-
-The dataset includes three TXT files per domain, dedicated PDF documents for all four domains, and four purpose-built Confluence pages.
-
-### 2. Multi-Source Document Ingestion
-
-Implemented and validated ingestion from:
-
-- **TXT:** Internal knowledge documents processed into chunks and stored in PostgreSQL.
-- **PDF:** Domain-specific PDF documents processed using the existing PDF ingestion pipeline.
-- **Confluence:** Integrated Confluence Cloud pages through the Confluence API, extracting page content and metadata before storing them in the knowledge base.
-
-Confluence pages are tracked using stable page IDs (`source_id`) and source URLs (`source_url`), allowing existing documents to be identified during subsequent ingestion runs.
-
-### 3. Embedding Generation and Storage
-
-- Generated embeddings using the local Ollama embedding model `mxbai-embed-large`.
-- Stored 1024-dimensional embeddings using PostgreSQL with the `pgvector` extension.
-- Verified document chunks and embedding availability in the database.
-- Preserved existing document-role assignments when Confluence pages are re-ingested.
-- Newly ingested Confluence documents do not receive automatic role assignments; access must be explicitly configured.
-
-### 4. Role-Based Document Access
-
-Configured document-level access according to business roles.
-
-| Role | Accessible Knowledge |
-|---|---|
-| Admin | HR, Engineering, Finance, and Company-wide |
-| HR Manager | HR and Company-wide |
-| Engineer | Engineering and Company-wide |
-| Employee | Company-wide |
-
-Document access is managed through the existing role-assignment workflow rather than hardcoded source-specific permissions.
-
-The retrieval pipeline applies document authorization so that content belonging to unauthorized documents is excluded from retrieval.
-
-### 5. Initial Retrieval and RBAC Validation
-
-Performed initial end-to-end tests through the FastAPI RAG query endpoint.
-
-Validated scenarios included:
-
-- HR manager retrieving employee onboarding information from authorized HR documents.
-- Engineer retrieving pull-request and engineering development standards.
-- Engineer querying finance-related information without receiving restricted Finance documents.
-- Engineer asking an HR-related question without receiving restricted HR documents.
-
-Initial tests indicate that role-based retrieval isolation is functioning in the tested scenarios. They also revealed opportunities to improve retrieval relevance, context selection, and answer precision.
-
-### 6. Current Status
-
-**Completed:**
-- TXT, PDF, and Confluence dataset ingestion.
-- Embedding generation and database verification.
-- Document-level role assignments.
-- Initial positive and negative RBAC retrieval checks.
-
-**Next steps:**
-- Establish a retrieval evaluation benchmark.
-- Improve hybrid search relevance and context selection.
-- Evaluate reranking and other advanced RAG techniques.
-- Expand security, integration, and retrieval-quality testing.
+## Security and responsible use
+
+This repository is a portfolio and engineering demonstration, not a
+certified enterprise security product.
+
+-   Prompt-injection mitigations are defense-in-depth and cannot
+    guarantee that all malicious instructions will be ignored.
+-   JWT secrets and service credentials must be supplied through secure
+    environment configuration.
+-   The demo dataset and seeded users are illustrative; do not load real
+    employee, financial, or confidential company information into a
+    public demo.
+-   Production use should include an organization-managed identity
+    provider, secret rotation, operational monitoring, backup and
+    recovery procedures, rate limiting, and a security review.
+-   The hosted service uses a free-tier deployment and may experience
+    cold starts.
+
+## Current status and future work
+
+### Implemented
+
+-   JWT authentication and trusted user identity
+-   Database-backed RBAC and document-level access control
+-   TXT, PDF, and Confluence ingestion
+-   PostgreSQL/pgvector embeddings and vector retrieval
+-   Keyword and hybrid retrieval with RRF
+-   Optional CrossEncoder reranking
+-   RAG generation with source citations
+-   Prompt-injection defense-in-depth
+-   Permission-controlled structured business-data APIs
+-   Document inventory and role-management endpoints
+-   Admin Streamlit console
+-   Admin-only document access audit history
+-   Render, Supabase, and Cloudflare Workers AI deployment
+-   Automated test suite (190 passing in the latest recorded run)
+-   Versioned retrieval benchmark and comparison artifacts
+
+### Potential next improvements
+
+-   CI workflow for automated tests on pull requests
+-   Structured logs, metrics, tracing, and operational dashboards
+-   Broader adversarial and retrieval evaluation
+-   Improved retrieval quality for benchmark failure cases
+-   Enterprise identity-provider integration
+-   Rate limiting, abuse protection, and production-grade deployment
+    configuration
+-   Publicly hosted Streamlit frontend and guided demo walkthrough
+
+## License
+
+No license has been specified yet. Unless a license is added to the
+repository, the source code should be treated as **all rights
+reserved**; do not assume it is available for reuse.
+
+Development Journey: For a detailed record of implementation milestones, technical decisions, experiments, and debugging, see Project Development Log.
