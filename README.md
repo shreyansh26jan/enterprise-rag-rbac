@@ -17,8 +17,10 @@ model.
 
 **Repository:**
 [github.com/shreyansh26jan/enterprise-rag-rbac](https://github.com/shreyansh26jan/enterprise-rag-rbac)\
+**Live application:**
+[enterprise-rag-rbac.streamlit.app](https://enterprise-rag-rbac.streamlit.app/)\\
 **Hosted API:**
-[enterprise-rag-rbac-api.onrender.com](https://enterprise-rag-rbac-api.onrender.com)\
+[enterprise-rag-rbac-api.onrender.com](https://enterprise-rag-rbac-api.onrender.com)\\
 **Interactive API docs:** [Swagger
 UI](https://enterprise-rag-rbac-api.onrender.com/docs)
 
@@ -49,56 +51,104 @@ prompt**.
 
 ## Project at a glance
 
-  -----------------------------------------------------------------------
-  Area                                Current implementation
-  ----------------------------------- -----------------------------------
-  Backend                             FastAPI REST API
+  ---------------------------------------------------------------------
+  Area                               Current implementation
+  ---------------------------------- ----------------------------------
+  Backend                            FastAPI REST API
 
-  Authentication                      JWT bearer authentication
+  Authentication                     JWT bearer authentication
 
-  Authorization                       Database-backed RBAC and
-                                      document-level permissions
+  Authorization                      Database-backed RBAC and
+                                     document-level permissions
 
-  Knowledge store                     Supabase PostgreSQL with pgvector
+  Knowledge store                    Supabase PostgreSQL with pgvector
 
-  Hosted embeddings                   Cloudflare Workers AI,
-                                      `@cf/baai/bge-large-en-v1.5`
+  Hosted embeddings                  Cloudflare Workers AI,
+                                     `@cf/baai/bge-large-en-v1.5`
 
-  Hosted generation                   Cloudflare Workers AI,
-                                      `@cf/google/gemma-4-26b-a4b-it`
+  Hosted generation                  Cloudflare Workers AI,
+                                     `@cf/google/gemma-4-26b-a4b-it`
 
-  Retrieval                           Vector search + keyword search +
-                                      Reciprocal Rank Fusion
+  Retrieval                          Vector search + keyword search +
+                                     Reciprocal Rank Fusion
 
-  Reranking                           Sentence Transformers CrossEncoder;
-                                      configurable and disabled in the
-                                      current hosted deployment
+  Reranking                          Sentence Transformers
+                                     CrossEncoder; configurable and
+                                     disabled in the current hosted
+                                     deployment
 
-  Ingestion sources                   TXT, PDF, and Confluence
+  Ingestion sources                  TXT, PDF, and Confluence
 
-  Business data                       Permission-controlled employee,
-                                      project, budget, and expense
-                                      endpoints
+  Business data                      Permission-controlled employee,
+                                     project, budget, and expense
+                                     endpoints
 
-  Admin interface                     Streamlit document inventory, role
-                                      management, and access audit
-                                      history
+  Admin interface                    Streamlit document inventory, role
+                                     management, and access audit
+                                     history
 
-  Deployment                          Render (API) + Supabase
-                                      (database) + Cloudflare Workers AI
+  Deployment                         Render (API) + Supabase
+                                     (database) + Cloudflare Workers AI
 
-  Automated tests                     190 passing in the latest local
-                                      full-suite run
-  -----------------------------------------------------------------------
+  Automated tests                    190 passing in the latest local
+                                     full-suite run
+  ---------------------------------------------------------------------
 
 The hosted dataset currently contains **21 documents, 140 chunks, and
 140 stored embeddings** across TXT, PDF, and Confluence sources.
+
+## Live demo and deployment verification
+
+The application is publicly accessible:
+
+-   **Streamlit application:**
+    <https://enterprise-rag-rbac.streamlit.app/>
+-   **FastAPI Swagger documentation:**
+    <https://enterprise-rag-rbac-api.onrender.com/docs>
+-   **API health endpoint:**
+    <https://enterprise-rag-rbac-api.onrender.com/health>
+
+The deployed application was manually verified through the public
+Streamlit URL on 29 December 2026. The checks covered successful
+incognito access, login, document retrieval, administrative access
+management, and persistence of audit events in the hosted Supabase
+database.
+
+  -----------------------------------------------------------------------
+  Public application check            Observed result
+  ----------------------------------- -----------------------------------
+  Application opens in an incognito   Passed
+  browser session                     
+
+  `anjali` (`hr_manager`) retrieves   Passed
+  HR documents from TXT, PDF, and     
+  Confluence sources                  
+
+  `shreyansh` (`engineer`) retrieves  Passed
+  Engineering documents               
+
+  `raj` (`employee`) retrieves        Passed
+  Company-wide documents              
+
+  Administrator grants and revokes    Passed
+  document-role access                
+
+  Grant/revoke actions appear in the  Passed
+  hosted audit view and Supabase      
+  table                               
+  -----------------------------------------------------------------------
+
+These are recorded manual deployment checks, separate from the automated
+backend test suite. They demonstrate the tested role-specific behaviour
+of the sample deployment; they are not a substitute for an independent
+security audit or a comprehensive penetration test.
 
 ## Architecture
 
 ``` mermaid
 flowchart TD
-    U[User / Streamlit client] --> API[FastAPI on Render]
+    U[User / Browser] --> UI[Streamlit on Community Cloud]
+    UI --> API[FastAPI on Render]
     API --> AUTH[JWT authentication]
     AUTH --> IDENT[Trusted user identity]
     IDENT --> RBAC[RBAC authorization]
@@ -111,9 +161,8 @@ flowchart TD
     RR --> CTX[Authorized context and source metadata]
     CTX --> LLM[Cloudflare Workers AI]
     LLM --> ANS[Grounded answer and citations]
-    ANS --> U
-    ADMIN[Administrator] --> UI[Streamlit Admin Console]
-    UI --> API
+    ANS --> UI
+    ADMIN[Administrator] --> UI
     API --> AUDIT[Document access audit table]
     API --> DB[(Supabase PostgreSQL)]
     V --> DB
@@ -279,19 +328,19 @@ answerable and 2 unanswerable. Metrics below are document-level at **K =
 3**; unanswerable queries are excluded from the averages.
 Unauthorized-result count was zero for every retrieval configuration.
 
-  ---------------------------------------------------------------------------
-  Retrieval          Precision@3       Recall@3            MRR   Unauthorized
-  configuration                                                       results
-  --------------- -------------- -------------- -------------- --------------
-  Vector                  0.5741         0.7685         0.9722              0
+  ------------------------------------------------------------------------
+  Retrieval         Precision@3      Recall@3           MRR   Unauthorized
+  configuration                                                    results
+  --------------- ------------- ------------- ------------- --------------
+  Vector                 0.5741        0.7685        0.9722              0
 
-  Keyword                 0.4259         0.5833         0.7685              0
+  Keyword                0.4259        0.5833        0.7685              0
 
-  Hybrid                  0.4630         0.6389         0.9167              0
+  Hybrid                 0.4630        0.6389        0.9167              0
 
-  Hybrid +                0.4815         0.6574         0.9167              0
-  reranking                                                    
-  ---------------------------------------------------------------------------
+  Hybrid +               0.4815        0.6574        0.9167              0
+  reranking                                                 
+  ------------------------------------------------------------------------
 
 These are results from the recorded benchmark, not a claim that every
 query is answered correctly. The benchmark artifacts and run history are
@@ -327,48 +376,54 @@ Authorization: Bearer <access_token>
 
 The main API routes include:
 
-  -----------------------------------------------------------------------------------------------------
-  Method                  Endpoint                                              Purpose
-  ----------------------- ----------------------------------------------------- -----------------------
-  `GET`                   `/health`                                             Service health check
+  -------------------------------------------------------------------------------------------
+  Method           Endpoint                                              Purpose
+  ---------------- ----------------------------------------------------- --------------------
+  `GET`            `/health`                                             Service health check
 
-  `POST`                  `/api/v1/auth/login`                                  Authenticate and obtain
-                                                                                a JWT
+  `POST`           `/api/v1/auth/login`                                  Authenticate and
+                                                                         obtain a JWT
 
-  `POST`                  `/api/v1/rag/query`                                   Submit an authorized
-                                                                                RAG query
+  `POST`           `/api/v1/rag/query`                                   Submit an authorized
+                                                                         RAG query
 
-  `GET`                   `/api/v1/documents`                                   List document inventory
-                                                                                (access-management
-                                                                                permission required)
+  `GET`            `/api/v1/documents`                                   List document
+                                                                         inventory
+                                                                         (access-management
+                                                                         permission required)
 
-  `POST`                  `/api/v1/documents/{document_id}/roles`               Grant a role access to
-                                                                                a document
+  `POST`           `/api/v1/documents/{document_id}/roles`               Grant a role access
+                                                                         to a document
 
-  `DELETE`                `/api/v1/documents/{document_id}/roles/{role_name}`   Revoke a role's access
-                                                                                to a document
+  `DELETE`         `/api/v1/documents/{document_id}/roles/{role_name}`   Revoke a role's
+                                                                         access to a document
 
-  `GET`                   `/api/v1/documents/access-audit`                      List document-role
-                                                                                audit events (admin
-                                                                                access-management
-                                                                                permission required)
+  `GET`            `/api/v1/documents/access-audit`                      List document-role
+                                                                         audit events (admin
+                                                                         access-management
+                                                                         permission required)
 
-  `GET`                   `/api/v1/business/employees/count`                    Read employee counts,
-                                                                                subject to permission
+  `GET`            `/api/v1/business/employees/count`                    Read employee
+                                                                         counts, subject to
+                                                                         permission
 
-  `GET`                   `/api/v1/business/employees`                          List employees, subject
-                                                                                to permission
+  `GET`            `/api/v1/business/employees`                          List employees,
+                                                                         subject to
+                                                                         permission
 
-  `GET`                   `/api/v1/business/projects`                           List projects, subject
-                                                                                to permission
+  `GET`            `/api/v1/business/projects`                           List projects,
+                                                                         subject to
+                                                                         permission
 
-  `GET`                   `/api/v1/business/projects/budgets`                   Read project budgets,
-                                                                                subject to permission
+  `GET`            `/api/v1/business/projects/budgets`                   Read project
+                                                                         budgets, subject to
+                                                                         permission
 
-  `GET`                   `/api/v1/business/expenses/total`                     Read departmental
-                                                                                expense totals, subject
-                                                                                to permission
-  -----------------------------------------------------------------------------------------------------
+  `GET`            `/api/v1/business/expenses/total`                     Read departmental
+                                                                         expense totals,
+                                                                         subject to
+                                                                         permission
+  -------------------------------------------------------------------------------------------
 
 For request and response schemas, use the live [Swagger
 documentation](https://enterprise-rag-rbac-api.onrender.com/docs).
@@ -443,25 +498,35 @@ The latest recorded full local test run passed **190 tests**.
 
 ## Deployment
 
-The current hosted backend architecture is:
+The current public deployment is split across these services:
 
--   **Render:** FastAPI service
+-   **Streamlit Community Cloud:** public Streamlit frontend
+-   **Render:** FastAPI backend
 -   **Supabase:** PostgreSQL and pgvector database
 -   **Cloudflare Workers AI:** hosted embedding and language-model
     inference
 
-The API health endpoint is
-<https://enterprise-rag-rbac-api.onrender.com/health>.
+### Public URLs
+
+-   **Application:** <https://enterprise-rag-rbac.streamlit.app/>
+-   **API:** <https://enterprise-rag-rbac-api.onrender.com>
+-   **Swagger UI:** <https://enterprise-rag-rbac-api.onrender.com/docs>
+-   **Health check:**
+    <https://enterprise-rag-rbac-api.onrender.com/health>
+
+The Streamlit app is configured to call the hosted API through its
+`API_BASE_URL` secret. Deployment secrets and demo-account passwords are
+configured in the hosting platform and are not committed to this
+repository.
 
 The Render free tier may spin the service down after inactivity. The
 first request after an idle period can take longer while the service
-starts. This is a hosting-tier limitation, not an authentication
-feature.
+starts. This is a hosting-tier limitation and may affect the initial
+login or query experience.
 
-The Streamlit interface is part of the repository. A separately hosted
-public Streamlit frontend is not linked here; use the repository
-instructions and configured secrets for the intended deployment
-environment.
+The public demo uses illustrative sample data and seeded demo roles. Do
+not submit real employee, financial, confidential, or otherwise
+sensitive information.
 
 ## Repository layout
 
@@ -480,10 +545,11 @@ enterprise-rag-rbac/
 ├── data/
 │   └── evaluation/
 │       └── retrieval/       # Versioned benchmark and evaluation results
-├── frontend/                # Streamlit application and API client
+├── frontend/                # Streamlit application, API client, requirements
 ├── tests/                   # Automated tests
 ├── .env.example             # Safe environment-variable template
 ├── requirements.txt
+├── Project_Development_Log.md
 └── README.md
 ```
 
@@ -521,7 +587,10 @@ certified enterprise security product.
 -   Document inventory and role-management endpoints
 -   Admin Streamlit console
 -   Admin-only document access audit history
--   Render, Supabase, and Cloudflare Workers AI deployment
+-   Public Streamlit Community Cloud frontend deployment
+-   Render, Supabase, and Cloudflare Workers AI backend deployment
+-   Manually verified public role-based demo and hosted audit
+    persistence
 -   Automated test suite (190 passing in the latest recorded run)
 -   Versioned retrieval benchmark and comparison artifacts
 
@@ -534,7 +603,9 @@ certified enterprise security product.
 -   Enterprise identity-provider integration
 -   Rate limiting, abuse protection, and production-grade deployment
     configuration
--   Publicly hosted Streamlit frontend and guided demo walkthrough
+-   Additional negative authorization tests against the public
+    deployment
+-   Guided demo walkthrough and concise screenshots
 
 ## License
 
@@ -542,4 +613,6 @@ No license has been specified yet. Unless a license is added to the
 repository, the source code should be treated as **all rights
 reserved**; do not assume it is available for reuse.
 
-Development Journey: For a detailed record of implementation milestones, technical decisions, experiments, and debugging, see Project Development Log.
+Development Journey: For the detailed implementation milestones,
+technical decisions, experiments, and debugging history, see
+[Project_Development_Log.md](Project_Development_Log.md).

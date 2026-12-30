@@ -864,3 +864,94 @@ Initial tests indicate that role-based retrieval isolation is functioning in the
 - Improve hybrid search relevance and context selection.
 - Evaluate reranking and other advanced RAG techniques.
 - Expand security, integration, and retrieval-quality testing.
+
+
+# Day 16 — Public Frontend Deployment and End-to-End Production Verification
+
+**Date:** 29 December 2026
+
+## 1. Objective
+
+Deploy the Streamlit frontend publicly and connect it to the already-hosted FastAPI backend, completing the end-to-end deployment of the Enterprise RAG with RBAC application.
+
+The objective was to make the application accessible through a public URL and verify that authentication, document-level authorization, retrieval, administrative access management, and audit logging function correctly in the hosted environment.
+
+## 2. Streamlit Frontend Deployment
+
+The existing Streamlit frontend was deployed using **Streamlit Community Cloud**.
+
+**Deployment configuration:**
+
+| Setting | Value |
+|---|---|
+| Hosting platform | Streamlit Community Cloud |
+| GitHub repository | `shreyansh26jan/enterprise-rag-rbac` |
+| Branch | `main` |
+| Application entry point | `frontend/streamlit_app.py` |
+| Dependencies | `frontend/requirements.txt` |
+| Backend API | Hosted Render FastAPI service |
+
+**Public application URL:**
+
+https://enterprise-rag-rbac.streamlit.app/
+
+The frontend communicates with the hosted backend through the `API_BASE_URL` Streamlit secret.
+
+Demo-account passwords are configured through Streamlit's secrets management rather than committed to the repository.
+
+### Secrets and configuration verification
+
+Verified the following locally:
+
+- `.streamlit/secrets.toml` is ignored by Git through `.gitignore`.
+- The secrets file is not tracked by Git.
+- The frontend retrieves configuration using `st.secrets`.
+- API URL and demo-account credentials are supplied through Streamlit secrets.
+
+This keeps deployment configuration separate from the public source code.
+
+## 3. Final Deployment Architecture
+
+The application now uses the following hosted architecture:
+
+| Component | Hosting / Service |
+|---|---|
+| Streamlit frontend | Streamlit Community Cloud |
+| FastAPI backend | Render |
+| PostgreSQL database | Supabase |
+| Vector storage | PostgreSQL + pgvector |
+| Embedding inference | Cloudflare Workers AI |
+| LLM inference | Cloudflare Workers AI |
+
+The complete request flow is:
+
+1. A user accesses the public Streamlit application.
+2. The frontend sends authentication and RAG requests to the hosted FastAPI backend.
+3. FastAPI validates the JWT and resolves the authenticated user's identity.
+4. Database-backed RBAC determines the user's document permissions.
+5. Vector and keyword retrieval enforce document-level authorization.
+6. Authorized results are processed by the hybrid retrieval and generation pipeline.
+7. The frontend displays the generated answer and source citations.
+8. Administrative document-role changes are persisted in Supabase and recorded in the access audit table.
+
+## 4. Public Application Verification
+
+The application was opened successfully in an incognito browser session, confirming that the public frontend was accessible without an existing authenticated session.
+
+The following manual end-to-end checks were performed through the deployed Streamlit application.
+
+### 4.1 HR Manager — Anjali
+
+**Username:** `anjali`
+
+**Expected access:** HR + Company-wide
+
+**Verification:**
+
+- Successfully logged in.
+- HR-related documents were retrieved.
+- Verified document retrieval across TXT, PDF, and Confluence sources.
+- No unauthorized document access was observed during the test.
+
+**Result:** PASS
+
